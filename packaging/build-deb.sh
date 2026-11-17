@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Builds the trindle-welcome Debian package into OUT (first argument, default deb-out).
+set -euo pipefail
+
+here="$(cd "$(dirname "$0")" && pwd)"
+root="$(dirname "$here")"
+out="${1:-deb-out}"
+version="$(sed -n 's/^version = "\(.*\)"/\1/p' "$root/Cargo.toml" | head -1)"
+arch="$(dpkg --print-architecture)"
+stage="$out/trindle-welcome_${version}_${arch}"
+main_without_welcome="1:0.9.0~beta11320"
+
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=/src --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$root=/src/trindle-welcome"
+
+cargo build --release --offline --locked --manifest-path "$root/Cargo.toml" --target-dir "$root/target"
+
+needs="$(ldd "$root/target/release/trindle-welcome" | awk '/=>/ {print $1}' | sort | tr '\n' ' ')"
+for lib in $needs; do
+    case "$lib" in
+        libc.so.6|libgcc_s.so.1|libm.so.6|libxkbcommon.so.0|libwayland-client.so.0|libffi.so.8) ;;
+        *) echo "trindle-welcome now needs $lib: add its package to the Depends line below and to this list ($needs)" >&2; exit 1 ;;
+    esac
+done
+
+rm -rf "$stage" "$stage.deb"
+install -d "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/share/applications" "$stage/usr/share/doc/trindle-welcome"
+install -m 0755 "$root/target/release/trindle-welcome" "$stage/usr/bin/trindle-welcome"
+install -m 0644 "$root/share/applications/trindle-welcome.desktop" "$stage/usr/share/applications/trindle-welcome.desktop"
+install -m 0644 "$root/LICENSE" "$stage/usr/share/doc/trindle-welcome/copyright"
+for lang in "$root"/share/lang/*; do
+    install -d "$stage/usr/share/trindle/lang/$(basename "$lang")"
+    install -m 0644 "$lang"/*.ftl "$stage/usr/share/trindle/lang/$(basename "$lang")/"
+done
+
+cat > "$stage/DEBIAN/control" <<CONTROL
+Package: trindle-welcome
+Version: $version
+Section: misc
+Priority: optional
+Architecture: $arch
+Depends: libc6, libffi8, libxkbcommon0, libwayland-client0, trindle-toolkit-lang
+Replaces: trindle (<< $main_without_welcome)
+Breaks: trindle (<< $main_without_welcome)
+Maintainer: Trindle <help@trindle.org>
+Description: The Welcome for Trindle: a short tour at the first login
+ Opens once at the first login on a computer with Trindle, and again from All apps.
+ This works only on a Wayland desktop.
+CONTROL
+cat > "$stage/DEBIAN/postinst" <<'POSTINST'
+set -e
+if [ "$1" = configure ] && command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications || true
+fi
+POSTINST
+chmod 0755 "$stage/DEBIAN/postinst"
+dpkg-deb --root-owner-group --build "$stage" "$stage.deb" >/dev/null
+echo "$stage.deb"

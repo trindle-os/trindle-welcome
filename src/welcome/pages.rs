@@ -1,0 +1,350 @@
+//! The pages of the tour and what each offers: the apps on the first pages, the cards of what is worth knowing, and how far the person has got.
+
+use crate::toolkit::t;
+
+use super::plugins::Offer;
+use super::Offered;
+
+pub(super) type Kinds = Vec<(&'static str, &'static str, &'static [(&'static str, &'static str)])>;
+
+pub(super) fn first_apps() -> Kinds {
+    vec![
+        (t!("welcome-kind-browser"), "web-browser-symbolic",
+         &[("com.brave.Browser", "Brave"), ("org.chromium.Chromium", "Chromium"), ("org.mozilla.firefox", "Firefox"),
+           ("io.gitlab.librewolf-community", "LibreWolf"), ("app.zen_browser.zen", "Zen")]),
+        (t!("welcome-kind-email"), "mail-send-symbolic",
+         &[("eu.betterbird.Betterbird", "Betterbird"), ("org.gnome.Geary", "Geary"), ("org.mozilla.thunderbird", "Thunderbird")]),
+        (t!("welcome-kind-chat"), "system-users-symbolic",
+         &[("com.discordapp.Discord", "Discord"), ("org.signal.Signal", "Signal"), ("org.telegram.desktop", "Telegram")]),
+        (t!("welcome-kind-office"), "x-office-document-symbolic",
+         &[("org.libreoffice.LibreOffice", "LibreOffice"), ("org.onlyoffice.desktopeditors", "ONLYOFFICE")]),
+    ]
+}
+
+pub(super) fn more_apps() -> Kinds {
+    vec![
+        (t!("welcome-kind-media"), "audio-x-generic-symbolic",
+         &[("io.github.celluloid_player.Celluloid", "Celluloid"), ("io.mpv.Mpv", "mpv"), ("com.spotify.Client", "Spotify"), ("org.videolan.VLC", "VLC")]),
+        (t!("welcome-kind-pictures"), "image-x-generic-symbolic",
+         &[("org.gimp.GIMP", "GIMP"), ("org.inkscape.Inkscape", "Inkscape"), ("org.kde.krita", "Krita"), ("org.gnome.Loupe", "Loupe")]),
+        (t!("welcome-kind-notes"), "document-edit-symbolic",
+         &[("md.obsidian.Obsidian", "Obsidian"), ("org.keepassxc.KeePassXC", "KeePassXC")]),
+        (t!("welcome-kind-pdf"), "document-open-symbolic",
+         &[("org.gnome.Papers", "Papers"), ("com.github.xournalpp.xournalpp", "Xournal++")]),
+    ]
+}
+
+const PLUGINS_SHOWN: usize = 3;
+
+pub(super) fn offered(offers: &[Offer]) -> Vec<Offered> {
+    offers.iter().take(PLUGINS_SHOWN)
+        .map(|o| Offered { icon: o.icon.clone(), name: o.name.clone(), line: o.summary.clone() })
+        .collect()
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Point {
+    pub at: Option<(f32, f32)>,
+    pub icon: &'static str,
+    pub head: &'static str,
+    pub line: &'static str,
+}
+
+const fn marked(x: f32, y: f32, icon: &'static str, head: &'static str, line: &'static str) -> Point {
+    Point { at: Some((x, y)), icon, head, line }
+}
+
+const fn plain(icon: &'static str, head: &'static str, line: &'static str) -> Point {
+    Point { at: None, icon, head, line }
+}
+
+pub(super) fn marks(points: &[Point]) -> Vec<(f32, f32)> {
+    points.iter().filter_map(|p| p.at).collect()
+}
+
+fn ring_points() -> Vec<Point> {
+    vec![
+        marked(0.86, 0.37, "view-app-grid-symbolic", t!("welcome-hello-apps"), t!("welcome-hello-apps-line")),
+        marked(0.675, 0.445, "audio-volume-high-symbolic", t!("welcome-hello-switches"), t!("welcome-hello-switches-line")),
+        marked(0.325, 0.53, "preferences-system-time-symbolic", t!("welcome-hello-time"), t!("welcome-hello-time-line")),
+        marked(0.56, 0.676, "view-app-grid-symbolic", t!("welcome-hello-all"), t!("welcome-hello-all-line")),
+    ]
+}
+
+fn open_points(clicks: u8) -> Vec<Point> {
+    let (click, line) = if clicks > 1 {
+        (t!("welcome-ring-click-two"), t!("welcome-ring-click-line"))
+    } else {
+        (t!("welcome-ring-click-one"), t!("welcome-ring-click-line"))
+    };
+    vec![
+        plain("input-mouse-symbolic", t!("welcome-ring-edge"), t!("welcome-ring-edge-line")),
+        plain("input-mouse-symbolic", click, line),
+        plain("input-keyboard-symbolic", t!("welcome-ring-super"), t!("welcome-ring-super-line")),
+        plain("window-close-symbolic", t!("welcome-ring-close"), t!("welcome-ring-close-line")),
+    ]
+}
+
+fn files_points() -> Vec<Point> {
+    vec![
+        marked(0.48, 0.345, "go-home-symbolic", t!("welcome-files-home"), t!("welcome-files-home-line")),
+        marked(0.945, 0.145, "view-reveal-symbolic", t!("welcome-files-hidden"), t!("welcome-files-hidden-line")),
+        marked(0.21, 0.36, "drive-removable-media-symbolic", t!("welcome-files-drives"), t!("welcome-files-drives-line")),
+        marked(0.18, 0.435, "user-trash-symbolic", t!("welcome-files-trash"), t!("welcome-files-trash-line")),
+    ]
+}
+
+fn software_points() -> Vec<Point> {
+    vec![
+        marked(0.56, 0.052, "system-search-symbolic", t!("welcome-software-search"), t!("welcome-software-search-line")),
+        marked(0.797, 0.482, "list-add-symbolic", t!("welcome-software-install"), t!("welcome-software-install-line")),
+        marked(0.197, 0.2125, "software-update-available-symbolic", t!("welcome-software-updates"), t!("welcome-software-updates-line")),
+        plain("package-x-generic-symbolic", t!("welcome-software-exe"), t!("welcome-software-exe-line")),
+    ]
+}
+
+pub(super) fn plugin_points() -> Vec<Point> {
+    vec![
+        plain("view-app-grid-symbolic", t!("welcome-plugins-in-apps"), t!("welcome-plugins-in-apps-line")),
+        plain("security-high-symbolic", t!("welcome-plugins-allowed"), t!("welcome-plugins-allowed-line")),
+    ]
+}
+
+pub(super) fn level_topics(level: Level) -> Vec<&'static str> {
+    match level {
+        Level::New => PAGES.iter().filter(|p| p.mark() == Mark::LinuxBasics).map(|p| p.title()).collect(),
+        Level::Linux => [Page::Ring, Page::Apps, Page::Plugins, Page::Snapshots].iter().map(|p| p.title()).collect(),
+        Level::Trindle => Vec::new(),
+    }
+}
+
+fn admin_points() -> Vec<Point> {
+    vec![
+        plain("dialog-password-symbolic", t!("welcome-admin-why"), t!("welcome-admin-why-line")),
+        plain("system-lock-screen-symbolic", t!("welcome-admin-who"), t!("welcome-admin-who-line")),
+        plain("dialog-information-symbolic", t!("welcome-admin-not"), t!("welcome-admin-not-line")),
+        plain("dialog-warning-symbolic", t!("welcome-admin-care"), t!("welcome-admin-care-line")),
+    ]
+}
+
+pub(super) fn report_points() -> Vec<Point> {
+    vec![
+        plain("avatar-default-symbolic", t!("welcome-reports-anon"), t!("welcome-reports-anon-line")),
+        plain("security-high-symbolic", t!("welcome-reports-private"), t!("welcome-reports-private-line")),
+    ]
+}
+
+pub(super) fn firewall_points() -> Vec<Point> {
+    vec![
+        plain("security-high-symbolic", t!("welcome-firewall-on"), t!("welcome-firewall-on-line")),
+        plain("network-wired-symbolic", t!("welcome-firewall-ports"), t!("welcome-firewall-ports-line")),
+    ]
+}
+
+fn marks_points() -> Vec<Point> {
+    vec![
+        marked(0.0, 0.0, "dialog-information-symbolic", t!("welcome-marks-where"), t!("welcome-marks-where-line")),
+    ]
+}
+
+fn snapshot_points() -> Vec<Point> {
+    vec![
+        marked(0.03, 0.30, "document-revert-symbolic", t!("welcome-snap-taken"), t!("welcome-snap-taken-line")),
+        marked(0.30, 0.40, "edit-undo-symbolic", t!("welcome-snap-back"), t!("welcome-snap-back-line")),
+        marked(0.905, 0.27, "camera-photo-symbolic", t!("welcome-snap-take"), t!("welcome-snap-take-line")),
+        plain("system-reboot-symbolic", t!("welcome-snap-boot"), t!("welcome-snap-boot-line")),
+    ]
+}
+
+fn words_points() -> Vec<Point> {
+    vec![
+        plain("document-edit-symbolic", t!("welcome-words-change"), t!("welcome-words-change-line")),
+        plain("document-send-symbolic", t!("welcome-words-share"), t!("welcome-words-share-line")),
+        plain("preferences-desktop-locale-symbolic", t!("welcome-words-all"), t!("welcome-words-all-line")),
+    ]
+}
+
+pub(super) fn sheet_rows() -> [(&'static str, &'static str); 3] {
+    [
+        (t!("welcome-start"), t!("welcome-words-sheet-start")),
+        (t!("welcome-install"), t!("welcome-words-sheet-install")),
+        (t!("welcome-close"), t!("welcome-words-sheet-close")),
+    ]
+}
+
+pub(super) fn know_cards() -> [(super::pictures::Photo, &'static str, &'static str, &'static str); 4] {
+    use super::pictures::Photo;
+    [
+        (Photo::KnowBoxes, "package-x-generic-symbolic", t!("welcome-know-boxes"), t!("welcome-know-boxes-line")),
+        (Photo::KnowUpdates, "software-update-available-symbolic", t!("welcome-know-updates"), t!("welcome-know-updates-line")),
+        (Photo::KnowRing, "emblem-system-symbolic", t!("welcome-know-ring"), t!("welcome-know-ring-line")),
+        (Photo::KnowHelp, "help-about-symbolic", t!("welcome-know-help"), t!("welcome-know-help-line")),
+    ]
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Level {
+
+    New,
+
+    Linux,
+
+    Trindle,
+}
+
+impl Level {
+    pub(super) const ALL: [Level; 3] = [Level::New, Level::Linux, Level::Trindle];
+
+    pub(super) fn card(self) -> (&'static str, &'static str, &'static str) {
+        match self {
+            Level::New => ("face-smile-symbolic", t!("welcome-level-new"), t!("welcome-level-new-line")),
+            Level::Linux => ("utilities-terminal-symbolic", t!("welcome-level-linux"), t!("welcome-level-linux-line")),
+            Level::Trindle => ("trindle-ring-symbolic", t!("welcome-level-trindle"), t!("welcome-level-trindle-line")),
+        }
+    }
+
+    pub(super) fn pages(self) -> usize {
+        match self {
+            Level::New => PAGES.len(),
+            Level::Linux => PAGES.iter().filter(|p| p.mark() == Mark::Trindle).count(),
+            Level::Trindle => 0,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mark {
+    LinuxBasics,
+    Trindle,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Page {
+    Level,
+    Hello,
+    Ring,
+    Files,
+    Software,
+    Admin,
+    Apps,
+    MoreApps,
+    Plugins,
+    Reports,
+    Firewall,
+    Marks,
+    Snapshots,
+    Words,
+    Know,
+}
+
+pub(super) const PAGES: [Page; 15] = [
+    Page::Level, Page::Hello, Page::Ring, Page::Files, Page::Software, Page::Admin, Page::Apps, Page::MoreApps, Page::Plugins,
+    Page::Reports, Page::Firewall, Page::Marks, Page::Snapshots, Page::Words, Page::Know,
+];
+
+pub fn reports_question() -> &'static str {
+    t!("welcome-reports-question")
+}
+
+pub(super) fn title() -> &'static str {
+    t!("welcome-title")
+}
+
+impl Page {
+
+    pub fn mark(self) -> Mark {
+        match self {
+            Page::Files | Page::Software | Page::Admin => Mark::LinuxBasics,
+            Page::Level | Page::Hello | Page::Ring | Page::Apps | Page::MoreApps | Page::Plugins | Page::Reports | Page::Firewall | Page::Marks
+            | Page::Snapshots | Page::Words | Page::Know => Mark::Trindle,
+        }
+    }
+
+    pub(super) fn title(self) -> &'static str {
+        match self {
+            Page::Level => t!("welcome-page-level"),
+            Page::Files => t!("welcome-page-files"),
+            Page::Software => t!("welcome-page-software"),
+            Page::Admin => t!("welcome-page-admin"),
+            Page::Snapshots => t!("welcome-page-snapshots"),
+            Page::Words => t!("welcome-page-words"),
+            Page::Hello => title(),
+            Page::Ring => t!("welcome-page-ring"),
+            Page::Apps => t!("welcome-page-apps"),
+            Page::MoreApps => t!("welcome-page-more-apps"),
+            Page::Plugins => t!("welcome-page-plugins"),
+            Page::Reports => t!("welcome-page-reports"),
+            Page::Firewall => t!("welcome-page-firewall"),
+            Page::Marks => t!("welcome-page-marks"),
+            Page::Know => t!("welcome-page-know"),
+        }
+    }
+
+    pub(super) fn sentence(self, clicks: u8) -> &'static str {
+        match self {
+            Page::Ring if clicks > 1 => t!("welcome-sentence-ring-two"),
+            Page::Level => t!("welcome-sentence-level"),
+            Page::Files => t!("welcome-sentence-files"),
+            Page::Software => t!("welcome-sentence-software"),
+            Page::Admin => t!("welcome-sentence-admin"),
+            Page::Snapshots => t!("welcome-sentence-snapshots"),
+            Page::Words => t!("welcome-sentence-words"),
+            Page::Hello => t!("welcome-sentence-hello"),
+            Page::Ring => t!("welcome-sentence-ring-one"),
+            Page::Apps => t!("welcome-sentence-apps"),
+            Page::MoreApps => t!("welcome-sentence-more-apps"),
+            Page::Plugins => t!("welcome-sentence-plugins"),
+            Page::Reports => t!("welcome-sentence-reports-plain"),
+            Page::Firewall => t!("welcome-sentence-firewall"),
+            Page::Marks => t!("welcome-sentence-marks"),
+            Page::Know => t!("welcome-sentence-know"),
+        }
+    }
+
+    pub(super) fn spoken(self, n: usize, total: usize, clicks: u8) -> String {
+        t!("welcome-page-spoken", title = self.title(), n = n, total = total, sentence = self.sentence(clicks))
+    }
+
+    pub(super) fn kinds(self) -> Option<Kinds> {
+        match self {
+            Page::Apps => Some(first_apps()),
+            Page::MoreApps => Some(more_apps()),
+            _ => None,
+        }
+    }
+
+    pub(super) fn points(self, clicks: u8) -> Vec<Point> {
+        match self {
+            Page::Hello => ring_points(),
+            Page::Ring => open_points(clicks),
+            Page::Files => files_points(),
+            Page::Software => software_points(),
+            Page::Admin => admin_points(),
+            Page::Marks => marks_points(),
+            Page::Snapshots => snapshot_points(),
+            Page::Words => words_points(),
+            Page::Reports => report_points(),
+            Page::Firewall => firewall_points(),
+            Page::Level | Page::Apps | Page::MoreApps | Page::Plugins | Page::Know => Vec::new(),
+        }
+    }
+
+    pub(super) fn moves(self) -> bool {
+        matches!(self, Page::Ring)
+    }
+}
+
+pub(super) fn every_app() -> impl Iterator<Item = (&'static str, &'static str)> {
+    first_apps().into_iter().chain(more_apps()).flat_map(|(_, _, apps)| apps.iter().copied())
+}
+
+pub(super) fn name_of(id: &str) -> String {
+    every_app().find(|(i, _)| *i == id).map(|(_, n)| n.to_string()).unwrap_or_else(|| id.to_string())
+}
+
+pub(super) fn named(names: &[String]) -> String {
+    if names.len() <= 3 {
+        return crate::common::ui::in_words(names);
+    }
+    t!("welcome-named-more", first = &names[0], second = &names[1], more = names.len() - 2)
+}

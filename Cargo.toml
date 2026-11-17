@@ -1,0 +1,31 @@
+[package]
+name = "trindle-welcome"
+version = "0.2.8"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+description = "The Welcome for Trindle: a short tour at the first login, and apps to choose"
+
+[dependencies]
+trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "4f188cdef76a3c3072148d2e58d30c26de9dd7dd" }
+libc = "0.2"
+flate2 = "1"
+serde_json = "1"
+quick-xml = "0.41"
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[build-dependencies]
+trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "4f188cdef76a3c3072148d2e58d30c26de9dd7dd" }
+
+[dev-dependencies]
+trindle-help = { git = "https://github.com/trindle-os/trindle-help", rev = "634f633a39286c1af7ea89b8de4781cb3daccf02" }
+trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "4f188cdef76a3c3072148d2e58d30c26de9dd7dd", features = ["testing"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "debuginfo"
+panic = "abort"
+overflow-checks = true
