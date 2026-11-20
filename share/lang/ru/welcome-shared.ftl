@@ -1,4 +1,4 @@
-# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
+# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
 welcome-common-in-use-microphone = Микрофон используется
 
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
@@ -17,13 +17,13 @@ welcome-common-in-use-screen = Идёт запись экрана
 welcome-common-in-use-screen-by = Запись экрана ведёт: { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Мышь и клавиатура перехвачены
+welcome-common-in-use-input = Другая программа управляет вашей мышью и клавиатурой
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } управляет вашей клавиатурой и мышью
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Скопированные вами файлы читаются
+welcome-common-in-use-files = Программа читает скопированные вами файлы
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } читает скопированные вами файлы
@@ -47,10 +47,10 @@ welcome-settings-common-and = { $rest } и { $last }
 welcome-settings-common-list-comma = { ", " }
 
 # Spoken name of the picture of the ring opening on a small screen.
-welcome-store-catalogue-unreadable = Не удалось прочитать каталог: { $why }
+welcome-store-catalogue-unreadable = Trindle не смог прочитать каталог. { $why }
 
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = Не удалось получить список приложений с Flathub. Проверьте подключение к интернету. { $why }
+welcome-store-catalogue-not-fetched = Trindle не смог получить список приложений с Flathub. Проверьте подключение к интернету. { $why }
 
 # Red words under the search box when nothing that was dropped on the window is a kind Apps takes.
 welcome-store-left-minute = осталась примерно минута

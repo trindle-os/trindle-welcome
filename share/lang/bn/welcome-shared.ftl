@@ -1,4 +1,4 @@
-# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
+# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
 welcome-common-in-use-microphone = মাইক্রোফোন ব্যবহার হচ্ছে
 
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
@@ -17,13 +17,13 @@ welcome-common-in-use-screen = পর্দা রেকর্ড হচ্ছ�
 welcome-common-in-use-screen-by = { $who } পর্দা রেকর্ড করছে
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = মাউস ও কিবোর্ড অন্য কেউ নিয়েছে
+welcome-common-in-use-input = অন্য একটি প্রোগ্রাম আপনার মাউস ও কিবোর্ড ব্যবহার করছে
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } আপনার কিবোর্ড ও মাউস ব্যবহার করছে
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = আপনার কপি করা ফাইল পড়া হচ্ছে
+welcome-common-in-use-files = একটি প্রোগ্রাম আপনার কপি করা ফাইল পড়ছে
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } আপনার কপি করা ফাইল পড়ছে
@@ -47,10 +47,10 @@ welcome-settings-common-and = { $rest } ও { $last }
 welcome-settings-common-list-comma = { ", " }
 
 # Spoken name of the picture of the ring opening on a small screen.
-welcome-store-catalogue-unreadable = তালিকা পড়া যায়নি: { $why }
+welcome-store-catalogue-unreadable = Trindle তালিকা পড়তে পারেনি। { $why }
 
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = Flathub থেকে অ্যাপের তালিকা আনা যায়নি। ইন্টারনেট সংযোগ দেখে নিন। { $why }
+welcome-store-catalogue-not-fetched = Trindle Flathub থেকে অ্যাপের তালিকা আনতে পারেনি। আপনার ইন্টারনেট সংযোগ দেখে নিন। { $why }
 
 # Red words under the search box when nothing that was dropped on the window is a kind Apps takes.
 welcome-store-left-minute = প্রায় এক মিনিট বাকি

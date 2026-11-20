@@ -8,6 +8,7 @@ mod pages;
 mod view;
 mod install;
 mod plugins;
+mod wifi;
 
 use std::cell::RefCell;
 use std::collections::{BTreeSet, HashMap, HashSet};
@@ -18,6 +19,7 @@ use std::time::{Duration, Instant};
 use install::install;
 use pages::{every_app, Level, Mark, offered, Page, PAGES, title};
 use view::PART_GAP;
+use wifi::{Password, WifiMsg, WifiStep};
 
 use crate::common::files::config_path;
 use crate::common::run::{self, spawn};
@@ -90,6 +92,12 @@ pub enum Ask {
     Words,
 
     Network,
+
+    WifiLook(bool),
+
+    WifiJoin(String, Option<Password>),
+
+    WifiOn,
 }
 
 #[derive(Clone, Debug)]
@@ -115,6 +123,8 @@ pub enum Msg {
     Words,
 
     Network,
+
+    Wifi(WifiMsg),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -134,6 +144,8 @@ pub struct Welcome {
     known: Option<HashSet<String>>,
     icons: HashMap<String, PathBuf>,
 
+    reading: bool,
+
     plugins: Vec<Offered>,
     install: Install,
 
@@ -148,6 +160,11 @@ pub struct Welcome {
     online: bool,
 
     connect: bool,
+
+    connect_then: Option<usize>,
+
+    connect_asked: bool,
+    wifi: WifiStep,
 
     began: Instant,
 
@@ -169,6 +186,7 @@ impl Welcome {
             picked: BTreeSet::new(),
             installed: HashSet::new(),
             known: None,
+            reading: false,
             icons: HashMap::new(),
             plugins: Vec::new(),
             install: Install::Idle,
@@ -179,6 +197,9 @@ impl Welcome {
             glow: 0,
             online: true,
             connect: false,
+            connect_then: None,
+            connect_asked: false,
+            wifi: WifiStep::default(),
             began: Instant::now(),
             held: None,
             moving: crate::common::moving(),
@@ -215,26 +236,51 @@ impl Welcome {
         }
     }
 
+    fn wants_catalogue(&self, online: bool) -> bool {
+        online && !self.online && self.known.is_none() && !self.reading
+    }
+
     fn set_online(&mut self, online: bool) {
         self.online = online;
         if self.connect && online {
-            self.ask(Ask::Close);
+            self.leave_connect();
+        }
+    }
+
+    fn leave_connect(&mut self) {
+        self.wifi = WifiStep::default();
+        match self.connect_then.take() {
+            Some(page) => {
+                self.connect = false;
+                self.go_to(page);
+            }
+            None => self.ask(Ask::Close),
         }
     }
 
     fn finish(&mut self) {
-        if self.online || self.connect {
+        if self.online || self.connect || self.connect_asked {
             self.ask(Ask::Close);
             return;
         }
         self.connect = true;
         self.ask(Ask::Say(connect_spoken(self.pages().len())));
+        self.look_wifi(true);
     }
 
     fn go_to(&mut self, page: usize) {
         let total = self.pages().len();
         let page = page.min(total - 1);
         if page == self.page {
+            return;
+        }
+
+        if page > self.page && !self.online && !self.connect_asked && self.pages()[page] == Page::Apps {
+            self.connect_asked = true;
+            self.connect = true;
+            self.connect_then = Some(page);
+            self.ask(Ask::Say(connect_spoken(total)));
+            self.look_wifi(true);
             return;
         }
         self.page = page;
@@ -276,7 +322,7 @@ impl Welcome {
                 self.go_to(self.page + 1);
             }
             MainAct::Start => self.finish(),
-            MainAct::Skip => self.ask(Ask::Close),
+            MainAct::Skip => self.leave_connect(),
             MainAct::Next => self.go_to(self.page + 1),
         }
     }
@@ -288,7 +334,11 @@ impl App for Welcome {
     fn update(&mut self, msg: Msg) {
         match msg {
             Msg::Next => self.go_to(self.page + 1),
-            Msg::Back if self.connect => self.connect = false,
+            Msg::Back if self.connect => {
+                self.connect = false;
+                self.connect_then = None;
+                self.wifi = WifiStep::default();
+            }
             Msg::Back => self.go_to(self.page.saturating_sub(1)),
             Msg::Main => self.main(),
             Msg::Close => self.ask(Ask::Close),
@@ -297,6 +347,7 @@ impl App for Welcome {
             Msg::Level(l) => self.know(l),
             Msg::Words => self.ask(Ask::Words),
             Msg::Network => self.ask(Ask::Network),
+            Msg::Wifi(m) => self.wifi_update(m),
             Msg::Reports(yes) => {
                 self.reports = yes;
                 self.ask(Ask::Reports(yes));
@@ -335,6 +386,7 @@ impl App for Welcome {
             return None;
         }
         match *sym {
+            Keysym::Escape if self.connect && self.wifi.typing.is_some() => Some(Msg::Wifi(WifiMsg::Cancel)),
             Keysym::Escape => Some(Msg::Close),
             Keysym::Right | Keysym::Page_Down if !at.arrows => Some(Msg::Next),
             Keysym::Left | Keysym::Page_Up if !at.arrows => Some(Msg::Back),
@@ -452,6 +504,20 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
                 shown.change(|s| s.update(Msg::FirewallDone(firewall_on(), why)));
             });
         }
+        Ask::WifiLook(rescan) => wifi_told(shown, move || {
+            if rescan {
+                trindle_common::wifi::rescan();
+            }
+            WifiMsg::Seen(trindle_common::wifi::look())
+        }),
+        Ask::WifiJoin(ssid, password) => wifi_told(shown, move || {
+            let how = trindle_common::wifi::join(&ssid, password.as_ref().map(|p| p.0.as_str()));
+            WifiMsg::Joined(ssid, how)
+        }),
+        Ask::WifiOn => wifi_told(shown, || {
+            trindle_common::wifi::power(true);
+            WifiMsg::Seen(trindle_common::wifi::look())
+        }),
         Ask::Say(words) => shown.announce(&words),
         Ask::Close => {
             if closed.replace(true) {
@@ -467,6 +533,15 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
     }
 }
 
+fn wifi_told(shown: &Rc<Shown<Welcome>>, work: impl FnOnce() -> WifiMsg + Send + 'static) {
+    let w = Rc::downgrade(shown);
+    run::on_thread(work, move |m| {
+        if let Some(shown) = w.upgrade() {
+            shown.change(|s| s.update(Msg::Wifi(m)));
+        }
+    });
+}
+
 fn read_what_is_there(shown: &Rc<Shown<Welcome>>) {
     let w = Rc::downgrade(shown);
     catalogue::installed(move |list| {
@@ -474,14 +549,7 @@ fn read_what_is_there(shown: &Rc<Shown<Welcome>>) {
             shown.change(|s| s.installed = list.into_keys().collect());
         }
     });
-    let w = Rc::downgrade(shown);
-    catalogue::load(move |apps, _| {
-        let (Some(shown), Some(apps)) = (w.upgrade(), apps) else { return };
-        shown.change(|s| {
-            s.icons = every_app().filter_map(|(id, _)| apps.get(id)?.icon.clone().map(|p| (id.to_string(), p))).collect();
-            s.known = Some(apps.into_keys().collect());
-        });
-    });
+    read_catalogue(shown);
     let w = Rc::downgrade(shown);
     crate::common::run::on_thread(
         plugins::gather,
@@ -492,13 +560,34 @@ fn read_what_is_there(shown: &Rc<Shown<Welcome>>) {
         });
 }
 
+fn read_catalogue(shown: &Rc<Shown<Welcome>>) {
+    shown.change(|s| s.reading = true);
+    let w = Rc::downgrade(shown);
+    catalogue::load(move |apps, _| {
+        let Some(shown) = w.upgrade() else { return };
+        shown.change(|s| {
+            s.reading = false;
+            if let Some(apps) = apps {
+                s.icons = every_app().filter_map(|(id, _)| apps.get(id)?.icon.clone().map(|p| (id.to_string(), p))).collect();
+                s.known = Some(apps.into_keys().collect());
+            }
+        });
+    });
+}
+
 fn keep_looking(shown: &Rc<Shown<Welcome>>, events: &Loop) {
     let w = Rc::downgrade(shown);
     events.every(Duration::from_secs(3), move || match w.upgrade() {
         Some(shown) => {
             let online = crate::common::online();
+            if shown.with(|s| s.wants_catalogue(online)) {
+                read_catalogue(&shown);
+            }
             if shown.with(|s| s.online != online) {
                 shown.change(|s| s.set_online(online));
+            }
+            if shown.with(|s| s.wants_wifi()) {
+                shown.change(|s| s.look_wifi(false));
             }
             Flow::Continue
         }
@@ -563,3 +652,6 @@ mod tests;
 
 #[cfg(test)]
 mod tests_reports;
+
+#[cfg(test)]
+mod tests_wifi;

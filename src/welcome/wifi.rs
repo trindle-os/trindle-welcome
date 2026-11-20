@@ -1,0 +1,203 @@
+//! The step asking to connect: the Wi-Fi networks near by, joined right there.
+
+use trindle_common::wifi::{signal_level, Joined, Net, Seen};
+use zeroize::Zeroizing;
+
+use crate::toolkit::{t, theme};
+use crate::toolkit::tiles::empty_picture;
+use crate::toolkit::widget::{banded_list, button, card, column, entry, headline, icon_image, label, Length, Node, note,
+                             page_title, quiet_action, row, scroll, space, spinner, Tone};
+
+use super::{Ask, Msg, Welcome};
+use super::view::PART_GAP;
+
+const ROW_GAP: f32 = 8.0;
+
+const JOIN_ICON: &str = "network-transmit-receive-symbolic";
+
+#[derive(Clone, PartialEq)]
+pub struct Password(pub Zeroizing<String>);
+
+impl std::fmt::Debug for Password {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Password(..)")
+    }
+}
+
+#[derive(Clone, Debug)]
+pub enum WifiMsg {
+    Seen(Seen),
+    Connect(String),
+    Typed(String),
+    Join,
+    Cancel,
+    Joined(String, Joined),
+    On,
+}
+
+#[derive(Default)]
+pub(super) struct WifiStep {
+
+    pub seen: Option<Seen>,
+    pub reading: bool,
+
+    pub typing: Option<(String, Zeroizing<String>, bool)>,
+    pub joining: Option<String>,
+
+    pub failed: Option<String>,
+
+    pub turn: u32,
+}
+
+fn keep_order(old: &[Net], near: &mut [Net]) {
+    near.sort_by_key(|n| old.iter().position(|o| o.ssid == n.ssid).unwrap_or(usize::MAX));
+}
+
+impl Welcome {
+
+    pub(super) fn look_wifi(&mut self, rescan: bool) {
+        self.wifi.reading = true;
+        self.ask(Ask::WifiLook(rescan));
+    }
+
+    pub(super) fn wants_wifi(&self) -> bool {
+        let w = &self.wifi;
+        self.connect && !w.reading && w.typing.is_none() && w.joining.is_none()
+    }
+
+    pub(super) fn wifi_update(&mut self, msg: WifiMsg) {
+        match msg {
+            WifiMsg::Seen(mut seen) => {
+                self.wifi.reading = false;
+                if let Some(old) = &self.wifi.seen {
+                    keep_order(&old.near, &mut seen.near);
+                }
+                self.wifi.seen = Some(seen);
+            }
+            WifiMsg::Connect(ssid) => {
+                self.wifi.failed = None;
+                let asks = self.wifi.seen.as_ref().is_some_and(|s| s.near.iter().any(|n| n.ssid == ssid && s.asks(n)));
+                if asks {
+                    self.ask_password(ssid, false);
+                } else {
+                    self.join(ssid, None);
+                }
+            }
+            WifiMsg::Typed(text) => {
+                if let Some((_, typed, _)) = &mut self.wifi.typing {
+                    *typed = Zeroizing::new(text);
+                }
+            }
+            WifiMsg::Join => match self.wifi.typing.take() {
+                Some((ssid, text, _)) if !text.is_empty() => self.join(ssid, Some(Password(text))),
+                kept => self.wifi.typing = kept,
+            },
+            WifiMsg::Cancel => self.wifi.typing = None,
+            WifiMsg::Joined(ssid, how) => self.joined(ssid, how),
+            WifiMsg::On => {
+                if let Some(seen) = &mut self.wifi.seen {
+                    seen.on = true;
+                }
+                self.wifi.reading = true;
+                self.ask(Ask::WifiOn);
+            }
+        }
+    }
+
+    fn ask_password(&mut self, ssid: String, wrong: bool) {
+        self.wifi.turn += 1;
+        self.wifi.typing = Some((ssid, Zeroizing::new(String::new()), wrong));
+    }
+
+    fn join(&mut self, ssid: String, password: Option<Password>) {
+        self.wifi.joining = Some(ssid.clone());
+        self.ask(Ask::WifiJoin(ssid, password));
+    }
+
+    fn joined(&mut self, ssid: String, how: Joined) {
+        self.wifi.joining = None;
+        match how {
+            Joined::Yes => self.set_online(true),
+            Joined::WrongPassword => self.ask_password(ssid, true),
+            Joined::Failed(why) => {
+                eprintln!("trindle-welcome: could not join a network: {why}");
+                self.wifi.failed = Some(ssid);
+            }
+        }
+    }
+
+    pub(super) fn view_connect(&self) -> Node<Msg> {
+        let head = column(vec![page_title(t!("welcome-connect-title")), headline(t!("welcome-connect-line")).width(Length::Fill)]).gap(4.0);
+        let other = row(vec![
+            note(t!("welcome-wifi-cable")).width(Length::Fill),
+            button("preferences-system-network-symbolic", t!("welcome-connect-choose")).on_press(Msg::Network).key("choose"),
+        ]).gap(theme::sheet().gap);
+        let body = column(vec![self.networks().height(Length::Fill), other]).gap(theme::sheet().gap);
+        column(vec![head, card(body).height(Length::Fill), self.foot()]).gap(PART_GAP).padding(theme::sheet().page_padding)
+    }
+
+    fn networks(&self) -> Node<Msg> {
+        let middle = |n: Node<Msg>| column(vec![space(), n.height(Length::Shrink), space()]);
+        let looking = || middle(row(vec![space(), spinner(), note(t!("welcome-wifi-looking")), space()]).gap(ROW_GAP));
+        let Some(seen) = &self.wifi.seen else { return looking() };
+        if seen.adapters == 0 {
+            return middle(empty_picture("network-wireless-disabled-symbolic", t!("welcome-wifi-none"), None));
+        }
+        if !seen.on {
+            let on = quiet_action("network-wireless-symbolic", t!("welcome-wifi-turn-on")).on_press(Msg::Wifi(WifiMsg::On)).key("wifi-on");
+            return middle(empty_picture("network-wireless-disabled-symbolic", t!("welcome-wifi-off"), Some(on)));
+        }
+        if seen.near.is_empty() {
+            return looking();
+        }
+        let mut list = vec![column(banded_list(seen.near.iter().map(|n| self.net_row(n)).collect())).gap(0.0)];
+        if let Some(ssid) = &self.wifi.failed {
+            list.push(label(t!("welcome-wifi-failed", name = ssid)).tone(Tone::Problem).width(Length::Fill));
+        }
+        scroll("welcome:wifi", column(list).gap(theme::sheet().gap)).height(Length::Fixed(self.list_room()))
+    }
+
+    fn list_room(&self) -> f32 {
+        let k = theme::sheet();
+        (self.body_height() - 2.0 * k.card_padding - k.gap - k.button).floor()
+    }
+
+    fn net_row(&self, n: &Net) -> Node<Msg> {
+        let size = theme::sheet().icon;
+        let mut line = vec![icon_image(format!("network-wireless-signal-{}-symbolic", signal_level(n.signal)), size, Tone::Plain),
+                            label(n.ssid.clone()).cut().width(Length::Fill)];
+        if n.secured {
+            line.push(icon_image("changes-prevent-symbolic", size, Tone::Calm));
+        }
+        let ssid = n.ssid.clone();
+        if self.wifi.joining.as_deref() == Some(n.ssid.as_str()) {
+            line.push(spinner());
+            line.push(note(t!("welcome-wifi-joining")).polite());
+        } else if n.inuse {
+            line.push(note(t!("welcome-wifi-connected")));
+        } else {
+            let tip = t!("welcome-wifi-connect", name = &n.ssid);
+            line.push(button(JOIN_ICON, tip).on_press(Msg::Wifi(WifiMsg::Connect(ssid))).off(self.wifi.joining.is_some()));
+        }
+        let line = row(line).gap(ROW_GAP);
+        match &self.wifi.typing {
+            Some((s, text, wrong)) if *s == n.ssid => self.password_under(line, text, *wrong),
+            _ => line,
+        }
+    }
+
+    fn password_under(&self, line: Node<Msg>, text: &Zeroizing<String>, wrong: bool) -> Node<Msg> {
+        let typed = entry(text.as_str(), t!("welcome-wifi-password"), |t| Msg::Wifi(WifiMsg::Typed(t)))
+            .key("welcome:wifi-password").secret().grab(self.wifi.turn).width(Length::Fill)
+            .on_submit(Msg::Wifi(WifiMsg::Join));
+        let mut items = vec![line, row(vec![
+            typed,
+            button("window-close-symbolic", t!("welcome-wifi-cancel")).on_press(Msg::Wifi(WifiMsg::Cancel)),
+            button(JOIN_ICON, t!("welcome-wifi-join")).on_press(Msg::Wifi(WifiMsg::Join)),
+        ]).gap(ROW_GAP)];
+        if wrong {
+            items.push(label(t!("welcome-wifi-wrong-password")).tone(Tone::Problem).width(Length::Fill));
+        }
+        column(items).gap(ROW_GAP).on_escape(Msg::Wifi(WifiMsg::Cancel))
+    }
+}

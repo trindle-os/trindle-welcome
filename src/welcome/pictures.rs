@@ -215,6 +215,18 @@ pub fn shot(canvas: &mut PixmapMut, pen: &Pen, photo: Photo, marks: &[(f32, f32)
     }
 }
 
+pub fn level(canvas: &mut PixmapMut, pen: &Pen, icon: &str) {
+    let (t, r) = (pen.theme, whole(canvas));
+    fill(canvas, r, theme::corner_px(theme::Part::Badge, r.w.min(r.h), pen.scale), t.bg);
+    let whole_scale = pen.scale.ceil().max(1.0);
+    let side = (r.w.min(r.h) * LEVEL_SIGN / whole_scale).floor().max(1.0);
+    let px = side * whole_scale;
+    let _ = pen.icons.draw(canvas, icon, ((r.w - px) / 2.0).round() as i32, ((r.h - px) / 2.0).round() as i32,
+                           side as u32, whole_scale as u32, t.accent);
+}
+
+const LEVEL_SIGN: f32 = 0.6;
+
 fn pointer(canvas: &mut PixmapMut, t: &Theme, at: (f32, f32), unit: f32) {
     let shape = [(0.0, 0.0), (0.0, 17.0), (4.2, 13.2), (7.2, 19.6), (9.6, 18.6), (6.7, 12.2), (12.2, 12.2)];
     let mut pb = PathBuilder::new();

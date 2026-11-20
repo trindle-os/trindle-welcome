@@ -5,7 +5,7 @@
 use crate::toolkit::picture::Drawn;
 use crate::toolkit::{t, theme};
 use crate::toolkit::tiles::{empty_state, standard_ring_with};
-use crate::toolkit::widget::{button, card, page_title, headline, choice, column, drawing, form_label, label, lead, Length, main_action, Node, note, row, space, Tone};
+use crate::toolkit::widget::{button, card, choice, column, drawing, form_label, label, lead, Length, main_action, Node, note, row, space, Tone};
 
 use super::{Install, MainAct, Msg, pictures, Welcome};
 use super::pages::{know_cards, Kinds, Level, level_topics, marks, name_of, named, Page, plugin_points, Point, reports_question, sheet_rows};
@@ -28,6 +28,10 @@ const PLUGIN_ICON: f32 = 32.0;
 const BADGE: f32 = 32.0;
 
 const SIGN: f32 = 72.0;
+
+const LEVEL_WORDS: f32 = 254.0;
+
+const LEVEL_PICTURE_LEAST: f32 = 64.0;
 
 const BESIDE: f32 = 0.37;
 
@@ -96,7 +100,7 @@ impl Welcome {
         (room / 5.0).floor().clamp(look.tile_least, look.tile)
     }
 
-    fn body_height(&self) -> f32 {
+    pub(super) fn body_height(&self) -> f32 {
         self.size.1 - 2.0 * theme::sheet().page_padding - theme::welcome().header - 2.0 * PART_GAP - FOOT
     }
 
@@ -159,11 +163,17 @@ impl Welcome {
             let mut inside = vec![note(head)];
             inside.extend(list.into_iter().map(|t| form_label(t).width(Length::Fill)));
             let topics = card(column(inside).gap(8.0)).snug().flat().height(Length::Fill);
-            let body = column(vec![badge(icon, None, SIGN * 0.8), lead(name), label(line).width(Length::Fill), topics, note(count)])
+            let shown = drawing((SIGN, SIGN), name, move |c, p| pictures::level(c, p, icon))
+                .width(Length::Fill).height(Length::Fixed(self.level_picture()));
+            let body = column(vec![shown, lead(name), label(line).width(Length::Fill), topics, note(count)])
                 .gap(theme::sheet().gap);
             card(body).height(Length::Fill).current(self.level == l).on_press(Msg::Level(l))
         }).collect();
         row(cards).gap(theme::bento().gap).height(Length::Fill)
+    }
+
+    fn level_picture(&self) -> f32 {
+        (self.body_height() - LEVEL_WORDS).floor().max(LEVEL_PICTURE_LEAST)
     }
 
     fn open_ring(&self) -> Node<Msg> {
@@ -258,11 +268,11 @@ impl Welcome {
     }
 
     fn app_icon(&self, id: &str, name: &str, size: f32) -> Node<Msg> {
-        let icon = self.icons.get(id).map(|p| p.to_string_lossy().into_owned());
+        let icon = self.icons.get(id).cloned().unwrap_or_else(|| own_icon(id)).to_string_lossy().into_owned();
         let name = name.to_string();
         drawing((size, size), "", move |canvas, pen| {
             let px = (size * pen.scale).round() as u32;
-            let drawn = icon.as_ref().is_some_and(|i| pen.icons.draw(canvas, i, 0, 0, px, 1, pen.theme.fg).is_some());
+            let drawn = pen.icons.draw(canvas, &icon, 0, 0, px, 1, pen.theme.fg).is_some();
             if !drawn {
                 pictures::letter(canvas, pen, &name);
             }
@@ -292,14 +302,6 @@ impl Welcome {
         let open = row(vec![space().width(Length::Fill),
                             button("view-app-grid-symbolic", t!("welcome-plugins-open")).on_press(Msg::Plugins)]).gap(12.0);
         self.pair(shot(Photo::Plugins, &[]), points(&plugin_points(), vec![now, open]))
-    }
-
-    pub(super) fn view_connect(&self) -> Node<Msg> {
-        let head = column(vec![page_title(t!("welcome-connect-title")), headline(t!("welcome-connect-line")).width(Length::Fill)]).gap(4.0);
-        let ask = column(vec![badge("network-wireless-symbolic", None, SIGN),
-                              main_action("network-wireless-symbolic", t!("welcome-connect-choose")).on_press(Msg::Network).key("choose")])
-            .gap(theme::sheet().gap);
-        column(vec![head, card(ask).height(Length::Fill), self.foot()]).gap(PART_GAP).padding(theme::sheet().page_padding)
     }
 
     pub(super) fn foot(&self) -> Node<Msg> {
@@ -358,4 +360,10 @@ fn know_page() -> Node<Msg> {
     let gap = theme::bento().gap;
     let rows = know_cards().chunks(2).map(|c| row(c.iter().map(tile).collect()).gap(gap).height(Length::Fill)).collect();
     column(rows).gap(gap).height(Length::Fill)
+}
+
+pub(super) const OWN_ICONS: &str = "/usr/share/trindle-welcome/app-icons";
+
+pub(super) fn own_icon(id: &str) -> std::path::PathBuf {
+    std::path::Path::new(OWN_ICONS).join(format!("{id}.png"))
 }

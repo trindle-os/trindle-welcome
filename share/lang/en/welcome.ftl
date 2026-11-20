@@ -442,8 +442,45 @@ welcome-connect-title = Connect to the internet
 # The one line under that title.
 welcome-connect-line = You need a connection for updates and new apps.
 
-# Button of that step that opens the network settings.
-welcome-connect-choose = Choose a network
+# Small button of that step that opens the network settings.
+welcome-connect-choose = Network settings
 
 # Main button of that step, that ends the tour without a connection.
 welcome-connect-skip = Skip
+
+# Shown on that step while the Wi-Fi networks nearby are being found.
+welcome-wifi-looking = Looking for networks
+
+# Shown on that step when the computer has no Wi-Fi.
+welcome-wifi-none = This computer has no Wi-Fi.
+
+# Shown on that step when Wi-Fi is switched off.
+welcome-wifi-off = Wi-Fi is off.
+
+# Button that switches Wi-Fi on.
+welcome-wifi-turn-on = Turn Wi-Fi on
+
+# Line at the bottom of that step.
+welcome-wifi-cable = A network cable works too.
+
+# Button beside a Wi-Fi network that joins it. $name is the network's name.
+welcome-wifi-connect = Connect to { $name }
+
+# Beside the spinner on a network while it is being joined.
+welcome-wifi-joining = Joining
+
+# Beside the network the computer is joined to.
+welcome-wifi-connected = Connected
+
+# The box for a Wi-Fi network's password.
+welcome-wifi-password = Password
+
+# Buttons beside the password box.
+welcome-wifi-join = Join
+welcome-wifi-cancel = Cancel
+
+# Shown in red under the password box when the password was wrong.
+welcome-wifi-wrong-password = Wrong password. Try again.
+
+# Shown in red when a network could not be joined. $name is the network's name.
+welcome-wifi-failed = Couldn't join { $name }.

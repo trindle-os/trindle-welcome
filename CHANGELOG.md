@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.10
+
+- Offline, the step before the apps lists the Wi-Fi networks nearby, strongest first, and joins one right there: a password box opens under the network, a spinner shows while it joins, a wrong password is said in red and asked again, and once joined the apps come next. With no Wi-Fi, or Wi-Fi off, it says so, offers to turn Wi-Fi on and says a cable works too.
+- The first page gives each of its three answers a large picture of the same size, filling the room under them.
+
+## 0.2.9
+
+- The apps page gets its icons when the internet comes after Welcome has opened, instead of keeping letters until Welcome is opened again.
+
 ## 0.2.7
 
 - Built on Trindle Toolkit 0.9.1-beta.4 and Help 0.9.1-beta.4, the same as Trindle beta 4, from the pinned sources alone, so the program holds no path of the computer that built it.

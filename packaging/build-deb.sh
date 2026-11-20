@@ -27,6 +27,8 @@ install -d "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/share/applications" "$st
 install -m 0755 "$root/target/release/trindle-welcome" "$stage/usr/bin/trindle-welcome"
 install -m 0644 "$root/share/applications/trindle-welcome.desktop" "$stage/usr/share/applications/trindle-welcome.desktop"
 install -m 0644 "$root/LICENSE" "$stage/usr/share/doc/trindle-welcome/copyright"
+install -d "$stage/usr/share/trindle-welcome/app-icons"
+install -m 0644 "$root"/share/app-icons/*.png "$stage/usr/share/trindle-welcome/app-icons/"
 for lang in "$root"/share/lang/*; do
     install -d "$stage/usr/share/trindle/lang/$(basename "$lang")"
     install -m 0644 "$lang"/*.ftl "$stage/usr/share/trindle/lang/$(basename "$lang")/"

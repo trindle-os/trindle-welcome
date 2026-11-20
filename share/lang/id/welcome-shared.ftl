@@ -1,4 +1,4 @@
-# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
+# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
 welcome-common-in-use-microphone = Mikrofon sedang digunakan
 
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
@@ -17,13 +17,13 @@ welcome-common-in-use-screen = Layar sedang direkam
 welcome-common-in-use-screen-by = Layar sedang direkam oleh { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Mouse dan papan ketik diambil alih
+welcome-common-in-use-input = Program lain sedang menggunakan mouse dan papan ketik Anda
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } sedang menggunakan papan ketik dan mouse Anda
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = File yang Anda salin sedang dibaca
+welcome-common-in-use-files = Sebuah program sedang membaca file yang Anda salin
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } sedang membaca file yang Anda salin
@@ -47,10 +47,10 @@ welcome-settings-common-and = { $rest } dan { $last }
 welcome-settings-common-list-comma = { ", " }
 
 # Spoken name of the picture of the ring opening on a small screen.
-welcome-store-catalogue-unreadable = Katalog tidak dapat dibaca: { $why }
+welcome-store-catalogue-unreadable = Trindle tidak bisa membaca katalog. { $why }
 
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = Daftar aplikasi tidak dapat diambil dari Flathub. Periksa sambungan internet. { $why }
+welcome-store-catalogue-not-fetched = Trindle tidak bisa mengambil daftar aplikasi dari Flathub. Periksa sambungan internet Anda. { $why }
 
 # Red words under the search box when nothing that was dropped on the window is a kind Apps takes.
 welcome-store-left-minute = sekitar satu menit lagi

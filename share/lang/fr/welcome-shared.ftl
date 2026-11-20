@@ -1,4 +1,4 @@
-# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
+# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
 welcome-common-in-use-microphone = Microphone utilisé
 
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
@@ -17,13 +17,13 @@ welcome-common-in-use-screen = Écran en cours d'enregistrement
 welcome-common-in-use-screen-by = Écran enregistré par { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Souris et clavier pris en main
+welcome-common-in-use-input = Un autre programme utilise votre souris et votre clavier
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } utilise votre clavier et votre souris
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Les fichiers que vous avez copiés sont en cours de lecture
+welcome-common-in-use-files = Un programme lit les fichiers que vous avez copiés
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } lit les fichiers que vous avez copiés
@@ -47,10 +47,10 @@ welcome-settings-common-and = { $rest } et { $last }
 welcome-settings-common-list-comma = { ", " }
 
 # Spoken name of the picture of the ring opening on a small screen.
-welcome-store-catalogue-unreadable = Le catalogue n'a pas pu être lu : { $why }
+welcome-store-catalogue-unreadable = Trindle n'a pas pu lire le catalogue. { $why }
 
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = La liste des applications n'a pas pu être récupérée sur Flathub. Vérifiez la connexion à Internet. { $why }
+welcome-store-catalogue-not-fetched = Trindle n'a pas pu récupérer la liste des applications sur Flathub. Vérifiez votre connexion à Internet. { $why }
 
 # Red words under the search box when nothing that was dropped on the window is a kind Apps takes.
 welcome-store-left-minute = environ une minute restante

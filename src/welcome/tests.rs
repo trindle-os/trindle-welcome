@@ -608,3 +608,61 @@ fn shoot_the_firewall_page() {
     ui.paint(&mut pix.as_mut(), 1.0);
     pix.save_png(out.join("welcome-firewall.png")).unwrap();
 }
+
+#[test]
+fn the_catalogue_is_read_again_when_the_internet_comes() {
+    let mut w = welcome();
+    w.online = false;
+    assert!(w.wants_catalogue(true), "the internet came and the catalogue was never read");
+    assert!(!w.wants_catalogue(false), "still offline");
+    w.reading = true;
+    assert!(!w.wants_catalogue(true), "a read is under way");
+    w.reading = false;
+    w.known = Some(Default::default());
+    assert!(!w.wants_catalogue(true), "the catalogue is already read");
+    w.known = None;
+    w.online = true;
+    assert!(!w.wants_catalogue(true), "it was online already");
+}
+
+#[test]
+fn every_app_offered_carries_its_own_icon() {
+    let here = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    for (id, _) in every_app() {
+        let file = here.join("share/app-icons").join(format!("{id}.png"));
+        let bytes = std::fs::read(&file).unwrap_or_else(|_| panic!("no icon for {id}"));
+        assert!(bytes.starts_with(b"\x89PNG"), "{id} is not a PNG");
+        assert!(super::view::own_icon(id).starts_with(super::view::OWN_ICONS));
+    }
+    let deb = std::fs::read_to_string(here.join("packaging/build-deb.sh")).unwrap();
+    assert!(deb.contains(&format!("$stage{}", super::view::OWN_ICONS)), "the package does not install the icons");
+}
+
+#[test]
+fn offline_the_way_to_connect_comes_before_the_apps() {
+    let mut w = welcome();
+    w.online = false;
+    let apps = at(Page::Apps);
+    w.go_to(apps - 1);
+    w.go_to(apps);
+    assert!(w.connect, "the apps came without the way to connect");
+    assert_ne!(w.page, apps);
+    w.update(Msg::Main);
+    assert!(!w.connect && w.page == apps, "Skip did not go on to the apps");
+    w.go_to(apps - 1);
+    w.go_to(apps);
+    assert!(!w.connect && w.page == apps, "it asked twice");
+
+    let mut w = welcome();
+    w.online = false;
+    w.go_to(apps - 1);
+    w.go_to(apps);
+    w.set_online(true);
+    assert!(!w.connect && w.page == apps, "a connection did not go on to the apps");
+
+    let mut w = welcome();
+    w.online = true;
+    w.go_to(apps - 1);
+    w.go_to(apps);
+    assert!(!w.connect && w.page == apps, "online, the way to connect showed");
+}

@@ -1,4 +1,4 @@
-# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
+# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
 welcome-common-in-use-microphone = 麦克风正在使用
 
 # SAFETY: needs a human review before it ships
@@ -23,7 +23,7 @@ welcome-common-in-use-screen-by = { $who } 正在录制屏幕
 
 # SAFETY: needs a human review before it ships
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = 鼠标和键盘已被接管
+welcome-common-in-use-input = 另一个程序正在使用你的鼠标和键盘
 
 # SAFETY: needs a human review before it ships
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
@@ -31,7 +31,7 @@ welcome-common-in-use-input-by = { $who } 正在使用你的键盘和鼠标
 
 # SAFETY: needs a human review before it ships
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = 你复制的文件正在被读取
+welcome-common-in-use-files = 有程序正在读取你复制的文件
 
 # SAFETY: needs a human review before it ships
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
@@ -57,10 +57,10 @@ welcome-settings-common-and = { $rest }和{ $last }
 welcome-settings-common-list-comma = { "、" }
 
 # Spoken name of the picture of the ring opening on a small screen.
-welcome-store-catalogue-unreadable = 无法读取目录：{ $why }
+welcome-store-catalogue-unreadable = Trindle 无法读取目录。{ $why }
 
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = 无法从 Flathub 获取应用列表。请检查网络连接。{ $why }
+welcome-store-catalogue-not-fetched = Trindle 无法从 Flathub 获取应用列表。请检查你的网络连接。{ $why }
 
 # Red words under the search box when nothing that was dropped on the window is a kind Apps takes.
 welcome-store-left-minute = 还剩大约一分钟
