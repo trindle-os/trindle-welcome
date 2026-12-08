@@ -1,4 +1,4 @@
-//! The pages of the tour and what each offers: the apps on the first pages, the cards of what is worth knowing, and how far the person has got.
+//! The pages of the tour and what each offers.
 
 use crate::toolkit::t;
 
@@ -62,12 +62,49 @@ pub(super) fn marks(points: &[Point]) -> Vec<(f32, f32)> {
     points.iter().filter_map(|p| p.at).collect()
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Desk {
+    Ring(u8),
+    Bar,
+}
+
+impl Desk {
+    pub(super) fn bar(self) -> bool {
+        self == Desk::Bar
+    }
+}
+
+macro_rules! either {
+    ($desk:expr, $ring:literal, $bar:literal) => {
+        if $desk.bar() { t!($bar) } else { t!($ring) }
+    };
+}
+
 fn ring_points() -> Vec<Point> {
     vec![
         marked(0.86, 0.37, "view-app-grid-symbolic", t!("welcome-hello-apps"), t!("welcome-hello-apps-line")),
         marked(0.675, 0.445, "audio-volume-high-symbolic", t!("welcome-hello-switches"), t!("welcome-hello-switches-line")),
         marked(0.325, 0.53, "preferences-system-time-symbolic", t!("welcome-hello-time"), t!("welcome-hello-time-line")),
         marked(0.56, 0.676, "view-app-grid-symbolic", t!("welcome-hello-all"), t!("welcome-hello-all-line")),
+    ]
+}
+
+fn bar_points() -> Vec<Point> {
+    use super::pictures::{BAR_APPS, BAR_MENU_BUTTON, BAR_SWITCHES, BAR_TIME};
+    vec![
+        marked(BAR_APPS.0, BAR_APPS.1, "view-app-grid-symbolic", t!("welcome-hello-apps"), t!("welcome-hello-apps-line-bar")),
+        marked(BAR_SWITCHES.0, BAR_SWITCHES.1, "audio-volume-high-symbolic", t!("welcome-hello-switches-bar"), t!("welcome-hello-switches-line-bar")),
+        marked(BAR_TIME.0, BAR_TIME.1, "preferences-system-time-symbolic", t!("welcome-hello-time"), t!("welcome-hello-time-line-bar")),
+        marked(BAR_MENU_BUTTON.0, BAR_MENU_BUTTON.1, "view-app-grid-symbolic", t!("welcome-hello-all"), t!("welcome-hello-all-line-bar")),
+    ]
+}
+
+fn open_menu_points() -> Vec<Point> {
+    vec![
+        plain("input-mouse-symbolic", t!("welcome-ring-menu-bar"), t!("welcome-ring-menu-line-bar")),
+        plain("input-keyboard-symbolic", t!("welcome-ring-super"), t!("welcome-ring-super-line")),
+        plain("input-keyboard-symbolic", t!("welcome-ring-type-bar"), t!("welcome-ring-type-line-bar")),
+        plain("window-close-symbolic", t!("welcome-ring-close"), t!("welcome-ring-close-line")),
     ]
 }
 
@@ -110,10 +147,10 @@ pub(super) fn plugin_points() -> Vec<Point> {
     ]
 }
 
-pub(super) fn level_topics(level: Level) -> Vec<&'static str> {
+pub(super) fn level_topics(level: Level, desk: Desk) -> Vec<&'static str> {
     match level {
-        Level::New => PAGES.iter().filter(|p| p.mark() == Mark::LinuxBasics).map(|p| p.title()).collect(),
-        Level::Linux => [Page::Ring, Page::Apps, Page::Plugins, Page::Snapshots].iter().map(|p| p.title()).collect(),
+        Level::New => PAGES.iter().filter(|p| p.mark() == Mark::LinuxBasics).map(|p| p.title(desk)).collect(),
+        Level::Linux => [Page::Ring, Page::Apps, Page::Plugins, Page::Snapshots].iter().map(|p| p.title(desk)).collect(),
         Level::Trindle => Vec::new(),
     }
 }
@@ -172,23 +209,25 @@ pub(super) fn sheet_rows() -> [(&'static str, &'static str); 3] {
     ]
 }
 
-pub(super) fn know_cards() -> [(super::pictures::Photo, &'static str, &'static str, &'static str); 4] {
-    use super::pictures::Photo;
+pub(super) fn know_cards(desk: Desk) -> [(super::pictures::Pic, &'static str, &'static str, &'static str); 4] {
+    use super::pictures::{Photo, Pic};
+    let (picture, head, line) = if desk.bar() {
+        (Pic::BarEnd, t!("welcome-know-ring-bar"), t!("welcome-know-ring-line-bar"))
+    } else {
+        (Pic::Shot(Photo::KnowRing), t!("welcome-know-ring"), t!("welcome-know-ring-line"))
+    };
     [
-        (Photo::KnowBoxes, "package-x-generic-symbolic", t!("welcome-know-boxes"), t!("welcome-know-boxes-line")),
-        (Photo::KnowUpdates, "software-update-available-symbolic", t!("welcome-know-updates"), t!("welcome-know-updates-line")),
-        (Photo::KnowRing, "emblem-system-symbolic", t!("welcome-know-ring"), t!("welcome-know-ring-line")),
-        (Photo::KnowHelp, "help-about-symbolic", t!("welcome-know-help"), t!("welcome-know-help-line")),
+        (Pic::Shot(Photo::KnowBoxes), "package-x-generic-symbolic", t!("welcome-know-boxes"), t!("welcome-know-boxes-line")),
+        (Pic::Shot(Photo::KnowUpdates), "software-update-available-symbolic", t!("welcome-know-updates"), t!("welcome-know-updates-line")),
+        (picture, "emblem-system-symbolic", head, line),
+        (Pic::Shot(Photo::KnowHelp), "help-about-symbolic", t!("welcome-know-help"), t!("welcome-know-help-line")),
     ]
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Level {
-
     New,
-
     Linux,
-
     Trindle,
 }
 
@@ -251,7 +290,6 @@ pub(super) fn title() -> &'static str {
 }
 
 impl Page {
-
     pub fn mark(self) -> Mark {
         match self {
             Page::Files | Page::Software | Page::Admin => Mark::LinuxBasics,
@@ -260,7 +298,7 @@ impl Page {
         }
     }
 
-    pub(super) fn title(self) -> &'static str {
+    pub(super) fn title(self, desk: Desk) -> &'static str {
         match self {
             Page::Level => t!("welcome-page-level"),
             Page::Files => t!("welcome-page-files"),
@@ -269,7 +307,7 @@ impl Page {
             Page::Snapshots => t!("welcome-page-snapshots"),
             Page::Words => t!("welcome-page-words"),
             Page::Hello => title(),
-            Page::Ring => t!("welcome-page-ring"),
+            Page::Ring => either!(desk, "welcome-page-ring", "welcome-page-ring-bar"),
             Page::Apps => t!("welcome-page-apps"),
             Page::MoreApps => t!("welcome-page-more-apps"),
             Page::Plugins => t!("welcome-page-plugins"),
@@ -280,16 +318,17 @@ impl Page {
         }
     }
 
-    pub(super) fn sentence(self, clicks: u8) -> &'static str {
+    pub(super) fn sentence(self, desk: Desk) -> &'static str {
         match self {
-            Page::Ring if clicks > 1 => t!("welcome-sentence-ring-two"),
+            Page::Ring if desk.bar() => t!("welcome-sentence-ring-bar"),
+            Page::Ring if matches!(desk, Desk::Ring(clicks) if clicks > 1) => t!("welcome-sentence-ring-two"),
             Page::Level => t!("welcome-sentence-level"),
             Page::Files => t!("welcome-sentence-files"),
             Page::Software => t!("welcome-sentence-software"),
             Page::Admin => t!("welcome-sentence-admin"),
             Page::Snapshots => t!("welcome-sentence-snapshots"),
             Page::Words => t!("welcome-sentence-words"),
-            Page::Hello => t!("welcome-sentence-hello"),
+            Page::Hello => either!(desk, "welcome-sentence-hello", "welcome-sentence-hello-bar"),
             Page::Ring => t!("welcome-sentence-ring-one"),
             Page::Apps => t!("welcome-sentence-apps"),
             Page::MoreApps => t!("welcome-sentence-more-apps"),
@@ -301,8 +340,8 @@ impl Page {
         }
     }
 
-    pub(super) fn spoken(self, n: usize, total: usize, clicks: u8) -> String {
-        t!("welcome-page-spoken", title = self.title(), n = n, total = total, sentence = self.sentence(clicks))
+    pub(super) fn spoken(self, n: usize, total: usize, desk: Desk) -> String {
+        t!("welcome-page-spoken", title = self.title(desk), n = n, total = total, sentence = self.sentence(desk))
     }
 
     pub(super) fn kinds(self) -> Option<Kinds> {
@@ -313,24 +352,26 @@ impl Page {
         }
     }
 
-    pub(super) fn points(self, clicks: u8) -> Vec<Point> {
-        match self {
-            Page::Hello => ring_points(),
-            Page::Ring => open_points(clicks),
-            Page::Files => files_points(),
-            Page::Software => software_points(),
-            Page::Admin => admin_points(),
-            Page::Marks => marks_points(),
-            Page::Snapshots => snapshot_points(),
-            Page::Words => words_points(),
-            Page::Reports => report_points(),
-            Page::Firewall => firewall_points(),
-            Page::Level | Page::Apps | Page::MoreApps | Page::Plugins | Page::Know => Vec::new(),
+    pub(super) fn points(self, desk: Desk) -> Vec<Point> {
+        match (self, desk) {
+            (Page::Hello, Desk::Bar) => bar_points(),
+            (Page::Hello, _) => ring_points(),
+            (Page::Ring, Desk::Bar) => open_menu_points(),
+            (Page::Ring, Desk::Ring(clicks)) => open_points(clicks),
+            (Page::Files, _) => files_points(),
+            (Page::Software, _) => software_points(),
+            (Page::Admin, _) => admin_points(),
+            (Page::Marks, _) => marks_points(),
+            (Page::Snapshots, _) => snapshot_points(),
+            (Page::Words, _) => words_points(),
+            (Page::Reports, _) => report_points(),
+            (Page::Firewall, _) => firewall_points(),
+            (Page::Level | Page::Apps | Page::MoreApps | Page::Plugins | Page::Know, _) => Vec::new(),
         }
     }
 
-    pub(super) fn moves(self) -> bool {
-        matches!(self, Page::Ring)
+    pub(super) fn moves(self, desk: Desk) -> bool {
+        self == Page::Ring && !desk.bar()
     }
 }
 

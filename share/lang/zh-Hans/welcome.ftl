@@ -6,9 +6,11 @@ welcome-title = 欢迎使用 Trindle
 
 # Title of the second page, about opening the ring.
 welcome-page-ring = 打开圆环
+# Shown when the desktop has the bar, in place of the title above: the page about opening the menu.
+welcome-page-ring-bar = 打开菜单
 
 # Title of the third page, where the first apps are picked.
-welcome-page-apps = 选择你的应用
+welcome-page-apps = 选择应用
 
 # Title of the fourth page, where more apps are picked.
 welcome-page-more-apps = 更多选择
@@ -23,16 +25,18 @@ welcome-page-reports = 帮助改进 Trindle
 welcome-page-know = 值得了解
 
 # Sentence under the title of the first page.
-welcome-sentence-hello = 你需要的一切都在一个圆圈里，也就是圆环。
+welcome-sentence-hello = 所需的一切都在一个圆圈里，也就是圆环。
+# Shown when the desktop has the bar, in place of the sentence above.
+welcome-sentence-hello-bar = 所需的一切都在任务栏或它的菜单里。
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = 目前几乎什么都没有安装，请选择你想要的应用。
+welcome-sentence-apps = 目前几乎什么都没有安装，请先选几个应用。
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = 多选几个，然后一键安装你选的所有应用。
+welcome-sentence-more-apps = 多选几个，然后一键安装所有选中的应用。
 
 # Sentence under the title of the fifth page.
-welcome-sentence-plugins = 插件是来自“应用”的附加功能，只能做你允许的事。
+welcome-sentence-plugins = 插件是来自“应用”的附加功能，只能做被允许的事。
 
 # Sentence under the title of the last page.
 welcome-sentence-know = 让 Trindle 与众不同的几点。
@@ -44,7 +48,7 @@ welcome-step = 第 { $n } 步，共 { $total } 步
 welcome-page-spoken = { $title }。第 { $n } 步，共 { $total } 步。{ $sentence }
 
 # Note written in the file that marks the tour as seen (welcome-done in the settings folder).
-welcome-done-file-note = 你已看过欢迎导览。可以在“所有应用”中打开它。如果想在下次登录时再次看到，请删除此文件。
+welcome-done-file-note = 欢迎导览已看过，可在“所有应用”中打开。删除此文件，下次登录时会再次显示。
 
 # Name of the round button at the foot that closes the tour.
 welcome-close = 关闭
@@ -78,6 +82,11 @@ welcome-installed =
     { $n ->
        *[other] { $names } 已在圆环中。
     }
+# Foot after apps went in: they are in the menu now. Shown when the desktop has the bar, in place of the message above.
+welcome-installed-bar =
+    { $n ->
+       *[other] { $names } 已在菜单中。
+    }
 
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle 无法安装这些应用。{ $why }
@@ -109,10 +118,10 @@ welcome-kind-media = 音乐和视频
 # Head of a card of apps: pictures and drawing.
 welcome-kind-pictures = 图片和绘图
 
-# Head of a card of apps: notes and writing.
+# Head of a card of apps: notes and passwords.
 welcome-kind-notes = 笔记和密码
 
-# Head of a card of apps: PDF and documents.
+# Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF 和游戏
 
 # Shown in a card of apps when none of them is on Flathub.
@@ -137,13 +146,13 @@ welcome-plugins-card = 插件
 welcome-plugins-open = 在“应用”中打开插件
 
 # Said in the plugins card while there are none to show.
-welcome-plugins-none = 你可以在“应用”中查看可用的插件。
+welcome-plugins-none = 可用的插件在“应用”中。
 
 # The one question about crash reports.
-welcome-reports-question = 出问题时发送报告，帮助改进 Trindle？你总会先看到报告内容。
+welcome-reports-question = 出现问题时发送报告，帮助改进 Trindle？报告内容总会先显示。
 
 # Second note under the question about crash reports.
-welcome-reports-settings = 你随时可以在“设置”的“崩溃报告”中更改。
+welcome-reports-settings = 可在“设置”的“崩溃报告”中更改。
 
 # The answer that turns crash reports off.
 welcome-reports-no = 否
@@ -152,39 +161,42 @@ welcome-reports-no = 否
 welcome-reports-yes = 是，先询问我
 
 # Name the screen reader gives to the choice between the two answers.
-welcome-reports-choice = 出问题时发送报告
+welcome-reports-choice = 出现问题时发送报告
 
 # Head of a card on the last page.
 welcome-know-boxes = 应用在各自的隔离环境中运行
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-know-boxes-line = 应用必须先询问，才能使用你的文件、摄像头或麦克风。
+welcome-know-boxes-line = 应用必须先询问，才能使用文件、摄像头或麦克风。
 
 # Head of a card on the last page.
 welcome-know-updates = 安全更新会自动安装
 
 # Line in that card.
-welcome-know-updates-line = 它们每天自动安装，无需询问。其他更新会等你来安装。
+welcome-know-updates-line = 它们每天自动安装，无需询问。其他更新会等待安装。
 
 # Head of a card on the last page.
 welcome-know-ring = “设置”和“应用”在圆环中
+# Head of a card on the last page. Shown when the desktop has the bar, in place of the head above.
+welcome-know-ring-bar = “设置”和“应用”在任务栏上
 
 # Line in that card.
 welcome-know-ring-line = 它们在圆环中间，时间的上方。
+# Line in that card. Shown when the desktop has the bar, in place of the line above.
+welcome-know-ring-line-bar = 它们在最右端，时间之前。
 
 # Head of a card on the last page.
 welcome-know-help = 帮助在“设置”中
 
 # Line in that card.
-welcome-know-help-line = 你可以在“所有应用”中再次打开这个导览，名称是“欢迎”。
+welcome-know-help-line = 可在“所有应用”中再次打开导览，名称是“欢迎”。
 
 
 # Title of the first page, which asks how much the person knows.
-welcome-page-level = 你了解多少？
+welcome-page-level = 熟悉程度
 
 # Sentence under that title.
-welcome-sentence-level = 请选最接近你的一项，导览会略过你已经知道的内容。
+welcome-sentence-level = 选最接近的一项，导览会略过已经了解的内容。
 
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = 没用过 Linux
@@ -205,36 +217,35 @@ welcome-level-trindle = 用过 Trindle
 welcome-level-trindle-line = 立即关闭导览，且不再显示。
 
 # Title of the page about files and folders.
-welcome-page-files = 你的文件
+welcome-page-files = 文件
 
 # Sentence under that title.
-welcome-sentence-files = 你的所有文件都在主文件夹里。
+welcome-sentence-files = 所有文件都在主文件夹里。
 
 # Title of the page about getting software.
 welcome-page-software = 获取软件
 
 # Sentence under that title.
-welcome-sentence-software = 你从“应用”获取应用，而不是下载安装文件。
+welcome-sentence-software = 应用从“应用”获取，而不是下载安装文件。
 
 # Title of the page about the administrator password.
 # SAFETY: needs a human review before it ships
 welcome-page-admin = 管理员密码
 
 # Sentence under that title.
-# SAFETY: needs a human review before it ships
-welcome-sentence-admin = 更改会影响整台电脑之前，你需要输入密码。
+welcome-sentence-admin = 更改会影响整台电脑之前，会要求输入密码。
 
 # Title of the page about snapshots.
 welcome-page-snapshots = 快照
 
 # Sentence under that title.
-welcome-sentence-snapshots = Trindle 会保存系统副本，因此你可以撤销更新。
+welcome-sentence-snapshots = Trindle 会保存系统副本，因此更新可以撤销。
 
 # Title of the page about the person's own words.
-welcome-page-words = 你自己的用词
+welcome-page-words = 自定义用词
 
 # Sentence under that title.
-welcome-sentence-words = 你可以修改 Trindle 显示的任何词语，或添加你自己的语言。
+welcome-sentence-words = 可以修改 Trindle 显示的任何词语，或添加另一种语言。
 
 # Head of a card on the files page.
 welcome-files-home = 主文件夹
@@ -279,19 +290,17 @@ welcome-admin-why-line = 为所有人安装软件或更改磁盘会影响每位�
 welcome-admin-who = 谁的密码
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-who-line = 管理员的密码，通常就是你登录时用的那个。
+welcome-admin-who-line = 管理员的密码，通常就是登录时用的那个。
 
 # Head of a card on the administrator password page.
 # SAFETY: needs a human review before it ships
 welcome-admin-not = 什么时候不会询问
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-not-line = 只为你自己安装的应用和你自己的文件从不需要密码。
+welcome-admin-not-line = 只为一个人安装的应用和个人文件不需要密码。
 
 # Head of a card on the snapshots page.
-welcome-snap-taken = 自动为你创建
+welcome-snap-taken = 自动创建
 
 # Line in that card.
 welcome-snap-taken-line = 在 Btrfs 系统上，每次软件更改前后，Trindle 都会创建一个快照。
@@ -302,25 +311,25 @@ welcome-snap-boot = 如果无法启动
 # Line in that card.
 welcome-snap-boot-line = 在启动菜单中选择 Trindle 快照，再选择一个快照。
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-change = 修改词语
 
 # Line in that card.
-welcome-words-change-line = 找到 Trindle 显示的任何词语，输入你自己的说法。例如，可以把“点击此处打开文件”换成“打开它，brew”。
+welcome-words-change-line = 找到 Trindle 显示的任何词语，输入替换的说法。例如，把“点击此处打开文件”换成“打开它，brew”。
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-share = 分享词语表
 
 # Line in that card.
-welcome-words-share-line = 把你的用词导出为文件，或导入朋友发给你的文件。Trindle 使用前会先检查。
+welcome-words-share-line = 把用词导出为文件，或导入朋友发来的文件。Trindle 使用前会先检查。
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-all = 所有程序一次生效
 
 # Line in that card.
 welcome-words-all-line = Trindle 的所有程序都从同一处读取用词，所以改一次，处处生效。
 
-# Line under the cards on the your own words page, saying where it is done.
+# Line under the cards on the custom words page, saying where it is done.
 welcome-words-where = 位置在“设置”的“区域和语言”中。“帮助”里有分步说明。
 
 # Name of the round button that opens that Settings page.
@@ -331,15 +340,17 @@ welcome-sentence-ring-one = 将指针推向屏幕的任意一条边，然后点�
 
 # Sentence under the title of the open-the-ring page, when the edge is set to a double click.
 welcome-sentence-ring-two = 将指针推向屏幕的任意一条边，然后双击。
+# Sentence under the title of the open-the-menu page. Shown when the desktop has the bar, in place of the two sentences above.
+welcome-sentence-ring-bar = 点击任务栏最左端的菜单按钮。
 
 # Sentence under the title of the crash reports page.
-welcome-sentence-reports-plain = 报告是匿名的，每一份都有助于修复出错的地方。
+welcome-sentence-reports-plain = 报告是匿名的，每一份都有助于解决问题。
 
 # Title of the page about the half circles at the top of the screen that show what is in use.
 welcome-page-marks = 顶部的标记
 
 # Sentence under that title.
-welcome-sentence-marks = 顶部出现半圆，表示有程序正在使用你的某样东西。
+welcome-sentence-marks = 顶部出现半圆，表示有程序正在使用私密内容。
 
 # Under each answer on the first page: how many pages that answer shows.
 welcome-level-pages =
@@ -351,28 +362,38 @@ welcome-level-pages =
 welcome-level-closes = 关闭导览
 
 # First point on the ring page, marked on the picture: the apps round the outside.
-welcome-hello-apps = 你的应用
+welcome-hello-apps = 应用
 
 # Line under it.
 welcome-hello-apps-line = 它们排在圆环外圈。右键点击某个应用，可让它固定在那里。
+# Shown when the desktop has the bar, in place of the line above: the apps are in the menu, and keeping one puts it on the bar.
+welcome-hello-apps-line-bar = 它们在菜单里。右键点击某个应用，可让它固定在任务栏上。
 
 # Second point: the round buttons in the middle.
 welcome-hello-switches = 快捷开关
 
 # Line under it.
 welcome-hello-switches-line = 声音、Wi-Fi、Bluetooth 等，各点一下即可。
+# Second point on the first page, marked on the picture. Shown when the desktop has the bar, in place of the head of the quick switches: the sliders and switches in the menu's left column.
+welcome-hello-switches-bar = 滑块和开关
+# Line under it. Shown when the desktop has the bar, in place of the line above.
+welcome-hello-switches-line-bar = 声音和亮度用滑块调节，麦克风、Bluetooth 和 Wi-Fi 用开关控制。
 
 # Third point: the clock.
 welcome-hello-time = 时间和日期
 
 # Line under it.
 welcome-hello-time-line = 始终在中间。
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-time-line-bar = 在任务栏的最右端。
 
 # Fourth point: the button at the bottom of the middle that lists every app.
 welcome-hello-all = 所有应用
 
 # Line under it.
 welcome-hello-all-line = 底部的按钮会显示全部应用。
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-all-line-bar = 任务栏最左端的菜单按钮会显示全部应用。
 
 # First point on the open-the-ring page.
 welcome-ring-edge = 推向屏幕边缘
@@ -388,6 +409,10 @@ welcome-ring-click-two = 双击
 
 # Line under either.
 welcome-ring-click-line = 圆环会在屏幕中间打开。
+# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+welcome-ring-menu-bar = 点击菜单按钮
+# Line under it.
+welcome-ring-menu-line-bar = 它在任务栏的最左端。
 
 # Third point.
 welcome-ring-super = 或者按 Super 键
@@ -400,12 +425,16 @@ welcome-ring-close = 关闭它
 
 # Line under it.
 welcome-ring-close-line = 点击圆环外的任意位置，或按 Escape。
+# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+welcome-ring-type-bar = 输入文字查找应用
+# Line under it.
+welcome-ring-type-line-bar = 菜单会缩小到匹配的应用。按回车键打开第一个。
 
 # Point on the files page, marked on the Trash.
 welcome-files-trash = 回收站
 
 # Line under it.
-welcome-files-trash-line = 删除的文件会在那里等着，直到你清空回收站。
+welcome-files-trash-line = 删除的文件会留在回收站，直到回收站被清空。
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = 搜索任何应用
@@ -417,13 +446,13 @@ welcome-software-search-line = 输入名称，或在左侧按类别浏览。
 welcome-software-install = 点一下就能安装
 
 # Line under it.
-welcome-software-install-line = 只为你自己安装，不需要密码，日后删除也不会留下任何东西。
+welcome-software-install-line = 只为一个人安装，不需要密码，日后删除也不会留下任何东西。
 
 # Fourth point on the administrator password page.
-welcome-admin-care = 只在你自己发起时才输入
+welcome-admin-care = 只用于已发起的操作
 
 # Line under it.
-welcome-admin-care-line = 只有在你自己要求做这项更改时才输入，绝不要因为某个网站或消息这样说就输入。
+welcome-admin-care-line = 只有为亲自要求的更改才输入，绝不要因为某个网站或消息这样说就输入。
 
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = 管理员密码
@@ -432,7 +461,7 @@ welcome-admin-sample-title = 管理员密码
 welcome-admin-sample-message = “应用”想为这台电脑上的所有人安装一个程序。
 
 # The line under it in the made-up window.
-welcome-admin-sample-note = 输入你的密码以允许。
+welcome-admin-sample-note = 输入密码以允许。
 
 # The main button of the made-up window.
 welcome-admin-sample-allow = 允许
@@ -441,7 +470,7 @@ welcome-admin-sample-allow = 允许
 welcome-reports-anon = 匿名
 
 # Line under it.
-welcome-reports-anon-line = 报告中绝不包含你的姓名、电子邮件地址或电脑的名称。
+welcome-reports-anon-line = 报告中绝不包含姓名、电子邮件地址或电脑的名称。
 
 # Second point.
 welcome-reports-private = 没有隐私内容
@@ -453,7 +482,7 @@ welcome-reports-private-line = 报告中没有文件、密码或 Wi-Fi 名称。
 welcome-marks-where = 屏幕顶部中间
 
 # Line under it.
-welcome-marks-where-line = 只要有程序在使用你的某样东西，它就会显示在所有窗口之上。
+welcome-marks-where-line = 只要有程序在使用私密内容，它就会显示在所有窗口之上。
 
 # Head of the key of colours on the marks page.
 welcome-marks-key = 每种颜色的含义
@@ -465,19 +494,19 @@ welcome-snap-back = 一点就能回到过去
 welcome-snap-back-line = 把系统恢复到当时的样子。
 
 # Point on the snapshots page, marked on the camera button.
-welcome-snap-take = 自己创建一个
+welcome-snap-take = 立即创建一个
 
 # Line under it.
-welcome-snap-take-line = 在尝试新东西之前，随时都可以。
+welcome-snap-take-line = 在尝试新东西之前，随时可以创建。
 
 # Head of the column of the made-up word sheet that holds what Trindle says.
 welcome-words-sheet-said = Trindle 的说法
 
 # Head of the column that holds the person's own words.
-welcome-words-sheet-yours = 你的说法
+welcome-words-sheet-yours = 自定义用词
 
 # Made-up own words in the sheet, in place of "Start using Trindle".
-welcome-words-sheet-start = 出发
+welcome-words-sheet-start = 开始
 
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = 全部装上
@@ -487,9 +516,13 @@ welcome-words-sheet-close = 先到这里
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = 打开的圆环：应用排在外圈，快捷开关和时间在中间，底部是列出所有应用的按钮。数字标出每个部分。
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-shot-bar = 屏幕底部的任务栏，菜单已打开。应用占满菜单，滑块和开关在菜单左列，菜单按钮在任务栏最左端，时间在最右端。数字标出每个部分。
 
 # What the screen reader says for the moving picture of opening the ring.
 welcome-picture-ring-open = 一个屏幕。指针移到最顶端的边缘并点击，圆环在中间打开。然后按下 Super 键，它又打开了一次。
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-open-bar = 一个屏幕，任务栏在下方，菜单已打开。指针停在最左端的菜单按钮上。屏幕下方是 Super 键，它同样可以打开菜单。
 
 # What the screen reader says for the screenshot of Folders.
 welcome-picture-folders = Folders 显示主文件夹，里面有文档、下载、音乐和图片。数字标出每个部分。
@@ -501,7 +534,7 @@ welcome-picture-apps = “应用”停在“发现”页，有一个搜索框和
 welcome-picture-plugins-shot = “应用”停在“插件”页：每个插件都写明它请求什么，并有一个安装按钮。
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = “报告问题”窗口：一个填写出了什么问题的框，以及一行说明报告包含什么的文字。
+welcome-picture-report = “报告问题”窗口：一个描述问题的框，以及一行说明报告包含什么的文字。
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = “设置”中的“快照”：快照列表，每个都有返回按钮，还有一个立即创建快照的按钮。数字标出每个部分。
@@ -522,7 +555,7 @@ welcome-plugins-in-apps = 在“应用”的“插件”中
 welcome-plugins-in-apps-line = 每个插件在列出之前都经过测试，点一下就能安装。
 
 # Second point on the plugins page.
-welcome-plugins-allowed = 只做你允许的事
+welcome-plugins-allowed = 只做被允许的事
 
 # Line under it.
 welcome-plugins-allowed-line = 每个插件都会说明它需要什么，并且运行在自己的隔离环境中。
@@ -537,16 +570,18 @@ welcome-level-adds = 加入基础内容：
 welcome-level-shows = 展示 Trindle 特有的部分：
 
 # In the card for someone who has used Trindle: where the tour is found again.
-welcome-level-again = 你可以在“所有应用”中再次打开“欢迎”。
+welcome-level-again = 在“所有应用”中再次打开“欢迎”。
 
 # What the screen reader says for the picture on the Good to know card about boxes.
-welcome-picture-know-boxes = “应用”中的“权限”：当程序访问网络或打开你的文件时通知你的开关。
+welcome-picture-know-boxes = “应用”中的“权限”。显示程序何时使用网络或打开文件的开关。
 
 # What the screen reader says for the picture on the Good to know card about updates.
 welcome-picture-know-updates = “应用”中的“更新”：“安全更新”开关已打开，每天自动更新。
 
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = 圆环中间：时间上方有“设置”“应用”等圆形按钮。
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-know-ring-bar = 任务栏的最右端。“设置”“应用”等按钮在时间和电源按钮之前。
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = “设置”中的列表，“帮助”在最底部。
@@ -555,19 +590,19 @@ welcome-picture-know-help = “设置”中的列表，“帮助”在最底部�
 welcome-page-firewall = 防火墙
 
 # The one sentence under the firewall page's title.
-welcome-sentence-firewall = 选择其他电脑能否连接到这台电脑。
+welcome-sentence-firewall = 选择其他电脑能否连接。
 
 # Heading of the first point on the firewall page.
 welcome-firewall-on = 把陌生人挡在外面
 
 # Line under it.
-welcome-firewall-on-line = 除非这台电脑先发出请求，否则网络上的任何设备都无法连到它。浏览网页、更新和打印机仍然可用。
+welcome-firewall-on-line = 除非这台电脑先发出请求，否则网络上的其他设备无法连到它。浏览网页、更新和打印机仍然可用。
 
 # Heading of the second point on the firewall page.
 welcome-firewall-ports = 端口是关闭的
 
 # Line under it.
-welcome-firewall-ports-line = 供其他人连接的程序（例如游戏服务器）需要在“设置”的“防火墙和拦截”中开放它的端口。
+welcome-firewall-ports-line = 如果其他人要连接电脑上的某个程序（例如游戏服务器），需要在“设置”的“防火墙和拦截”中开放它的端口。
 
 # The question on the firewall page.
 welcome-firewall-question = 要打开防火墙吗？
@@ -582,7 +617,7 @@ welcome-firewall-no = 保持关闭
 welcome-firewall-choice = 防火墙
 
 # Small note under the answers.
-welcome-firewall-settings = 你可以稍后在“设置”的“防火墙和拦截”中更改。
+welcome-firewall-settings = 以后可在“设置”的“防火墙和拦截”中更改。
 
 # Red words when the firewall could not be switched and no reason was given.
 welcome-firewall-not-changed = Trindle 无法更改防火墙。
@@ -637,7 +672,7 @@ welcome-wifi-join = 加入
 welcome-wifi-cancel = 取消
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = 密码错误。请再试一次。
+welcome-wifi-wrong-password = 密码不正确。请再试一次。
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = 无法加入 { $name }。

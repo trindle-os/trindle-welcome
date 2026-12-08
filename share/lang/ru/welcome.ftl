@@ -5,6 +5,8 @@ welcome-title = Добро пожаловать в Trindle
 
 # Title of the second page, about opening the ring.
 welcome-page-ring = Откройте кольцо
+# Shown when the desktop has the bar, in place of the title above: the page about opening the menu.
+welcome-page-ring-bar = Откройте меню
 
 # Title of the third page, where the first apps are picked.
 welcome-page-apps = Выберите приложения
@@ -23,16 +25,17 @@ welcome-page-know = Полезно знать
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Всё нужное находится в одном круге, который называется кольцом.
+# Shown when the desktop has the bar, in place of the sentence above.
+welcome-sentence-hello-bar = Всё нужное находится на панели или в её меню.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Пока почти ничего не установлено, поэтому выберите нужные приложения.
+welcome-sentence-apps = Пока почти ничего не установлено, поэтому нужно выбрать приложения.
 
 # Sentence under the title of the fourth page.
 welcome-sentence-more-apps = Выберите ещё, затем установите всё выбранное одним нажатием.
 
 # Sentence under the title of the fifth page.
-# SAFETY: needs a human review before it ships
-welcome-sentence-plugins = Плагины это дополнения из «Приложений», и они делают только то, что вы разрешите.
+welcome-sentence-plugins = Плагины это дополнения из «Приложений», и они делают только то, что разрешено.
 
 # Sentence under the title of the last page.
 welcome-sentence-know = Несколько вещей, которыми Trindle отличается.
@@ -44,8 +47,7 @@ welcome-step = Шаг { $n } из { $total }
 welcome-page-spoken = { $title }. Шаг { $n } из { $total }. { $sentence }
 
 # Note written in the file that marks the tour as seen (welcome-done in the settings folder).
-# SAFETY: needs a human review before it ships
-welcome-done-file-note = Вы уже посмотрели приветственный обзор. Его можно открыть среди всех приложений. Чтобы увидеть его снова при следующем входе, удалите этот файл.
+welcome-done-file-note = Приветственный обзор уже просмотрен, его можно открыть среди всех приложений. Чтобы увидеть его снова при следующем входе, удалите файл.
 
 # Name of the round button at the foot that closes the tour.
 welcome-close = Закрыть
@@ -82,6 +84,14 @@ welcome-installed =
         [many] { $names } теперь в кольце.
        *[other] { $names } теперь в кольце.
     }
+# Foot after apps went in: they are in the menu now. Shown when the desktop has the bar, in place of the message above.
+welcome-installed-bar =
+    { $n ->
+        [one] { $names } теперь в меню.
+        [few] { $names } теперь в меню.
+        [many] { $names } теперь в меню.
+       *[other] { $names } теперь в меню.
+    }
 
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle не удалось установить приложения. { $why }
@@ -90,7 +100,7 @@ welcome-failed = Trindle не удалось установить приложе
 welcome-flatpak-refused = Flatpak не стал их устанавливать.
 
 # Foot of the apps pages: the apps picked so far.
-welcome-chosen = Вы выбрали: { $names }.
+welcome-chosen = Выбрано: { $names }.
 
 # Names of apps when there are more than three: the first two, then how many others.
 welcome-named-more = { $first }, { $second } и ещё { $more }
@@ -113,10 +123,10 @@ welcome-kind-media = Музыка и видео
 # Head of a card of apps: pictures and drawing.
 welcome-kind-pictures = Изображения и рисование
 
-# Head of a card of apps: notes and writing.
+# Head of a card of apps: notes and passwords.
 welcome-kind-notes = Заметки и пароли
 
-# Head of a card of apps: PDF and documents.
+# Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF и игры
 
 # Shown in a card of apps when none of them is on Flathub.
@@ -141,14 +151,13 @@ welcome-plugins-card = Плагины
 welcome-plugins-open = Открыть плагины в «Приложениях»
 
 # Said in the plugins card while there are none to show.
-welcome-plugins-none = Доступные плагины можно посмотреть в «Приложениях».
+welcome-plugins-none = Доступные плагины есть в «Приложениях».
 
 # The one question about crash reports.
-# SAFETY: needs a human review before it ships
-welcome-reports-question = Отправлять отчёт, когда что-то идёт не так, чтобы помочь исправить Trindle? Вы всегда увидите его первым.
+welcome-reports-question = Отправлять отчёт при возникновении проблемы, чтобы помочь исправить Trindle? Отчёт всегда показывается первым.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Это можно изменить в «Настройках», в разделе «Отчёты о сбоях».
+welcome-reports-settings = Меняется в «Настройках», в разделе «Отчёты о сбоях».
 
 # The answer that turns crash reports off.
 # SAFETY: needs a human review before it ships
@@ -160,38 +169,41 @@ welcome-reports-yes = Да, спрашивать меня
 
 # Name the screen reader gives to the choice between the two answers.
 # SAFETY: needs a human review before it ships
-welcome-reports-choice = Отправлять отчёт, когда что-то пошло не так
+welcome-reports-choice = Отправлять отчёт при возникновении проблемы
 
 # Head of a card on the last page.
 welcome-know-boxes = Приложения работают в изоляции
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-know-boxes-line = Приложение спрашивает разрешения, прежде чем получить доступ к вашим файлам, камере или микрофону.
+welcome-know-boxes-line = Приложение должно спросить разрешения, прежде чем получить доступ к файлам, камере или микрофону.
 
 # Head of a card on the last page.
 welcome-know-updates = Обновления безопасности устанавливаются автоматически
 
 # Line in that card.
-welcome-know-updates-line = Они устанавливаются каждый день без вопросов. Остальные обновления ждут, пока вы их установите.
+welcome-know-updates-line = Они устанавливаются каждый день без вопросов. Остальные обновления ждут установки.
 
 # Head of a card on the last page.
 welcome-know-ring = «Настройки» и «Приложения» находятся в кольце
+# Head of a card on the last page. Shown when the desktop has the bar, in place of the head above.
+welcome-know-ring-bar = «Настройки» и «Приложения» находятся на панели
 
 # Line in that card.
 welcome-know-ring-line = Они в середине кольца, над временем.
+# Line in that card. Shown when the desktop has the bar, in place of the line above.
+welcome-know-ring-line-bar = Они на правом краю, перед временем.
 
 # Head of a card on the last page.
 welcome-know-help = Справка находится в «Настройках»
 
 # Line in that card.
-welcome-know-help-line = Этот обзор можно открыть снова среди всех приложений. Он называется «Приветствие».
+welcome-know-help-line = Обзор можно снова открыть среди всех приложений, где он называется «Приветствие».
 
 # Title of the first page, which asks how much the person knows.
-welcome-page-level = Насколько вы знакомы с системой?
+welcome-page-level = Уровень знаний
 
 # Sentence under that title.
-welcome-sentence-level = Выберите самый близкий вам вариант, и обзор пропустит то, что вы уже знаете.
+welcome-sentence-level = Выберите самый близкий вариант, и обзор пропустит то, что уже известно.
 
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = Новичок в Linux
@@ -212,10 +224,10 @@ welcome-level-trindle = Уже работал(а) в Trindle
 welcome-level-trindle-line = Закрывает обзор сейчас и больше его не показывает.
 
 # Title of the page about files and folders.
-welcome-page-files = Ваши файлы
+welcome-page-files = Файлы
 
 # Sentence under that title.
-welcome-sentence-files = Все ваши файлы находятся в домашней папке.
+welcome-sentence-files = Все файлы находятся в домашней папке.
 
 # Title of the page about getting software.
 welcome-page-software = Установка программ
@@ -228,8 +240,7 @@ welcome-sentence-software = Приложения берутся из разде�
 welcome-page-admin = Пароль администратора
 
 # Sentence under that title.
-# SAFETY: needs a human review before it ships
-welcome-sentence-admin = Прежде чем что-то изменится для всего компьютера, вы вводите пароль.
+welcome-sentence-admin = Прежде чем что-то изменится для всего компьютера, запрашивается пароль.
 
 # Title of the page about snapshots.
 welcome-page-snapshots = Снимки
@@ -238,10 +249,10 @@ welcome-page-snapshots = Снимки
 welcome-sentence-snapshots = Trindle хранит копии системы, поэтому обновление можно отменить.
 
 # Title of the page about the person's own words.
-welcome-page-words = Ваши собственные слова
+welcome-page-words = Свои слова
 
 # Sentence under that title.
-welcome-sentence-words = Вы можете изменить любое слово в Trindle или добавить свой язык.
+welcome-sentence-words = Можно изменить любое слово в Trindle или добавить другой язык.
 
 # Head of a card on the files page.
 welcome-files-home = Домашняя папка
@@ -253,7 +264,7 @@ welcome-files-home-line = Документы, загрузки и изображ
 welcome-files-drives = Без букв дисков
 
 # Line in that card.
-welcome-files-drives-line = USB-накопитель или другой диск появляется в Folders, когда вы его подключаете.
+welcome-files-drives-line = USB-накопитель или другой диск появляется в Folders после подключения.
 
 # Head of a card on the files page.
 welcome-files-hidden = Скрытые файлы
@@ -286,19 +297,17 @@ welcome-admin-why-line = Установка чего-либо для всех и
 welcome-admin-who = Чей пароль
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-who-line = Пароль администратора. Обычно это тот, с которым вы входите.
+welcome-admin-who-line = Пароль администратора, обычно тот, с которым выполняется вход.
 
 # Head of a card on the administrator password page.
 # SAFETY: needs a human review before it ships
 welcome-admin-not = Когда он не нужен
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-not-line = Для приложений, которые вы ставите только для себя, и для ваших собственных файлов он не нужен.
+welcome-admin-not-line = Не нужен для приложений, установленных для одного человека, и для личных файлов.
 
 # Head of a card on the snapshots page.
-welcome-snap-taken = Создаются сами
+welcome-snap-taken = Создаются автоматически
 
 # Line in that card.
 welcome-snap-taken-line = В системе с Btrfs Trindle создаёт снимок до и после каждого изменения программ.
@@ -309,26 +318,26 @@ welcome-snap-boot = Если система не запускается
 # Line in that card.
 welcome-snap-boot-line = В меню загрузки выберите «Снимки Trindle», затем нужный снимок.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-change = Изменить слово
 
 # Line in that card.
-welcome-words-change-line = Найдите любое слово в Trindle и введите своё. Например, вместо «Нажмите здесь, чтобы открыть файл» можно написать «Открыть, пожалуйста».
+welcome-words-change-line = Найдите любое слово в Trindle и введите замену. Например, заменить «Нажмите здесь, чтобы открыть файл» на «Открыть, пожалуйста».
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-share = Поделиться набором
 
 # Line in that card.
-welcome-words-share-line = Экспортируйте свои слова в файл или импортируйте файл, который прислал друг. Trindle проверяет его перед использованием.
+welcome-words-share-line = Экспортируйте слова в файл или импортируйте файл от друга. Trindle проверяет его перед использованием.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-all = Все программы сразу
 
 # Line in that card.
 welcome-words-all-line = Вся Trindle берёт слова из одного места, поэтому одно изменение видно везде.
 
-# Line under the cards on the your own words page, saying where it is done.
-welcome-words-where = Это находится в «Настройках», в разделе «Регион и язык». «Справка» объясняет всё по шагам.
+# Line under the cards on the custom words page, saying where it is done.
+welcome-words-where = Находится в «Настройках», в разделе «Регион и язык». «Справка» объясняет всё по шагам.
 
 # Name of the round button that opens that Settings page.
 welcome-words-open = Открыть «Регион и язык»
@@ -338,15 +347,17 @@ welcome-sentence-ring-one = Прижмите указатель к любому 
 
 # Sentence under the title of the open-the-ring page, when the edge is set to a double click.
 welcome-sentence-ring-two = Прижмите указатель к любому краю экрана и нажмите дважды.
+# Sentence under the title of the open-the-menu page. Shown when the desktop has the bar, in place of the two sentences above.
+welcome-sentence-ring-bar = Нажмите кнопку меню на левом краю панели.
 
 # Sentence under the title of the crash reports page.
-welcome-sentence-reports-plain = Отчёты анонимны, и каждый помогает исправить то, что пошло не так.
+welcome-sentence-reports-plain = Отчёты анонимны, и каждый помогает исправить проблему.
 
 # Title of the page about the half circles at the top of the screen that show what is in use.
 welcome-page-marks = Метки вверху
 
 # Sentence under that title.
-welcome-sentence-marks = Полукруг вверху означает, что программа использует что-то ваше.
+welcome-sentence-marks = Полукруг вверху означает, что программа использует что-то личное.
 
 # Under each answer on the first page: how many pages that answer shows.
 welcome-level-pages =
@@ -361,28 +372,38 @@ welcome-level-pages =
 welcome-level-closes = Закрывает обзор
 
 # First point on the ring page, marked on the picture: the apps round the outside.
-welcome-hello-apps = Ваши приложения
+welcome-hello-apps = Приложения
 
 # Line under it.
 welcome-hello-apps-line = Они расположены по краю. Нажмите правой кнопкой на приложении, чтобы оставить его там.
+# Shown when the desktop has the bar, in place of the line above: the apps are in the menu, and keeping one puts it on the bar.
+welcome-hello-apps-line-bar = Они находятся в меню. Нажмите правой кнопкой на приложении, чтобы оставить его на панели.
 
 # Second point: the round buttons in the middle.
 welcome-hello-switches = Быстрые переключатели
 
 # Line under it.
 welcome-hello-switches-line = Звук, Wi-Fi, Bluetooth и другое. Каждое включается одним нажатием.
+# Second point on the first page, marked on the picture. Shown when the desktop has the bar, in place of the head of the quick switches: the sliders and switches in the menu's left column.
+welcome-hello-switches-bar = Ползунки и переключатели
+# Line under it. Shown when the desktop has the bar, in place of the line above.
+welcome-hello-switches-line-bar = Ползунки для звука и яркости, переключатели для микрофона, Bluetooth и Wi-Fi.
 
 # Third point: the clock.
 welcome-hello-time = Время и дата
 
 # Line under it.
 welcome-hello-time-line = Оно всегда посередине.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-time-line-bar = Оно на правом краю панели.
 
 # Fourth point: the button at the bottom of the middle that lists every app.
 welcome-hello-all = Все приложения
 
 # Line under it.
 welcome-hello-all-line = Кнопка внизу показывает их все.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-all-line-bar = Кнопка меню на левом краю панели показывает их все.
 
 # First point on the open-the-ring page.
 welcome-ring-edge = Прижмите к краю
@@ -398,6 +419,10 @@ welcome-ring-click-two = Нажмите дважды
 
 # Line under either.
 welcome-ring-click-line = Кольцо откроется посередине экрана.
+# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+welcome-ring-menu-bar = Нажмите кнопку меню
+# Line under it.
+welcome-ring-menu-line-bar = Она на левом краю панели.
 
 # Third point.
 welcome-ring-super = Или нажмите клавишу Super
@@ -410,12 +435,16 @@ welcome-ring-close = Закройте его
 
 # Line under it.
 welcome-ring-close-line = Нажмите в любом месте за его пределами или нажмите Escape.
+# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+welcome-ring-type-bar = Введите текст, чтобы найти приложение
+# Line under it.
+welcome-ring-type-line-bar = Меню сужается до подходящих приложений. Enter открывает первое.
 
 # Point on the files page, marked on the Trash.
 welcome-files-trash = Корзина
 
 # Line under it.
-welcome-files-trash-line = Удалённый файл лежит там, пока вы не очистите корзину.
+welcome-files-trash-line = Удалённый файл лежит там, пока корзина не будет очищена.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Найдите любое приложение
@@ -427,19 +456,19 @@ welcome-software-search-line = Введите название или выбер
 welcome-software-install = Установка одним нажатием
 
 # Line under it.
-welcome-software-install-line = Устанавливается только для вас, без пароля. Если потом удалить приложение, ничего не остаётся.
+welcome-software-install-line = Устанавливается только для одного человека, без пароля. Если потом удалить приложение, ничего не остаётся.
 
 # Fourth point on the administrator password page.
-welcome-admin-care = Только для того, что начали вы
+welcome-admin-care = Только для запущенного
 
 # Line under it.
-welcome-admin-care-line = Вводите его, когда изменение запросили вы сами, а не потому, что так просит сайт или сообщение.
+welcome-admin-care-line = Вводить только для изменения, запрошенного лично, а не потому, что так требует сайт или сообщение.
 
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = Пароль администратора
 
 # What the made-up password window asks.
-welcome-admin-sample-message = «Приложения» хотят установить программу для всех на этом компьютере.
+welcome-admin-sample-message = «Приложения» хотят установить программу для всех на компьютере.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Введите пароль, чтобы разрешить.
@@ -451,7 +480,7 @@ welcome-admin-sample-allow = Разрешить
 welcome-reports-anon = Анонимно
 
 # Line under it.
-welcome-reports-anon-line = В отчёте никогда нет вашего имени, адреса электронной почты и имени компьютера.
+welcome-reports-anon-line = В отчёте никогда нет имени, адреса электронной почты и имени компьютера.
 
 # Second point.
 welcome-reports-private = Ничего личного
@@ -463,7 +492,7 @@ welcome-reports-private-line = Ни файлов, ни паролей, ни на
 welcome-marks-where = Вверху посередине экрана
 
 # Line under it.
-welcome-marks-where-line = Остаётся поверх всех окон, пока программа использует что-то ваше.
+welcome-marks-where-line = Остаётся поверх всех окон, пока программа использует что-то личное.
 
 # Head of the key of colours on the marks page.
 welcome-marks-key = Что означает каждый цвет
@@ -475,19 +504,19 @@ welcome-snap-back = Вернитесь одним нажатием
 welcome-snap-back-line = Возвращает систему такой, какой она была в тот момент.
 
 # Point on the snapshots page, marked on the camera button.
-welcome-snap-take = Создайте снимок сами
+welcome-snap-take = Создать снимок сейчас
 
 # Line under it.
-welcome-snap-take-line = Это можно сделать в любой момент, прежде чем пробовать новое.
+welcome-snap-take-line = Можно сделать в любой момент, прежде чем пробовать новое.
 
 # Head of the column of the made-up word sheet that holds what Trindle says.
 welcome-words-sheet-said = Trindle говорит
 
 # Head of the column that holds the person's own words.
-welcome-words-sheet-yours = Ваши слова
+welcome-words-sheet-yours = Свои слова
 
 # Made-up own words in the sheet, in place of "Start using Trindle".
-welcome-words-sheet-start = Поехали
+welcome-words-sheet-start = Старт
 
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = Взять все
@@ -497,9 +526,13 @@ welcome-words-sheet-close = На сегодня всё
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Открытое кольцо. Приложения расположены по краю, быстрые переключатели и время посередине, а внизу кнопка всех приложений. Цифрами отмечена каждая часть.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-shot-bar = Панель вдоль низа экрана с открытым меню. Приложения заполняют меню, ползунки и переключатели в его левом столбце, кнопка меню на левом краю панели, а время на правом краю. Цифрами отмечена каждая часть.
 
 # What the screen reader says for the moving picture of opening the ring.
 welcome-picture-ring-open = Экран. Указатель движется к самому верхнему краю и нажимает, и кольцо открывается посередине. Затем нажимается клавиша Super, и кольцо открывается снова.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-open-bar = Экран с панелью внизу и открытым меню. Указатель на кнопке меню на левом краю. Под экраном клавиша Super, которая тоже открывает меню.
 
 # What the screen reader says for the screenshot of Folders.
 welcome-picture-folders = Folders с домашней папкой, внутри которой Документы, Загрузки, Музыка и Изображения. Цифрами отмечена каждая часть.
@@ -511,7 +544,7 @@ welcome-picture-apps = «Приложения», открытые на стра�
 welcome-picture-plugins-shot = «Приложения», открытые на странице «Плагины». У каждого плагина указано, что он просит, и есть кнопка установки.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Окно «Сообщить о проблеме». В нём есть поле для описания того, что пошло не так, и строка о том, что содержит отчёт.
+welcome-picture-report = Окно «Сообщить о проблеме». В нём есть поле для описания проблемы и строка о том, что содержит отчёт.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = «Настройки», «Снимки». Показан список снимков, у каждого кнопка возврата к нему, и кнопка создания нового снимка. Цифрами отмечена каждая часть.
@@ -532,7 +565,7 @@ welcome-plugins-in-apps = В «Приложениях», в разделе «П�
 welcome-plugins-in-apps-line = Каждый плагин проверяется перед добавлением в список, и устанавливается одним нажатием.
 
 # Second point on the plugins page.
-welcome-plugins-allowed = Только то, что вы разрешите
+welcome-plugins-allowed = Только разрешённое
 
 # Line under it.
 welcome-plugins-allowed-line = Каждый плагин сообщает, что ему нужно, и работает в изоляции.
@@ -550,13 +583,15 @@ welcome-level-shows = Показывает то, что относится к с
 welcome-level-again = «Приветствие» можно снова открыть среди всех приложений.
 
 # What the screen reader says for the picture on the Good to know card about boxes.
-welcome-picture-know-boxes = «Приложения», «Разрешения». Переключатели, которые сообщают вам, когда программа использует сеть или открывает ваши файлы.
+welcome-picture-know-boxes = «Приложения», «Разрешения». Переключатели, которые сообщают, когда программа использует сеть или открывает файлы.
 
 # What the screen reader says for the picture on the Good to know card about updates.
 welcome-picture-know-updates = «Приложения», «Обновления». Переключатель обновлений безопасности включён, раз в день.
 
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Середина кольца. Круглые кнопки «Настроек», «Приложений» и другие находятся над временем.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-know-ring-bar = Правый край панели. Кнопки «Настроек», «Приложений» и другие находятся перед временем и кнопкой питания.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Список в «Настройках», внизу «Справка».
@@ -565,19 +600,19 @@ welcome-picture-know-help = Список в «Настройках», внизу
 welcome-page-firewall = Брандмауэр
 
 # The one sentence under the firewall page's title.
-welcome-sentence-firewall = Выберите, могут ли другие компьютеры подключаться к этому.
+welcome-sentence-firewall = Выберите, могут ли другие компьютеры подключаться.
 
 # Heading of the first point on the firewall page.
 welcome-firewall-on = Не пускает посторонних
 
 # Line under it.
-welcome-firewall-on-line = Другие устройства в сети не могут обратиться к этому компьютеру, если он сам не обратился к ним первым. Сайты, обновления и принтеры по-прежнему работают.
+welcome-firewall-on-line = Другие устройства в сети не могут обратиться к компьютеру, если он сам не обратился к ним первым. Сайты, обновления и принтеры по-прежнему работают.
 
 # Heading of the second point on the firewall page.
 welcome-firewall-ports = Порты закрыты
 
 # Line under it.
-welcome-firewall-ports-line = Если к программе на вашем компьютере подключаются другие люди, например к игровому серверу, нужно открыть её порт в «Настройках», в разделе «Брандмауэр и блокировка».
+welcome-firewall-ports-line = Если к программе на компьютере подключаются другие люди, например к игровому серверу, нужно открыть её порт в «Настройках», в разделе «Брандмауэр и блокировка».
 
 # The question on the firewall page.
 welcome-firewall-question = Включить брандмауэр?
@@ -592,7 +627,7 @@ welcome-firewall-no = Оставить выключенным
 welcome-firewall-choice = Брандмауэр
 
 # Small note under the answers.
-welcome-firewall-settings = Это можно изменить позже в «Настройках», в разделе «Брандмауэр и блокировка».
+welcome-firewall-settings = Меняется позже в «Настройках», в разделе «Брандмауэр и блокировка».
 
 # Red words when the firewall could not be switched and no reason was given.
 welcome-firewall-not-changed = Trindle не удалось изменить брандмауэр.
@@ -618,7 +653,7 @@ welcome-connect-skip = Пропустить
 welcome-wifi-looking = Поиск сетей
 
 # Shown on that step when the computer has no Wi-Fi.
-welcome-wifi-none = В этом компьютере нет Wi-Fi.
+welcome-wifi-none = В компьютере нет Wi-Fi.
 
 # Shown on that step when Wi-Fi is switched off.
 welcome-wifi-off = Wi-Fi выключен.

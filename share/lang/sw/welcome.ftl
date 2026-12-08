@@ -6,9 +6,11 @@ welcome-title = Karibu kwenye Trindle
 
 # Title of the second page, about opening the ring.
 welcome-page-ring = Fungua duara
+# Shown when the desktop has the bar, in place of the title above: the page about opening the menu.
+welcome-page-ring-bar = Fungua menyu
 
 # Title of the third page, where the first apps are picked.
-welcome-page-apps = Chagua programu zako
+welcome-page-apps = Chagua programu
 
 # Title of the fourth page, where more apps are picked.
 welcome-page-more-apps = Zaidi za kuchagua
@@ -23,17 +25,18 @@ welcome-page-reports = Saidia kurekebisha Trindle
 welcome-page-know = Vizuri kujua
 
 # Sentence under the title of the first page.
-welcome-sentence-hello = Kila unachohitaji kiko katika duara moja linaloitwa duara.
+welcome-sentence-hello = Kila kitu kinachohitajika kiko katika mduara mmoja, unaoitwa duara.
+# Shown when the desktop has the bar, in place of the sentence above.
+welcome-sentence-hello-bar = Kila kitu kinachohitajika kiko kwenye upau au kwenye menyu yake.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Karibu hakuna kitu kilichosakinishwa bado, kwa hiyo chagua programu unazotaka.
+welcome-sentence-apps = Karibu hakuna programu iliyosakinishwa bado, kwa hiyo chagua baadhi.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Chagua zaidi, kisha sakinisha zote ulizochagua kwa kubofya mara moja.
+welcome-sentence-more-apps = Chagua zaidi, kisha sakinisha zote zilizochaguliwa kwa kubofya mara moja.
 
 # Sentence under the title of the fifth page.
-# SAFETY: needs a human review before it ships
-welcome-sentence-plugins = Programu jalizi ni nyongeza kutoka Programu, na zinaweza kufanya tu unachoruhusu.
+welcome-sentence-plugins = Programu jalizi ni nyongeza kutoka Programu, na zinaweza kufanya tu kile kinachoruhusiwa.
 
 # Sentence under the title of the last page.
 welcome-sentence-know = Mambo machache yanayofanya Trindle kuwa tofauti.
@@ -45,7 +48,7 @@ welcome-step = Hatua { $n } kati ya { $total }
 welcome-page-spoken = { $title }. Hatua { $n } kati ya { $total }. { $sentence }
 
 # Note written in the file that marks the tour as seen (welcome-done in the settings folder).
-welcome-done-file-note = Umeona ziara ya Karibu. Unaweza kuifungua kutoka Programu zote. Ili kuiona tena utakapoingia wakati ujao, futa faili hii.
+welcome-done-file-note = Ziara ya Karibu imeonekana, na hufunguliwa kutoka Programu zote. Futa faili ili kuiona tena wakati wa kuingia kunakofuata.
 
 # Name of the round button at the foot that closes the tour.
 welcome-close = Funga
@@ -80,6 +83,12 @@ welcome-installed =
         [one] { $names } iko kwenye duara sasa.
        *[other] { $names } ziko kwenye duara sasa.
     }
+# Foot after apps went in: they are in the menu now. Shown when the desktop has the bar, in place of the message above.
+welcome-installed-bar =
+    { $n ->
+        [one] { $names } iko kwenye menyu sasa.
+       *[other] { $names } ziko kwenye menyu sasa.
+    }
 
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle haikuweza kusakinisha programu. { $why }
@@ -88,7 +97,7 @@ welcome-failed = Trindle haikuweza kusakinisha programu. { $why }
 welcome-flatpak-refused = Flatpak haikukubali kuzisakinisha.
 
 # Foot of the apps pages: the apps picked so far.
-welcome-chosen = Ulichagua { $names }.
+welcome-chosen = Zilizochaguliwa: { $names }.
 
 # Names of apps when there are more than three: the first two, then how many others.
 welcome-named-more = { $first }, { $second } na { $more } zaidi
@@ -111,14 +120,14 @@ welcome-kind-media = Muziki na video
 # Head of a card of apps: pictures and drawing.
 welcome-kind-pictures = Picha na michoro
 
-# Head of a card of apps: notes and writing.
+# Head of a card of apps: notes and passwords.
 welcome-kind-notes = Maelezo na nywila
 
-# Head of a card of apps: PDF and documents.
+# Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF na michezo
 
 # Shown in a card of apps when none of them is on Flathub.
-welcome-kind-empty = Hakuna kati ya hizi kwenye Flathub kwa sasa.
+welcome-kind-empty = Hakuna iliyo kwenye Flathub kwa sasa.
 
 # Beside an app that has been installed.
 welcome-app-installed = Imesakinishwa
@@ -139,14 +148,13 @@ welcome-plugins-card = Programu jalizi
 welcome-plugins-open = Fungua programu jalizi kwenye Programu
 
 # Said in the plugins card while there are none to show.
-welcome-plugins-none = Unaweza kuona programu jalizi zilizopo kwenye Programu.
+welcome-plugins-none = Programu jalizi zilizopo ziko kwenye Programu.
 
 # The one question about crash reports.
-# SAFETY: needs a human review before it ships
-welcome-reports-question = Utume ripoti kitu kinapoharibika, ili kusaidia kurekebisha Trindle? Daima unaiona kwanza.
+welcome-reports-question = Tuma ripoti tatizo linapotokea, ili kusaidia kurekebisha Trindle? Ripoti huonyeshwa kwanza kila mara.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Unaweza kubadilisha hili kwenye Mipangilio, chini ya Ripoti za hitilafu.
+welcome-reports-settings = Hubadilishwa kwenye Mipangilio, chini ya Ripoti za hitilafu.
 
 # The answer that turns crash reports off.
 welcome-reports-no = Hapana
@@ -155,38 +163,41 @@ welcome-reports-no = Hapana
 welcome-reports-yes = Ndiyo, niulize
 
 # Name the screen reader gives to the choice between the two answers.
-welcome-reports-choice = Tuma ripoti kitu kinapoharibika
+welcome-reports-choice = Tuma ripoti tatizo linapotokea
 
 # Head of a card on the last page.
 welcome-know-boxes = Programu hufanya kazi kwenye masanduku yake
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-know-boxes-line = Programu lazima iombe kabla ya kutumia faili, kamera au kipaza sauti chako.
+welcome-know-boxes-line = Programu lazima iombe ruhusa kabla ya kutumia faili, kamera au kipaza sauti.
 
 # Head of a card on the last page.
 welcome-know-updates = Masasisho ya usalama hujisakinisha yenyewe
 
 # Line in that card.
-welcome-know-updates-line = Husakinishwa kila siku bila kuuliza. Masasisho mengine yanasubiri uyasakinishe.
+welcome-know-updates-line = Husakinishwa kila siku bila kuuliza. Masasisho mengine husubiri kusakinishwa.
 
 # Head of a card on the last page.
 welcome-know-ring = Mipangilio na Programu ziko kwenye duara
+# Head of a card on the last page. Shown when the desktop has the bar, in place of the head above.
+welcome-know-ring-bar = Mipangilio na Programu ziko kwenye upau
 
 # Line in that card.
 welcome-know-ring-line = Ziko katikati ya duara, juu ya saa.
+# Line in that card. Shown when the desktop has the bar, in place of the line above.
+welcome-know-ring-line-bar = Ziko upande wa kulia, kabla ya saa.
 
 # Head of a card on the last page.
 welcome-know-help = Msaada uko kwenye Mipangilio
 
 # Line in that card.
-welcome-know-help-line = Unaweza kufungua ziara hii tena kutoka Programu zote. Inaitwa Karibu.
+welcome-know-help-line = Fungua ziara tena kutoka Programu zote, inapoitwa Karibu.
 
 # Title of the first page, which asks how much the person knows.
-welcome-page-level = Unajua kiasi gani?
+welcome-page-level = Kiwango cha uzoefu
 
 # Sentence under that title.
-welcome-sentence-level = Chagua kinachokufaa zaidi, na ziara itaruka unachokijua.
+welcome-sentence-level = Chagua kilicho karibu zaidi, na ziara huruka kinachojulikana tayari.
 
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = Mgeni wa Linux
@@ -207,36 +218,35 @@ welcome-level-trindle = Nimewahi kutumia Trindle
 welcome-level-trindle-line = Inafunga ziara sasa na haitaionyesha tena.
 
 # Title of the page about files and folders.
-welcome-page-files = Faili zako
+welcome-page-files = Faili
 
 # Sentence under that title.
-welcome-sentence-files = Faili zako zote ziko kwenye folda yako ya nyumbani.
+welcome-sentence-files = Faili zote ziko kwenye folda ya nyumbani.
 
 # Title of the page about getting software.
 welcome-page-software = Kupata programu
 
 # Sentence under that title.
-welcome-sentence-software = Unapata programu kutoka Programu, si kutoka kwenye faili za usanidi unazopakua.
+welcome-sentence-software = Programu hutoka Programu, si kwenye faili za usanidi zilizopakuliwa kutoka wavuti.
 
 # Title of the page about the administrator password.
 # SAFETY: needs a human review before it ships
 welcome-page-admin = Nenosiri la msimamizi
 
 # Sentence under that title.
-# SAFETY: needs a human review before it ships
-welcome-sentence-admin = Kabla ya mabadiliko kuathiri kompyuta nzima, unaandika nenosiri.
+welcome-sentence-admin = Kabla ya mabadiliko kuathiri kompyuta nzima, nenosiri huombwa.
 
 # Title of the page about snapshots.
 welcome-page-snapshots = Picha za mfumo
 
 # Sentence under that title.
-welcome-sentence-snapshots = Trindle huweka nakala za mfumo, hivyo sasisho linaweza kutenguliwa.
+welcome-sentence-snapshots = Trindle huhifadhi nakala za mfumo, hivyo sasisho linaweza kutenguliwa.
 
 # Title of the page about the person's own words.
-welcome-page-words = Maneno yako mwenyewe
+welcome-page-words = Maneno maalum
 
 # Sentence under that title.
-welcome-sentence-words = Unaweza kubadilisha neno lolote ambalo Trindle inaonyesha, au kuongeza lugha yako mwenyewe.
+welcome-sentence-words = Badilisha neno lolote ambalo Trindle inaonyesha, au ongeza lugha nyingine.
 
 # Head of a card on the files page.
 welcome-files-home = Folda ya nyumbani
@@ -248,7 +258,7 @@ welcome-files-home-line = Nyaraka, Vipakuliwa na Picha viko ndani yake. Folders 
 welcome-files-drives = Hakuna herufi za diski
 
 # Line in that card.
-welcome-files-drives-line = Kijiti cha USB au diski nyingine huonekana kwenye Folders unapokichomeka.
+welcome-files-drives-line = Kijiti cha USB au diski nyingine huonekana kwenye Folders kinapochomekwa.
 
 # Head of a card on the files page.
 welcome-files-hidden = Faili zilizofichwa
@@ -281,19 +291,17 @@ welcome-admin-why-line = Kusakinisha kitu kwa kila mtu, au kubadilisha diski, hu
 welcome-admin-who = Nenosiri la nani
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-who-line = Nenosiri la msimamizi. Kwa kawaida ndilo unalotumia kuingia.
+welcome-admin-who-line = Nenosiri la msimamizi, kwa kawaida lile linalotumika kuingia.
 
 # Head of a card on the administrator password page.
 # SAFETY: needs a human review before it ships
 welcome-admin-not = Wakati haliulizi
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-not-line = Huhitaji kwa programu unazosakinisha kwa ajili yako mwenyewe, wala kwa faili zako mwenyewe.
+welcome-admin-not-line = Halihitajiki kwa programu zilizosakinishwa kwa mtu mmoja tu, wala kwa faili binafsi.
 
 # Head of a card on the snapshots page.
-welcome-snap-taken = Huchukuliwa kwa ajili yako
+welcome-snap-taken = Huchukuliwa kiotomatiki
 
 # Line in that card.
 welcome-snap-taken-line = Kwenye mfumo wa Btrfs, Trindle huchukua picha ya mfumo kabla na baada ya kila mabadiliko ya programu.
@@ -304,26 +312,26 @@ welcome-snap-boot = Ikishindwa kuanza
 # Line in that card.
 welcome-snap-boot-line = Chagua picha za mfumo za Trindle kwenye menyu ya kuwasha, kisha picha ya mfumo.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-change = Badilisha neno
 
 # Line in that card.
-welcome-words-change-line = Tafuta neno lolote Trindle inaloonyesha na uandike lako mwenyewe. Kwa mfano, unaweza kubadilisha "Bofya hapa kufungua faili" kuwa "Ifungue, brew".
+welcome-words-change-line = Tafuta neno lolote Trindle inaloonyesha na uandike mbadala. Kwa mfano, badilisha "Bofya hapa kufungua faili" kuwa "Ifungue, brew".
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-share = Shiriki karatasi
 
 # Line in that card.
-welcome-words-share-line = Hamisha maneno yako kwenye faili, au leta faili ambayo rafiki alikutumia. Trindle huikagua kabla ya kuitumia.
+welcome-words-share-line = Hamisha maneno kwenye faili, au leta faili kutoka kwa rafiki. Trindle huikagua kabla ya kuitumia.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-all = Kila programu kwa wakati mmoja
 
 # Line in that card.
 welcome-words-all-line = Trindle yote husoma maneno yake kutoka mahali pamoja, kwa hiyo badiliko moja huonekana kila mahali.
 
-# Line under the cards on the your own words page, saying where it is done.
-welcome-words-where = Utaipata kwenye Mipangilio, chini ya Eneo na lugha. Msaada unaieleza hatua kwa hatua.
+# Line under the cards on the custom words page, saying where it is done.
+welcome-words-where = Yako kwenye Mipangilio, chini ya Eneo na lugha. Msaada unaeleza hatua kwa hatua.
 
 # Name of the round button that opens that Settings page.
 welcome-words-open = Fungua Eneo na lugha
@@ -333,15 +341,17 @@ welcome-sentence-ring-one = Sukuma kielekezi kwenye ukingo wowote wa skrini na u
 
 # Sentence under the title of the open-the-ring page, when the edge is set to a double click.
 welcome-sentence-ring-two = Sukuma kielekezi kwenye ukingo wowote wa skrini na ubofye mara mbili.
+# Sentence under the title of the open-the-menu page. Shown when the desktop has the bar, in place of the two sentences above.
+welcome-sentence-ring-bar = Bofya kitufe cha menyu upande wa kushoto wa upau.
 
 # Sentence under the title of the crash reports page.
-welcome-sentence-reports-plain = Ripoti hazina majina, na kila moja husaidia kurekebisha kilichoharibika.
+welcome-sentence-reports-plain = Ripoti hazina majina, na kila moja husaidia kurekebisha tatizo.
 
 # Title of the page about the half circles at the top of the screen that show what is in use.
 welcome-page-marks = Alama za juu
 
 # Sentence under that title.
-welcome-sentence-marks = Nusu duara juu inamaanisha programu inatumia kitu chako.
+welcome-sentence-marks = Nusu duara juu inamaanisha programu inatumia kitu cha faragha.
 
 # Under each answer on the first page: how many pages that answer shows.
 welcome-level-pages =
@@ -354,28 +364,38 @@ welcome-level-pages =
 welcome-level-closes = Hufunga ziara
 
 # First point on the ring page, marked on the picture: the apps round the outside.
-welcome-hello-apps = Programu zako
+welcome-hello-apps = Programu
 
 # Line under it.
 welcome-hello-apps-line = Ziko kuzunguka nje. Bofya kulia kwenye moja ili iendelee kukaa hapo.
+# Shown when the desktop has the bar, in place of the line above: the apps are in the menu, and keeping one puts it on the bar.
+welcome-hello-apps-line-bar = Ziko kwenye menyu. Bofya kulia kwenye moja ili ibaki kwenye upau.
 
 # Second point: the round buttons in the middle.
 welcome-hello-switches = Swichi za haraka
 
 # Line under it.
 welcome-hello-switches-line = Sauti, Wi-Fi, Bluetooth na zaidi. Kila moja inahitaji kubofya mara moja.
+# Second point on the first page, marked on the picture. Shown when the desktop has the bar, in place of the head of the quick switches: the sliders and switches in the menu's left column.
+welcome-hello-switches-bar = Vitelezi na swichi
+# Line under it. Shown when the desktop has the bar, in place of the line above.
+welcome-hello-switches-line-bar = Vitelezi vya sauti na mwangaza, swichi za maikrofoni, Bluetooth na Wi-Fi.
 
 # Third point: the clock.
 welcome-hello-time = Saa na tarehe
 
 # Line under it.
 welcome-hello-time-line = Iko katikati kila wakati.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-time-line-bar = Iko upande wa kulia wa upau.
 
 # Fourth point: the button at the bottom of the middle that lists every app.
 welcome-hello-all = Kila programu
 
 # Line under it.
 welcome-hello-all-line = Kitufe cha chini huonyesha zote.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-all-line-bar = Kitufe cha menyu upande wa kushoto wa upau huonyesha zote.
 
 # First point on the open-the-ring page.
 welcome-ring-edge = Sukuma kwenye ukingo
@@ -391,6 +411,10 @@ welcome-ring-click-two = Bofya mara mbili
 
 # Line under either.
 welcome-ring-click-line = Duara hufunguka katikati ya skrini.
+# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+welcome-ring-menu-bar = Bofya kitufe cha menyu
+# Line under it.
+welcome-ring-menu-line-bar = Kiko upande wa kushoto wa upau.
 
 # Third point.
 welcome-ring-super = Au bonyeza kitufe cha Super
@@ -403,12 +427,16 @@ welcome-ring-close = Lifunge
 
 # Line under it.
 welcome-ring-close-line = Bofya popote nje yake, au bonyeza Escape.
+# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+welcome-ring-type-bar = Andika ili kupata programu
+# Line under it.
+welcome-ring-type-line-bar = Menyu hupunguka hadi programu zinazolingana. Enter hufungua ya kwanza.
 
 # Point on the files page, marked on the Trash.
 welcome-files-trash = Tupio
 
 # Line under it.
-welcome-files-trash-line = Faili iliyofutwa husubiri hapo mpaka uliondoe.
+welcome-files-trash-line = Faili iliyofutwa husubiri hapo hadi pipa la taka lifutwe.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Tafuta programu yoyote
@@ -420,22 +448,22 @@ welcome-software-search-line = Andika jina, au vinjari kwa aina upande wa kushot
 welcome-software-install = Kubofya mara moja kunaisakinisha
 
 # Line under it.
-welcome-software-install-line = Husakinishwa kwa ajili yako tu, bila nenosiri. Ukiiondoa baadaye, hakuna kinachobaki nyuma.
+welcome-software-install-line = Husakinishwa kwa mtu mmoja tu, bila nenosiri. Kuiondoa baadaye hakuachi chochote nyuma.
 
 # Fourth point on the administrator password page.
-welcome-admin-care = Kwa ulichoanzisha tu
+welcome-admin-care = Kwa kilichoanzishwa tu
 
 # Line under it.
-welcome-admin-care-line = Liandike tu kwa mabadiliko uliyoomba mwenyewe, kamwe si kwa sababu tovuti au ujumbe unakuambia.
+welcome-admin-care-line = Liandike tu kwa mabadiliko yaliyoombwa binafsi, kamwe si kwa sababu tovuti au ujumbe unasema hivyo.
 
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = Nenosiri la msimamizi
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Programu inataka kusakinisha programu kwa ajili ya kila mtu kwenye kompyuta hii.
+welcome-admin-sample-message = Programu inataka kusakinisha programu kwa ajili ya kila mtu kwenye kompyuta.
 
 # The line under it in the made-up window.
-welcome-admin-sample-note = Andika nenosiri lako ili kuruhusu.
+welcome-admin-sample-note = Andika nenosiri ili kuruhusu.
 
 # The main button of the made-up window.
 welcome-admin-sample-allow = Ruhusu
@@ -444,7 +472,7 @@ welcome-admin-sample-allow = Ruhusu
 welcome-reports-anon = Bila jina
 
 # Line under it.
-welcome-reports-anon-line = Ripoti haina kamwe jina lako, anwani yako ya barua pepe wala jina la kompyuta.
+welcome-reports-anon-line = Ripoti haina kamwe jina, anwani ya barua pepe wala jina la kompyuta.
 
 # Second point.
 welcome-reports-private = Hakuna cha faragha
@@ -456,7 +484,7 @@ welcome-reports-private-line = Hakuna faili, nywila wala majina ya Wi-Fi. Majina
 welcome-marks-where = Juu katikati ya skrini
 
 # Line under it.
-welcome-marks-where-line = Hukaa juu ya kila dirisha programu inapotumia kitu chako.
+welcome-marks-where-line = Hukaa juu ya kila dirisha programu inapotumia kitu cha faragha.
 
 # Head of the key of colours on the marks page.
 welcome-marks-key = Maana ya kila rangi
@@ -468,7 +496,7 @@ welcome-snap-back = Rudi nyuma kwa kubofya mara moja
 welcome-snap-back-line = Hurudisha mfumo kama ulivyokuwa wakati huo.
 
 # Point on the snapshots page, marked on the camera button.
-welcome-snap-take = Chukua mwenyewe
+welcome-snap-take = Chukua sasa
 
 # Line under it.
 welcome-snap-take-line = Fanya hivyo wakati wowote, kabla ya kujaribu kitu kipya.
@@ -477,10 +505,10 @@ welcome-snap-take-line = Fanya hivyo wakati wowote, kabla ya kujaribu kitu kipya
 welcome-words-sheet-said = Trindle inasema
 
 # Head of the column that holds the person's own words.
-welcome-words-sheet-yours = Maneno yako
+welcome-words-sheet-yours = Maneno maalum
 
 # Made-up own words in the sheet, in place of "Start using Trindle".
-welcome-words-sheet-start = Twende
+welcome-words-sheet-start = Anza
 
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = Zipate zote
@@ -490,9 +518,13 @@ welcome-words-sheet-close = Basi kwa sasa
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Duara likiwa wazi. Programu ziko kuzunguka nje, swichi za haraka na saa ziko katikati, na kitufe cha programu zote kiko chini. Nambari zinaonyesha kila sehemu.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-shot-bar = Upau kando ya chini ya skrini, menyu yake ikiwa wazi. Programu zinajaza menyu, vitelezi na swichi ziko kwenye safu yake ya kushoto, kitufe cha menyu kiko upande wa kushoto wa upau na saa iko upande wa kulia. Nambari zinaonyesha kila sehemu.
 
 # What the screen reader says for the moving picture of opening the ring.
 welcome-picture-ring-open = Skrini. Kielekezi kinaenda kwenye ukingo wa juu kabisa na kubofya, na duara hufunguka katikati. Kisha kitufe cha Super kinabonyezwa, na duara hufunguka tena.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-open-bar = Skrini yenye upau kando ya chini na menyu yake ikiwa wazi. Kielekezi kiko kwenye kitufe cha menyu upande wa kushoto. Chini ya skrini ni kitufe cha Super, ambacho pia hufungua menyu.
 
 # What the screen reader says for the screenshot of Folders.
 welcome-picture-folders = Folda zikionyesha folda ya nyumbani, yenye Nyaraka, Vipakuliwa, Muziki na Picha ndani yake. Nambari zinaonyesha kila sehemu.
@@ -504,7 +536,7 @@ welcome-picture-apps = Programu, zikiwa wazi kwenye Gundua. Kuna kisanduku cha k
 welcome-picture-plugins-shot = Programu, zikiwa wazi kwenye Programu jalizi. Kila programu jalizi inaonyesha inachoomba, na ina kitufe cha kusakinisha.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Dirisha la Ripoti tatizo. Lina kisanduku cha kueleza kilichoharibika, na mstari unaosema ripoti ina nini.
+welcome-picture-report = Dirisha la Ripoti tatizo. Lina kisanduku cha kueleza tatizo, na mstari unaosema ripoti ina nini.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Mipangilio, Picha za mfumo. Inaonyesha orodha ya picha za mfumo, kila moja ikiwa na kitufe cha kurudi kwake, na kitufe cha kuchukua mpya. Nambari zinaonyesha kila sehemu.
@@ -525,7 +557,7 @@ welcome-plugins-in-apps = Kwenye Programu, chini ya Programu jalizi
 welcome-plugins-in-apps-line = Kila programu jalizi hujaribiwa kabla ya kuorodheshwa, na kubofya mara moja kunaisakinisha.
 
 # Second point on the plugins page.
-welcome-plugins-allowed = Unachoruhusu tu
+welcome-plugins-allowed = Kinachoruhusiwa tu
 
 # Line under it.
 welcome-plugins-allowed-line = Kila programu jalizi inasema inachohitaji, na hufanya kazi kwenye sanduku lake.
@@ -540,16 +572,18 @@ welcome-level-adds = Huongeza misingi:
 welcome-level-shows = Huonyesha sehemu za Trindle yenyewe:
 
 # In the card for someone who has used Trindle: where the tour is found again.
-welcome-level-again = Unaweza kufungua Karibu tena kutoka Programu zote.
+welcome-level-again = Fungua Karibu tena kutoka Programu zote.
 
 # What the screen reader says for the picture on the Good to know card about boxes.
-welcome-picture-know-boxes = Programu, Ruhusa. Swichi zinazokujulisha programu inapotumia mtandao au kufungua faili zako.
+welcome-picture-know-boxes = Programu, Ruhusa. Swichi zinazoonyesha programu inapotumia mtandao au kufungua faili.
 
 # What the screen reader says for the picture on the Good to know card about updates.
 welcome-picture-know-updates = Programu, Masasisho. Swichi ya Masasisho ya usalama imewashwa, ikiwekwa kila siku.
 
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Katikati ya duara. Vitufe vya mviringo vya Mipangilio, Programu na zaidi viko juu ya saa.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-know-ring-bar = Upande wa kulia wa upau. Vitufe vya Mipangilio, Programu na zaidi viko kabla ya saa na kitufe cha nguvu.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Orodha kwenye Mipangilio, ikiwa na Msaada chini.
@@ -558,19 +592,19 @@ welcome-picture-know-help = Orodha kwenye Mipangilio, ikiwa na Msaada chini.
 welcome-page-firewall = Ngome ya moto
 
 # The one sentence under the firewall page's title.
-welcome-sentence-firewall = Chagua kama kompyuta nyingine zinaweza kuunganishwa na hii.
+welcome-sentence-firewall = Chagua kama kompyuta nyingine zinaweza kuunganishwa.
 
 # Heading of the first point on the firewall page.
 welcome-firewall-on = Huwazuia wageni
 
 # Line under it.
-welcome-firewall-on-line = Vifaa vingine kwenye mtandao haviwezi kufikia kompyuta hii isipokuwa yenyewe iliwasiliana navyo kwanza. Kuvinjari, masasisho na vichapishi bado hufanya kazi.
+welcome-firewall-on-line = Vifaa vingine kwenye mtandao haviwezi kufikia kompyuta isipokuwa yenyewe iliwasiliana navyo kwanza. Kuvinjari, masasisho na vichapishi bado hufanya kazi.
 
 # Heading of the second point on the firewall page.
 welcome-firewall-ports = Milango imefungwa
 
 # Line under it.
-welcome-firewall-ports-line = Ikiwa watu wengine wanaunganisha kwenye programu iliyo kwenye kompyuta yako, kama seva ya mchezo, unahitaji kufungua mlango wake kwenye Mipangilio, chini ya Ngome ya moto na kuzuia.
+welcome-firewall-ports-line = Ikiwa watu wengine wanaunganisha kwenye programu iliyo kwenye kompyuta, kama seva ya mchezo, mlango wake lazima ufunguliwe kwenye Mipangilio, chini ya Ngome ya moto na kuzuia.
 
 # The question on the firewall page.
 welcome-firewall-question = Uwashe ngome ya moto?
@@ -585,7 +619,7 @@ welcome-firewall-no = Iache imezimwa
 welcome-firewall-choice = Ngome ya moto
 
 # Small note under the answers.
-welcome-firewall-settings = Unaweza kubadilisha hili baadaye kwenye Mipangilio, Ngome ya moto na kuzuia.
+welcome-firewall-settings = Hubadilishwa baadaye kwenye Mipangilio, chini ya Ngome ya moto na kuzuia.
 
 # Red words when the firewall could not be switched and no reason was given.
 welcome-firewall-not-changed = Trindle haikuweza kubadilisha ngome ya moto.
@@ -598,7 +632,7 @@ welcome-picture-firewall = Mipangilio, Ngome ya moto na kuzuia. Inaonyesha swich
 welcome-connect-title = Unganisha na intaneti
 
 # The one line under that title.
-welcome-connect-line = Unahitaji muunganisho ili kupata masasisho na programu mpya.
+welcome-connect-line = Muunganisho unahitajika kwa masasisho na programu mpya.
 
 # Small button of that step that opens the network settings.
 welcome-connect-choose = Mipangilio ya mtandao
@@ -610,7 +644,7 @@ welcome-connect-skip = Ruka
 welcome-wifi-looking = Inatafuta mitandao
 
 # Shown on that step when the computer has no Wi-Fi.
-welcome-wifi-none = Kompyuta hii haina Wi-Fi.
+welcome-wifi-none = Kompyuta haina Wi-Fi.
 
 # Shown on that step when Wi-Fi is switched off.
 welcome-wifi-off = Wi-Fi imezimwa.

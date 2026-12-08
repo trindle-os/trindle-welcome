@@ -1442,16 +1442,16 @@ dependencies = [
 
 [[package]]
 name = "trindle-common"
-version = "0.9.1-beta.4"
-source = "git+https://github.com/trindle-os/trindle-toolkit?rev=8b3a86dbe52652ad9772c4a6154ef7d247a75bb0#8b3a86dbe52652ad9772c4a6154ef7d247a75bb0"
+version = "0.9.1-beta.5"
+source = "git+https://github.com/trindle-os/trindle-toolkit?rev=1a17531f5648f46fe2a391499f03314d1cf33aaa#1a17531f5648f46fe2a391499f03314d1cf33aaa"
 dependencies = [
  "libc",
 ]
 
 [[package]]
 name = "trindle-help"
-version = "0.9.1-beta.4"
-source = "git+https://github.com/trindle-os/trindle-help?rev=cb4ce8a96e7a805d463bcdf2859c3f53fcea83fe#cb4ce8a96e7a805d463bcdf2859c3f53fcea83fe"
+version = "0.9.1-beta.5"
+source = "git+https://github.com/trindle-os/trindle-help?rev=ba8b4f072a6f676ebc3f7c48a31362997e8e210b#ba8b4f072a6f676ebc3f7c48a31362997e8e210b"
 dependencies = [
  "image",
  "libc",
@@ -1462,8 +1462,8 @@ dependencies = [
 
 [[package]]
 name = "trindle-toolkit"
-version = "0.9.1-beta.4"
-source = "git+https://github.com/trindle-os/trindle-toolkit?rev=8b3a86dbe52652ad9772c4a6154ef7d247a75bb0#8b3a86dbe52652ad9772c4a6154ef7d247a75bb0"
+version = "0.9.1-beta.5"
+source = "git+https://github.com/trindle-os/trindle-toolkit?rev=1a17531f5648f46fe2a391499f03314d1cf33aaa#1a17531f5648f46fe2a391499f03314d1cf33aaa"
 dependencies = [
  "ab_glyph_rasterizer",
  "accesskit",
@@ -1496,7 +1496,7 @@ dependencies = [
 
 [[package]]
 name = "trindle-welcome"
-version = "0.2.10"
+version = "0.2.16"
 dependencies = [
  "flate2",
  "image",

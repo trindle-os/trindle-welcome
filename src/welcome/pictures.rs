@@ -1,9 +1,4 @@
-//! The Welcome's pictures: real screenshots of Trindle with numbered marks
-//! that match the points beside them, the ring opening on a screen, the
-//! administrator password window, the in-use marks at the top of the
-//! screen and a sheet of your own words. A picture that teaches a movement
-//! plays it once a run and then rests; with movement turned off it shows
-//! the finished moment, still.
+//! The Welcome's pictures.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -34,6 +29,21 @@ pub enum Photo {
     KnowUpdates,
     KnowRing,
     KnowHelp,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Pic {
+    Shot(Photo),
+    BarEnd,
+}
+
+impl Pic {
+    pub fn words(self) -> &'static str {
+        match self {
+            Pic::Shot(p) => p.words(),
+            Pic::BarEnd => t!("welcome-picture-know-ring-bar"),
+        }
+    }
 }
 
 const KEPT: usize = 4;
@@ -93,6 +103,14 @@ impl Photo {
             Photo::KnowHelp => t!("welcome-picture-know-help"),
         }
     }
+}
+
+pub fn bar_shot_words() -> &'static str {
+    t!("welcome-picture-ring-shot-bar")
+}
+
+pub fn open_bar_words() -> &'static str {
+    t!("welcome-picture-ring-open-bar")
 }
 
 pub fn admin_words() -> &'static str {
@@ -184,7 +202,6 @@ fn photo_in(canvas: &mut PixmapMut, pen: &Pen, photo: Photo, room: Rect, drawn: 
     let at = fit(room, img.width() as f32 / img.height().max(1) as f32);
     let round = 10.0 * pen.scale;
     clipped(canvas, at, round, |c| drawn.draw(c, &img, at.x.round() as i32, at.y.round() as i32, at.w.round() as u32, at.h.round() as u32));
-
     if let Some(path) = rounded(at, round).filter(|_| !matches!(photo, Photo::Ring | Photo::KnowRing)) {
         let line = Stroke { width: pen.scale.max(1.0), ..Stroke::default() };
         canvas.stroke_path(&path, &paint(pen.theme.raised), &line, Transform::identity(), None);
@@ -303,10 +320,156 @@ pub fn open_ring(canvas: &mut PixmapMut, pen: &Pen, t: Option<f32>, clicks: u8, 
     key(canvas, pen, Rect { x: all.x + (all.w - kw) / 2.0, y: all.y + all.h - key_h, w: kw, h: key_h }, "Super", press);
 }
 
+pub const BAR_APPS: (f32, f32) = (0.676, 0.44);
+pub const BAR_SWITCHES: (f32, f32) = (0.29, 0.45);
+pub const BAR_TIME: (f32, f32) = (BAR_CLOCK, 0.83);
+pub const BAR_MENU_BUTTON: (f32, f32) = (BAR_MENU_X, 0.83);
+
+const BAR_TOP: f32 = 0.90;
+const MENU: (f32, f32, f32) = (0.08, 0.85, 0.30);
+const BAR_MENU_X: f32 = 0.04;
+const BAR_CLOCK: f32 = 0.90;
+
+fn part(glass: Rect, (x0, y0): (f32, f32), (x1, y1): (f32, f32)) -> Rect {
+    Rect { x: glass.x + glass.w * x0, y: glass.y + glass.h * y0, w: glass.w * (x1 - x0), h: glass.h * (y1 - y0) }
+}
+
+fn sign(canvas: &mut PixmapMut, pen: &Pen, icon: &str, at: (f32, f32), side: f32, ink: Colour) {
+    let px = side.round().max(1.0);
+    let _ = pen.icons.draw(canvas, icon, (at.0 - px / 2.0).round() as i32, (at.1 - px / 2.0).round() as i32, px as u32, 1, ink);
+}
+
+fn bar_menu_controls(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
+    let (t, s) = (pen.theme, pen.scale);
+    for (y, share) in [(0.40, 0.7), (0.50, 0.4)] {
+        let track = part(glass, (0.11, y), (0.29, y));
+        let track = Rect { y: track.y - 2.5 * s, h: 5.0 * s, ..track };
+        fill(c, track, 2.5 * s, t.raised);
+        fill(c, Rect { w: track.w * share, ..track }, 2.5 * s, t.accent);
+        circle(c, (track.x + track.w * share, track.y + track.h / 2.0), 6.0 * s, t.fg);
+    }
+    let side = glass.h * 0.075;
+    let switches = [("audio-input-microphone-symbolic", true), ("bluetooth-active-symbolic", false), ("network-wireless-symbolic", true)];
+    for (i, (icon, on)) in switches.into_iter().enumerate() {
+        let r = Rect { x: glass.x + glass.w * 0.11 + i as f32 * side * 1.3, y: glass.y + glass.h * 0.62, w: side, h: side };
+        fill(c, r, 8.0 * s, if on { t.accent } else { t.raised });
+        sign(c, pen, icon, (r.x + side / 2.0, r.y + side / 2.0), side * 0.6, if on { t.on_accent } else { t.fg });
+    }
+}
+
+fn bar_menu(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
+    let (t, s) = (pen.theme, pen.scale);
+    let menu = part(glass, (MENU.0, MENU.2), (MENU.1, BAR_TOP + 0.03));
+    fill(c, menu, 14.0 * s, t.panel);
+    bar_menu_controls(c, pen, glass);
+    let line = part(glass, (0.32, 0.36), (0.32, 0.84));
+    fill(c, Rect { w: s.max(1.0), ..line }, 0.0, t.raised);
+    let grid = part(glass, (0.34, 0.36), (0.82, 0.84));
+    let (cell_w, cell_h) = (grid.w / 5.0, grid.h / 3.0);
+    let tile = cell_h.min(cell_w) * 0.5;
+    for i in 0..15 {
+        let (col, row) = ((i % 5) as f32, (i / 5) as f32);
+        let (cx, cy) = (grid.x + cell_w * (col + 0.5), grid.y + cell_h * (row + 0.5));
+        fill(c, Rect { x: cx - tile / 2.0, y: cy - tile * 0.7, w: tile, h: tile }, 8.0 * s, theme::pair()[i % 2]);
+        fill(c, Rect { x: cx - tile * 0.4, y: cy + tile * 0.45, w: tile * 0.8, h: 3.0 * s }, 1.5 * s, t.muted);
+    }
+}
+
+fn bar_button(c: &mut PixmapMut, pen: &Pen, at: (f32, f32), side: f32, icon: &str, pressed: bool) {
+    if pressed {
+        fill(c, Rect { x: at.0 - side / 2.0, y: at.1 - side / 2.0, w: side, h: side }, 8.0 * pen.scale, pen.theme.raised);
+    }
+    sign(c, pen, icon, at, side * 0.62, pen.theme.fg);
+}
+
+fn bar_strip(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
+    let (t, s) = (pen.theme, pen.scale);
+    let strip = part(glass, (0.0, BAR_TOP), (1.0, 1.0));
+    fill(c, strip, 0.0, t.panel);
+    let menu = part(glass, (MENU.0, BAR_TOP), (MENU.1, BAR_TOP));
+    fill(c, Rect { h: s.max(1.0), ..menu }, 0.0, t.raised);
+    let (side, cy) = (strip.h * 0.72, strip.y + strip.h / 2.0);
+    let x = |share: f32| glass.x + glass.w * share;
+    bar_button(c, pen, (x(BAR_MENU_X), cy), side, "view-app-grid-symbolic", true);
+    for k in 0..3 {
+        let r = Rect { x: x(0.09) + k as f32 * side * 1.35 - side * 0.3, y: cy - side * 0.3, w: side * 0.6, h: side * 0.6 };
+        fill(c, r, 6.0 * s, theme::pair()[k % 2]);
+    }
+    let window = Rect { x: x(0.30), y: cy - side / 2.0, w: glass.w * 0.28, h: side };
+    fill(c, window, 8.0 * s, t.raised);
+    fill(c, Rect { x: window.x + side * 0.4, y: cy - side * 0.2, w: side * 0.4, h: side * 0.4 }, 4.0 * s, theme::pair()[1]);
+    fill(c, Rect { x: window.x + side * 1.0, y: cy - 1.5 * s, w: window.w * 0.4, h: 3.0 * s }, 1.5 * s, t.muted);
+    let tools = ["preferences-system-symbolic", "system-software-install-symbolic", "power-profile-performance-symbolic", "preferences-system-notifications-symbolic"];
+    for (i, icon) in tools.into_iter().enumerate() {
+        bar_button(c, pen, (x(0.68 + 0.05 * i as f32), cy), side, icon, false);
+    }
+    let (w, bar) = (glass.w * 0.06, 3.0 * s);
+    fill(c, Rect { x: x(BAR_CLOCK) - w / 2.0, y: cy - side * 0.2 - bar / 2.0, w, h: bar }, bar / 2.0, t.fg);
+    fill(c, Rect { x: x(BAR_CLOCK) - w * 0.35, y: cy + side * 0.2 - bar / 2.0, w: w * 0.7, h: bar }, bar / 2.0, t.muted);
+    bar_button(c, pen, (x(0.965), cy), side, "system-shutdown-symbolic", false);
+}
+
+fn bar_screen(canvas: &mut PixmapMut, pen: &Pen, glass: Rect) {
+    clipped(canvas, glass, 10.0 * pen.scale, |c| {
+        bar_menu(c, pen, glass);
+        bar_strip(c, pen, glass);
+    });
+}
+
+pub fn bar_shot(canvas: &mut PixmapMut, pen: &Pen, marks: &[(f32, f32)], wall: &Drawn) {
+    let Some(glass) = photo_in(canvas, pen, Photo::Wallpaper, whole(canvas), wall) else { return };
+    bar_screen(canvas, pen, glass);
+    for (i, (x, y)) in marks.iter().enumerate() {
+        number(canvas, pen, i + 1, (glass.x + glass.w * x, glass.y + glass.h * y), MARK * pen.scale);
+    }
+}
+
+pub fn open_bar(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
+    let (th, s) = (pen.theme, pen.scale);
+    let all = whole(canvas);
+    let key_h = (all.h * 0.13).clamp(28.0 * s, 52.0 * s);
+    let room = Rect { h: all.h - key_h - 14.0 * s, ..all };
+    let Some(glass) = photo_in(canvas, pen, Photo::Wallpaper, room, wall) else { return };
+    bar_screen(canvas, pen, glass);
+    let unit = (glass.h / 220.0).max(0.6 * s);
+    pointer(canvas, th, (glass.x + glass.w * BAR_MENU_X, glass.y + glass.h * (BAR_TOP + 1.0) / 2.0), unit);
+    let kw = key_h * 2.6;
+    key(canvas, pen, Rect { x: all.x + (all.w - kw) / 2.0, y: all.y + all.h - key_h, w: kw, h: key_h }, "Super", 0.0);
+}
+
+pub fn bar_end(canvas: &mut PixmapMut, pen: &Pen) {
+    let (t, s) = (pen.theme, pen.scale);
+    let all = whole(canvas);
+    let h = (all.h * 0.6).min(all.w * 0.12);
+    let strip = Rect { y: all.y + (all.h - h) / 2.0, h, ..all };
+    fill(canvas, strip, 12.0 * s, t.bg);
+    let (side, step, cy) = (h * 0.62, strip.w / 8.0, strip.y + h / 2.0);
+    let tools = ["preferences-system-symbolic", "system-software-install-symbolic", "power-profile-performance-symbolic", "drive-harddisk-symbolic"];
+    for (i, icon) in tools.into_iter().enumerate() {
+        let at = (strip.x + step * (0.7 + i as f32), cy);
+        let lit = i < 2;
+        if lit {
+            fill(canvas, Rect { x: at.0 - side / 2.0, y: at.1 - side / 2.0, w: side, h: side }, 8.0 * s, t.accent);
+        }
+        sign(canvas, pen, icon, at, side * 0.6, if lit { t.on_accent } else { t.fg });
+    }
+    let (w, bar) = (step * 1.1, 3.0 * s);
+    let clock = strip.x + step * 5.2;
+    fill(canvas, Rect { x: clock - w / 2.0, y: cy - side * 0.2 - bar / 2.0, w, h: bar }, bar / 2.0, t.fg);
+    fill(canvas, Rect { x: clock - w * 0.35, y: cy + side * 0.2 - bar / 2.0, w: w * 0.7, h: bar }, bar / 2.0, t.muted);
+    sign(canvas, pen, "system-shutdown-symbolic", (strip.x + step * 7.0, cy), side * 0.6, t.fg);
+}
+
+pub fn know(canvas: &mut PixmapMut, pen: &Pen, pic: Pic, drawn: &Drawn) {
+    match pic {
+        Pic::Shot(photo) => shot(canvas, pen, photo, &[], drawn),
+        Pic::BarEnd => bar_end(canvas, pen),
+    }
+}
+
 fn half_circle(canvas: &mut PixmapMut, (x, top): (f32, f32), r: f32, c: Colour) {
     let mut pb = PathBuilder::new();
     pb.move_to(x - r, top);
-
     let k = 0.552_284_8 * r;
     pb.cubic_to(x - r, top + k, x - k, top + r, x, top + r);
     pb.cubic_to(x + k, top + r, x + r, top + k, x + r, top);
@@ -334,7 +497,6 @@ pub fn marks(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
     let shown = [Kind::Microphone, Kind::Camera, Kind::Screen];
     let r = glass.w * 0.045;
     clipped(canvas, glass, 10.0 * s, |c| {
-
         let win = Rect { x: glass.x + glass.w * 0.08, y: glass.y + glass.h * 0.3, w: glass.w * 0.84, h: glass.h };
         fill(c, win, 14.0 * s, t.panel);
         fill(c, Rect { h: glass.h * 0.12, ..win }, 14.0 * s, t.raised);
@@ -344,7 +506,6 @@ pub fn marks(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
             let x = glass.x + (glass.w - span) / 2.0 + r + i as f32 * (2.0 * r + gap);
             half_circle(c, (x, glass.y), r, kind_colour(kind, t.light));
         }
-
         fill(c, Rect { h: 2.0 * s, ..glass }, 0.0, t.raised);
         let span_end = glass.x + (glass.w + span) / 2.0;
         number(c, pen, 1, (span_end + r * 1.4, glass.y + r * 0.9), MARK * s);
@@ -372,7 +533,6 @@ pub fn sheet(canvas: &mut PixmapMut, pen: &Pen, rows: &[(&str, &str)]) {
         fitted(canvas, pen, said, (table.x + pad, cy), (size, 400), table.w / 2.0 - 2.0 * pad, t.fg);
         let yours_box = Rect { x: mid + pad / 2.0, y: y + 6.0 * s, w: table.w / 2.0 - pad, h: row_h - 18.0 * s };
         if i == 0 {
-
             fill(canvas, yours_box, 6.0 * s, t.bg);
             if let Some(path) = rounded(yours_box, 6.0 * s) {
                 canvas.stroke_path(&path, &paint(t.accent), &Stroke { width: 1.5 * s, ..Stroke::default() }, Transform::identity(), None);
@@ -393,7 +553,6 @@ pub fn admin(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
     let pad = 18.0 * s;
     let inner = w - 2.0 * pad;
     let size = theme::sheet().text.0 * s;
-
     let msg_h = pen.fonts.layout(t!("welcome-admin-sample-message"), &Style::new(size * 1.05), Some(inner)).height;
     let note_h = pen.fonts.layout(t!("welcome-admin-sample-note"), &Style::new(size * 0.9), Some(inner)).height;
     let (badge, field, button) = (32.0 * s, 36.0 * s, 34.0 * s);

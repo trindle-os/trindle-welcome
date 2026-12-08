@@ -6,9 +6,11 @@ welcome-title = مرحبًا بك في Trindle
 
 # Title of the second page, about opening the ring.
 welcome-page-ring = افتح الحلقة
+# Shown when the desktop has the bar, in place of the title above: the page about opening the menu.
+welcome-page-ring-bar = افتح القائمة
 
 # Title of the third page, where the first apps are picked.
-welcome-page-apps = اختر تطبيقاتك
+welcome-page-apps = اختر التطبيقات
 
 # Title of the fourth page, where more apps are picked.
 welcome-page-more-apps = المزيد للاختيار
@@ -23,17 +25,18 @@ welcome-page-reports = ساعد في إصلاح Trindle
 welcome-page-know = من الجيد أن تعرف
 
 # Sentence under the title of the first page.
-welcome-sentence-hello = كل ما تحتاجه في دائرة واحدة تسمى الحلقة.
+welcome-sentence-hello = كل ما يلزم موجود في دائرة واحدة تسمى الحلقة.
+# Shown when the desktop has the bar, in place of the sentence above.
+welcome-sentence-hello-bar = كل ما يلزم موجود في الشريط أو في قائمته.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = لا يكاد يوجد شيء مثبّت بعد، فاختر التطبيقات التي تريدها.
+welcome-sentence-apps = لا يكاد يوجد شيء مثبّت بعد، فاختر بعض التطبيقات.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = اختر المزيد، ثم ثبّت كل ما اخترته بنقرة واحدة.
+welcome-sentence-more-apps = اختر المزيد، ثم ثبّت كل ما اختير بنقرة واحدة.
 
-# SAFETY: needs a human review before it ships
 # Sentence under the title of the fifth page.
-welcome-sentence-plugins = الإضافات أدوات إضافية تأتي من Apps، وكل منها يفعل فقط ما تسمح به.
+welcome-sentence-plugins = الإضافات أدوات إضافية من Apps، ولا تفعل إلا ما يُسمح به.
 
 # Sentence under the title of the last page.
 welcome-sentence-know = بضعة أشياء تميّز Trindle.
@@ -45,7 +48,7 @@ welcome-step = الخطوة { $n } من { $total }
 welcome-page-spoken = { $title }. الخطوة { $n } من { $total }. { $sentence }
 
 # Note written in the file that marks the tour as seen (welcome-done in the settings folder).
-welcome-done-file-note = لقد شاهدت جولة الترحيب. يمكنك فتحها من كل التطبيقات. لرؤيتها مرة أخرى عند تسجيل الدخول التالي، احذف هذا الملف.
+welcome-done-file-note = شوهدت جولة الترحيب، وتُفتح من كل التطبيقات. احذف الملف لرؤيتها مرة أخرى عند تسجيل الدخول التالي.
 
 # Name of the round button at the foot that closes the tour.
 welcome-close = إغلاق
@@ -85,6 +88,16 @@ welcome-installed =
         [many] { $names } في الحلقة الآن.
        *[other] { $names } في الحلقة الآن.
     }
+# Foot after apps went in: they are in the menu now. Shown when the desktop has the bar, in place of the message above.
+welcome-installed-bar =
+    { $n ->
+        [zero] { $names } في القائمة الآن.
+        [one] { $names } في القائمة الآن.
+        [two] { $names } في القائمة الآن.
+        [few] { $names } في القائمة الآن.
+        [many] { $names } في القائمة الآن.
+       *[other] { $names } في القائمة الآن.
+    }
 
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = تعذّر على Trindle تثبيت التطبيقات. { $why }
@@ -93,7 +106,7 @@ welcome-failed = تعذّر على Trindle تثبيت التطبيقات. { $why
 welcome-flatpak-refused = لم يقبل Flatpak تثبيتها.
 
 # Foot of the apps pages: the apps picked so far.
-welcome-chosen = اخترت { $names }.
+welcome-chosen = المختار: { $names }.
 
 # Names of apps when there are more than three: the first two, then how many others.
 welcome-named-more = { $first } و{ $second } و{ $more } آخرين
@@ -116,10 +129,10 @@ welcome-kind-media = الموسيقى والفيديو
 # Head of a card of apps: pictures and drawing.
 welcome-kind-pictures = الصور والرسم
 
-# Head of a card of apps: notes and writing.
+# Head of a card of apps: notes and passwords.
 welcome-kind-notes = الملاحظات وكلمات المرور
 
-# Head of a card of apps: PDF and documents.
+# Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF والألعاب
 
 # Shown in a card of apps when none of them is on Flathub.
@@ -144,14 +157,13 @@ welcome-plugins-card = الإضافات
 welcome-plugins-open = فتح الإضافات في التطبيقات
 
 # Said in the plugins card while there are none to show.
-welcome-plugins-none = يمكنك رؤية الإضافات المتاحة في التطبيقات.
+welcome-plugins-none = الإضافات المتاحة موجودة في Apps.
 
-# SAFETY: needs a human review before it ships
 # The one question about crash reports.
-welcome-reports-question = هل تريد إرسال تقرير عند حدوث خطأ، للمساعدة في إصلاح Trindle؟ سترى التقرير دائمًا أولًا.
+welcome-reports-question = إرسال تقرير عند حدوث مشكلة، للمساعدة في إصلاح Trindle؟ يُعرض التقرير دائمًا أولًا.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = يمكنك تغيير هذا من الإعدادات، ضمن تقارير الأعطال.
+welcome-reports-settings = قابل للتغيير من الإعدادات، ضمن تقارير الأعطال.
 
 # SAFETY: needs a human review before it ships
 # The answer that turns crash reports off.
@@ -163,38 +175,41 @@ welcome-reports-yes = نعم، اسألني
 
 # SAFETY: needs a human review before it ships
 # Name the screen reader gives to the choice between the two answers.
-welcome-reports-choice = إرسال تقرير عند حدوث خطأ
+welcome-reports-choice = إرسال تقرير عند حدوث مشكلة
 
 # Head of a card on the last page.
 welcome-know-boxes = التطبيقات تعمل في صناديقها الخاصة
 
-# SAFETY: needs a human review before it ships
 # Line in that card.
-welcome-know-boxes-line = على التطبيق أن يسألك قبل أن يستخدم ملفاتك أو الكاميرا أو الميكروفون.
+welcome-know-boxes-line = على التطبيق أن يطلب الإذن قبل استخدام الملفات أو الكاميرا أو الميكروفون.
 
 # Head of a card on the last page.
 welcome-know-updates = تحديثات الأمان تُثبَّت تلقائيًا
 
 # Line in that card.
-welcome-know-updates-line = تُثبَّت كل يوم دون سؤال. أما التحديثات الأخرى فتنتظرك لتثبّتها.
+welcome-know-updates-line = تُثبَّت كل يوم دون سؤال. أما التحديثات الأخرى فتنتظر التثبيت.
 
 # Head of a card on the last page.
 welcome-know-ring = الإعدادات والتطبيقات في الحلقة
+# Head of a card on the last page. Shown when the desktop has the bar, in place of the head above.
+welcome-know-ring-bar = الإعدادات والتطبيقات على الشريط
 
 # Line in that card.
 welcome-know-ring-line = هي في وسط الحلقة، فوق الوقت.
+# Line in that card. Shown when the desktop has the bar, in place of the line above.
+welcome-know-ring-line-bar = هي في الطرف الأيسر، قبل الوقت.
 
 # Head of a card on the last page.
 welcome-know-help = المساعدة في الإعدادات
 
 # Line in that card.
-welcome-know-help-line = يمكنك فتح هذه الجولة مرة أخرى من كل التطبيقات. اسمها الترحيب.
+welcome-know-help-line = تُفتح الجولة مرة أخرى من كل التطبيقات، حيث اسمها الترحيب.
 
 # Title of the first page, which asks how much the person knows.
-welcome-page-level = كم تعرف؟
+welcome-page-level = مستوى الخبرة
 
 # Sentence under that title.
-welcome-sentence-level = اختر الأقرب إليك، وستتخطى الجولة ما تعرفه.
+welcome-sentence-level = اختر الأقرب، فتتخطى الجولة ما هو معروف.
 
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = جديد على Linux
@@ -215,36 +230,35 @@ welcome-level-trindle = استخدمت Trindle من قبل
 welcome-level-trindle-line = تُغلق الجولة الآن ولن تظهر مرة أخرى.
 
 # Title of the page about files and folders.
-welcome-page-files = ملفاتك
+welcome-page-files = الملفات
 
 # Sentence under that title.
-welcome-sentence-files = كل ملفاتك في مجلدك الرئيسي.
+welcome-sentence-files = كل الملفات في المجلد الرئيسي.
 
 # Title of the page about getting software.
 welcome-page-software = الحصول على البرامج
 
 # Sentence under that title.
-welcome-sentence-software = تحصل على التطبيقات من Apps، لا من ملفات إعداد تنزّلها.
+welcome-sentence-software = التطبيقات تأتي من Apps، لا من ملفات إعداد منزَّلة من الويب.
 
 # Title of the page about the administrator password.
 # SAFETY: needs a human review before it ships
 welcome-page-admin = كلمة مرور المسؤول
 
-# SAFETY: needs a human review before it ships
 # Sentence under that title.
-welcome-sentence-admin = قبل أي تغيير يشمل الحاسوب كله، تكتب كلمة مرور.
+welcome-sentence-admin = قبل أي تغيير يشمل الحاسوب كله، تُطلب كلمة مرور.
 
 # Title of the page about snapshots.
 welcome-page-snapshots = اللقطات
 
 # Sentence under that title.
-welcome-sentence-snapshots = يحفظ Trindle نسخًا من النظام، فيمكنك التراجع عن أي تحديث.
+welcome-sentence-snapshots = يحفظ Trindle نسخًا من النظام، فيمكن التراجع عن أي تحديث.
 
 # Title of the page about the person's own words.
-welcome-page-words = كلماتك الخاصة
+welcome-page-words = كلمات مخصصة
 
 # Sentence under that title.
-welcome-sentence-words = يمكنك تغيير أي كلمة يعرضها Trindle، أو إضافة لغتك الخاصة.
+welcome-sentence-words = تغيير أي كلمة يعرضها Trindle، أو إضافة لغة أخرى.
 
 # Head of a card on the files page.
 welcome-files-home = مجلد رئيسي
@@ -287,18 +301,16 @@ welcome-admin-why-line = التثبيت للجميع أو تغيير قرص يؤ
 welcome-admin-who = كلمة مرور من
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-who-line = كلمة مرور مسؤول، وهي عادة كلمة مرور الحساب الذي تسجل به الدخول.
+welcome-admin-who-line = كلمة مرور مسؤول، وهي عادة المستخدمة لتسجيل الدخول.
 
 # Head of a card on the administrator password page.
 welcome-admin-not = متى لا يسأل
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-not-line = التطبيقات التي تثبتها لنفسك وملفاتك الخاصة لا تحتاج إليها أبداً.
+welcome-admin-not-line = غير لازمة للتطبيقات المثبتة لشخص واحد فقط، ولا للملفات الشخصية.
 
 # Head of a card on the snapshots page.
-welcome-snap-taken = تؤخذ لك
+welcome-snap-taken = تؤخذ تلقائيًا
 
 # Line in that card.
 welcome-snap-taken-line = في نظام Btrfs يأخذ Trindle لقطة قبل كل تغيير في البرامج وبعده.
@@ -309,26 +321,26 @@ welcome-snap-boot = إن لم يبدأ التشغيل
 # Line in that card.
 welcome-snap-boot-line = في قائمة الإقلاع، اختر Trindle snapshots، ثم اختر لقطة.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-change = غيّر كلمة
 
 # Line in that card.
-welcome-words-change-line = ابحث عن أي كلمة يعرضها Trindle واكتب كلمتك. مثلًا، يمكنك استبدال "Click here to open the file" بـ "Open it, brew".
+welcome-words-change-line = ابحث عن أي كلمة يعرضها Trindle واكتب بديلًا. مثلًا، استبدل "Click here to open the file" بـ "Open it, brew".
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-share = شارك ورقة
 
 # Line in that card.
-welcome-words-share-line = صدّر كلماتك إلى ملف، أو استورد ملفًا أرسله إليك صديق. يفحصه Trindle قبل أن يستخدمه.
+welcome-words-share-line = صدّر الكلمات إلى ملف، أو استورد ملفًا من صديق. يفحصه Trindle قبل استخدامه.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-all = كل البرامج دفعة واحدة
 
 # Line in that card.
 welcome-words-all-line = يحصل Trindle كله على كلماته من مكان واحد، فيظهر أي تغيير في كل مكان.
 
-# Line under the cards on the your own words page, saying where it is done.
-welcome-words-where = ستجدها في Settings، ضمن Region and language. تشرحها Help خطوة بخطوة.
+# Line under the cards on the custom words page, saying where it is done.
+welcome-words-where = توجد في Settings، ضمن Region and language. تشرحها Help خطوة بخطوة.
 
 # Name of the round button that opens that Settings page.
 welcome-words-open = افتح Region and language
@@ -338,15 +350,17 @@ welcome-sentence-ring-one = ادفع المؤشر نحو أي حافة من ال
 
 # Sentence under the title of the open-the-ring page, when the edge is set to a double click.
 welcome-sentence-ring-two = ادفع المؤشر نحو أي حافة من الشاشة وانقر نقرًا مزدوجًا.
+# Sentence under the title of the open-the-menu page. Shown when the desktop has the bar, in place of the two sentences above.
+welcome-sentence-ring-bar = انقر زر القائمة في الطرف الأيمن من الشريط.
 
 # Sentence under the title of the crash reports page.
-welcome-sentence-reports-plain = التقارير مجهولة المصدر، وكل تقرير يساعد في إصلاح ما حدث من خطأ.
+welcome-sentence-reports-plain = التقارير مجهولة المصدر، وكل تقرير يساعد في إصلاح المشكلة.
 
 # Title of the page about the half circles at the top of the screen that show what is in use.
 welcome-page-marks = العلامات في الأعلى
 
 # Sentence under that title.
-welcome-sentence-marks = نصف الدائرة في الأعلى يعني أن برنامجًا يستخدم شيئًا يخصك.
+welcome-sentence-marks = نصف الدائرة في الأعلى يعني أن برنامجًا يستخدم شيئًا خاصًا.
 
 # Under each answer on the first page: how many pages that answer shows.
 welcome-level-pages =
@@ -363,28 +377,38 @@ welcome-level-pages =
 welcome-level-closes = تُغلق الجولة
 
 # First point on the ring page, marked on the picture: the apps round the outside.
-welcome-hello-apps = تطبيقاتك
+welcome-hello-apps = التطبيقات
 
 # Line under it.
 welcome-hello-apps-line = هي حول الحلقة من الخارج. انقر بزر الفأرة الأيمن على أحدها لإبقائه هناك.
+# Shown when the desktop has the bar, in place of the line above: the apps are in the menu, and keeping one puts it on the bar.
+welcome-hello-apps-line-bar = هي في القائمة. انقر بزر الفأرة الأيمن على أحدها لإبقائه على الشريط.
 
 # Second point: the round buttons in the middle.
 welcome-hello-switches = مفاتيح سريعة
 
 # Line under it.
 welcome-hello-switches-line = الصوت وWi-Fi وBluetooth وغيرها. كل منها بنقرة واحدة.
+# Second point on the first page, marked on the picture. Shown when the desktop has the bar, in place of the head of the quick switches: the sliders and switches in the menu's left column.
+welcome-hello-switches-bar = أشرطة تمرير ومفاتيح
+# Line under it. Shown when the desktop has the bar, in place of the line above.
+welcome-hello-switches-line-bar = أشرطة تمرير للصوت والسطوع، ومفاتيح للميكروفون وBluetooth وWi-Fi.
 
 # Third point: the clock.
 welcome-hello-time = الوقت والتاريخ
 
 # Line under it.
 welcome-hello-time-line = دائمًا في الوسط.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-time-line-bar = هو في الطرف الأيسر من الشريط.
 
 # Fourth point: the button at the bottom of the middle that lists every app.
 welcome-hello-all = كل التطبيقات
 
 # Line under it.
 welcome-hello-all-line = الزر في الأسفل يعرضها كلها.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-all-line-bar = زر القائمة في الطرف الأيمن من الشريط يعرضها كلها.
 
 # First point on the open-the-ring page.
 welcome-ring-edge = ادفع نحو حافة
@@ -400,6 +424,10 @@ welcome-ring-click-two = انقر نقرًا مزدوجًا
 
 # Line under either.
 welcome-ring-click-line = تفتح الحلقة في وسط الشاشة.
+# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+welcome-ring-menu-bar = انقر زر القائمة
+# Line under it.
+welcome-ring-menu-line-bar = هو في الطرف الأيمن من الشريط.
 
 # Third point.
 welcome-ring-super = أو اضغط مفتاح Super
@@ -412,12 +440,16 @@ welcome-ring-close = أغلقها
 
 # Line under it.
 welcome-ring-close-line = انقر في أي مكان خارجها، أو اضغط Escape.
+# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+welcome-ring-type-bar = اكتب للعثور على تطبيق
+# Line under it.
+welcome-ring-type-line-bar = تضيق القائمة إلى التطبيقات المطابقة. يفتح Enter أولها.
 
 # Point on the files page, marked on the Trash.
 welcome-files-trash = سلة المهملات
 
 # Line under it.
-welcome-files-trash-line = يبقى الملف المحذوف هناك حتى تفرغها.
+welcome-files-trash-line = يبقى الملف المحذوف هناك حتى تُفرَّغ السلة.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = ابحث عن أي تطبيق
@@ -429,22 +461,22 @@ welcome-software-search-line = اكتب اسمًا، أو تصفّح حسب ال
 welcome-software-install = نقرة واحدة تثبّته
 
 # Line under it.
-welcome-software-install-line = يُثبَّت لك وحدك، بلا كلمة مرور. وإذا أزلته لاحقًا فلن يبقى منه شيء.
+welcome-software-install-line = يُثبَّت لشخص واحد فقط، بلا كلمة مرور. وإزالته لاحقًا لا تترك شيئًا.
 
 # Fourth point on the administrator password page.
-welcome-admin-care = لما بدأته أنت فقط
+welcome-admin-care = لما بدأ تشغيله فقط
 
 # Line under it.
-welcome-admin-care-line = اكتبها فقط لتغيير طلبته بنفسك، لا لأن موقعًا أو رسالة تطلب منك ذلك.
+welcome-admin-care-line = تُكتب فقط لتغيير طُلب شخصيًا، لا لأن موقعًا أو رسالة تطلب ذلك.
 
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = كلمة مرور المسؤول
 
 # What the made-up password window asks.
-welcome-admin-sample-message = يريد Apps تثبيت برنامج لكل من يستخدم هذا الحاسوب.
+welcome-admin-sample-message = يريد Apps تثبيت برنامج لكل من يستخدم الحاسوب.
 
 # The line under it in the made-up window.
-welcome-admin-sample-note = اكتب كلمة مرورك للسماح بذلك.
+welcome-admin-sample-note = اكتب كلمة المرور للسماح بذلك.
 
 # The main button of the made-up window.
 welcome-admin-sample-allow = اسمح
@@ -453,7 +485,7 @@ welcome-admin-sample-allow = اسمح
 welcome-reports-anon = مجهول المصدر
 
 # Line under it.
-welcome-reports-anon-line = لا يحتوي التقرير أبدًا على اسمك أو بريدك الإلكتروني أو اسم الحاسوب.
+welcome-reports-anon-line = لا يحتوي التقرير أبدًا على اسم أو بريد إلكتروني أو اسم الحاسوب.
 
 # Second point.
 welcome-reports-private = لا شيء خاص
@@ -465,7 +497,7 @@ welcome-reports-private-line = لا ملفات ولا كلمات مرور ولا
 welcome-marks-where = وسط أعلى الشاشة
 
 # Line under it.
-welcome-marks-where-line = تبقى فوق كل نافذة ما دام برنامج يستخدم شيئًا يخصك.
+welcome-marks-where-line = تبقى فوق كل نافذة ما دام برنامج يستخدم شيئًا خاصًا.
 
 # Head of the key of colours on the marks page.
 welcome-marks-key = ماذا يعني كل لون
@@ -477,19 +509,19 @@ welcome-snap-back = ارجع بنقرة واحدة
 welcome-snap-back-line = يعيد النظام كما كان في تلك اللحظة.
 
 # Point on the snapshots page, marked on the camera button.
-welcome-snap-take = خذ لقطة بنفسك
+welcome-snap-take = التقط لقطة الآن
 
 # Line under it.
-welcome-snap-take-line = افعل ذلك في أي وقت، قبل أن تجرّب شيئًا جديدًا.
+welcome-snap-take-line = يمكن فعل ذلك في أي وقت، قبل تجربة شيء جديد.
 
 # Head of the column of the made-up word sheet that holds what Trindle says.
 welcome-words-sheet-said = ما يقوله Trindle
 
 # Head of the column that holds the person's own words.
-welcome-words-sheet-yours = كلماتك
+welcome-words-sheet-yours = كلمات مخصصة
 
 # Made-up own words in the sheet, in place of "Start using Trindle".
-welcome-words-sheet-start = هيا بنا
+welcome-words-sheet-start = ابدأ
 
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = ثبّتها كلها
@@ -499,9 +531,13 @@ welcome-words-sheet-close = تم الآن
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = الحلقة مفتوحة: التطبيقات حولها من الخارج، والمفاتيح السريعة والوقت في الوسط، وزر كل التطبيقات في الأسفل. تشير الأرقام إلى كل جزء.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-shot-bar = الشريط على امتداد أسفل الشاشة، وقائمته مفتوحة. التطبيقات تملأ القائمة، وأشرطة التمرير والمفاتيح في عمودها الأيمن، وزر القائمة في الطرف الأيمن من الشريط، والوقت في الطرف الأيسر. تشير الأرقام إلى كل جزء.
 
 # What the screen reader says for the moving picture of opening the ring.
 welcome-picture-ring-open = شاشة. يتحرك المؤشر إلى الحافة العليا تمامًا وينقر، فتفتح الحلقة في الوسط. ثم يُضغط مفتاح Super فتفتح مرة أخرى.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-open-bar = شاشة يمتد الشريط في أسفلها وقائمته مفتوحة. المؤشر على زر القائمة في الطرف الأيمن. أسفل الشاشة مفتاح Super الذي يفتح القائمة أيضًا.
 
 # What the screen reader says for the screenshot of Folders.
 welcome-picture-folders = Folders يعرض المجلد الرئيسي وفيه المستندات والتنزيلات والموسيقى والصور. تشير الأرقام إلى كل جزء.
@@ -513,7 +549,7 @@ welcome-picture-apps = Apps مفتوح على صفحة الاكتشاف، فيه
 welcome-picture-plugins-shot = Apps مفتوح على الإضافات: كل إضافة مع ما تطلبه وزر تثبيت.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = نافذة الإبلاغ عن مشكلة: مربع لما حدث من خطأ، وسطر يبيّن ما يحتويه التقرير.
+welcome-picture-report = نافذة الإبلاغ عن مشكلة: مربع لوصف المشكلة، وسطر يبيّن ما يحتويه التقرير.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = الإعدادات، اللقطات: قائمة اللقطات، لكل منها زر للرجوع إليها، وزر لأخذ لقطة الآن. تشير الأرقام إلى كل جزء.
@@ -534,7 +570,7 @@ welcome-plugins-in-apps = في Apps، تحت الإضافات
 welcome-plugins-in-apps-line = تُختبر كل إضافة قبل إدراجها، ونقرة واحدة تثبّتها.
 
 # Second point on the plugins page.
-welcome-plugins-allowed = فقط ما تسمح به
+welcome-plugins-allowed = فقط ما يُسمح به
 
 # Line under it.
 welcome-plugins-allowed-line = كل إضافة تذكر ما تحتاجه، وتعمل في صندوقها الخاص.
@@ -549,16 +585,18 @@ welcome-level-adds = يضيف الأساسيات:
 welcome-level-shows = يعرض ما يخص Trindle وحده:
 
 # In the card for someone who has used Trindle: where the tour is found again.
-welcome-level-again = يمكنك فتح الترحيب مرة أخرى من كل التطبيقات.
+welcome-level-again = يُفتح الترحيب مرة أخرى من كل التطبيقات.
 
 # What the screen reader says for the picture on the Good to know card about boxes.
-welcome-picture-know-boxes = Apps، الأذونات: مفاتيح لتُبلَّغ حين يصل برنامج إلى الشبكة أو يفتح ملفاتك.
+welcome-picture-know-boxes = Apps، الأذونات: مفاتيح تُظهر متى يستخدم برنامج الشبكة أو يفتح الملفات.
 
 # What the screen reader says for the picture on the Good to know card about updates.
 welcome-picture-know-updates = Apps، التحديثات: مفتاح تحديثات الأمان، مفعّل، كل يوم.
 
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = وسط الحلقة: أزرار مستديرة للإعدادات والتطبيقات وغيرها فوق الوقت.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-know-ring-bar = الطرف الأيسر من الشريط. أزرار الإعدادات والتطبيقات وغيرها قبل الوقت وزر الإيقاف.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = القائمة في الإعدادات، والمساعدة في أسفلها.
@@ -567,19 +605,19 @@ welcome-picture-know-help = القائمة في الإعدادات، والمس�
 welcome-page-firewall = جدار الحماية
 
 # The one sentence under the firewall page's title.
-welcome-sentence-firewall = اختر هل يمكن للحواسيب الأخرى الاتصال بهذا الحاسوب أم لا.
+welcome-sentence-firewall = اختر هل يمكن للحواسيب الأخرى الاتصال.
 
 # Heading of the first point on the firewall page.
 welcome-firewall-on = يُبقي الغرباء خارجًا
 
 # Line under it.
-welcome-firewall-on-line = لا تستطيع الأجهزة الأخرى على الشبكة الوصول إلى هذا الحاسوب ما لم يتصل بها هو أولًا. يبقى التصفح والتحديثات والطابعات تعمل.
+welcome-firewall-on-line = لا تصل الأجهزة الأخرى على الشبكة إلى الحاسوب ما لم يتصل بها أولًا. يبقى التصفح والتحديثات والطابعات تعمل.
 
 # Heading of the second point on the firewall page.
 welcome-firewall-ports = المنافذ مغلقة
 
 # Line under it.
-welcome-firewall-ports-line = إذا كان آخرون يتصلون ببرنامج على حاسوبك، مثل خادم لعبة، فعليك فتح منفذه في الإعدادات، ضمن جدار الحماية والحظر.
+welcome-firewall-ports-line = إذا اتصل آخرون ببرنامج على الحاسوب، مثل خادم لعبة، يجب فتح منفذه في الإعدادات، ضمن جدار الحماية والحظر.
 
 # The question on the firewall page.
 welcome-firewall-question = هل تريد تشغيل جدار الحماية؟
@@ -594,7 +632,7 @@ welcome-firewall-no = اتركه متوقفًا
 welcome-firewall-choice = جدار الحماية
 
 # Small note under the answers.
-welcome-firewall-settings = يمكنك تغيير هذا لاحقًا في الإعدادات، ضمن جدار الحماية والحظر.
+welcome-firewall-settings = قابل للتغيير لاحقًا في الإعدادات، ضمن جدار الحماية والحظر.
 
 # Red words when the firewall could not be switched and no reason was given.
 welcome-firewall-not-changed = تعذّر على Trindle تغيير جدار الحماية.
@@ -608,7 +646,7 @@ welcome-picture-firewall = الإعدادات، جدار الحماية والح
 welcome-connect-title = الاتصال بالإنترنت
 
 # The one line under that title.
-welcome-connect-line = تحتاج إلى اتصال لتلقي التحديثات والتطبيقات الجديدة.
+welcome-connect-line = الاتصال لازم للتحديثات والتطبيقات الجديدة.
 
 # Small button of that step that opens the network settings.
 welcome-connect-choose = إعدادات الشبكة
@@ -620,7 +658,7 @@ welcome-connect-skip = تخطَّ
 welcome-wifi-looking = جارٍ البحث عن شبكات
 
 # Shown on that step when the computer has no Wi-Fi.
-welcome-wifi-none = لا يوجد Wi-Fi في هذا الحاسوب.
+welcome-wifi-none = لا يوجد Wi-Fi في الحاسوب.
 
 # Shown on that step when Wi-Fi is switched off.
 welcome-wifi-off = Wi-Fi مطفأ.
@@ -649,7 +687,7 @@ welcome-wifi-join = انضم
 welcome-wifi-cancel = إلغاء
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = كلمة المرور خاطئة. حاول مرة أخرى.
+welcome-wifi-wrong-password = كلمة المرور غير صحيحة. حاول مرة أخرى.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = تعذّر الانضمام إلى { $name }.

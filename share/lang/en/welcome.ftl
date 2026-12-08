@@ -6,8 +6,10 @@
 welcome-title = Welcome to Trindle
 # Title of the second page, about opening the ring.
 welcome-page-ring = Open the ring
+# Shown when the desktop has the bar, in place of the title above: the page about opening the menu.
+welcome-page-ring-bar = Open the menu
 # Title of the third page, where the first apps are picked.
-welcome-page-apps = Choose your apps
+welcome-page-apps = Choose apps
 # Title of the fourth page, where more apps are picked.
 welcome-page-more-apps = More to choose from
 # Title of the fifth page, about plugins.
@@ -17,13 +19,15 @@ welcome-page-reports = Help fix Trindle
 # Title of the last page, with a few things worth knowing.
 welcome-page-know = Good to know
 # Sentence under the title of the first page.
-welcome-sentence-hello = Everything you need is in one circle, called the ring.
+welcome-sentence-hello = Everything needed is in one circle, called the ring.
+# Shown when the desktop has the bar, in place of the sentence above.
+welcome-sentence-hello-bar = Everything needed is on the bar or in its menu.
 # Sentence under the title of the third page.
-welcome-sentence-apps = Almost nothing is installed yet, so pick the apps you want.
+welcome-sentence-apps = Almost nothing is installed yet, so pick some apps.
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Pick some more, then install everything you've chosen with one click.
+welcome-sentence-more-apps = Pick more, then install everything chosen with one click.
 # Sentence under the title of the fifth page.
-welcome-sentence-plugins = Plugins are add-ons from Apps, and can only do what you allow.
+welcome-sentence-plugins = Plugins are add-ons from Apps, and can only do what is allowed.
 # Sentence under the title of the last page.
 welcome-sentence-know = A few things that make Trindle different.
 # Top right of every page: where the person is in the tour.
@@ -31,7 +35,7 @@ welcome-step = Step { $n } of { $total }
 # Read out by the screen reader when a page opens: its title, where it is in the tour, then its sentence.
 welcome-page-spoken = { $title }. Step { $n } of { $total }. { $sentence }
 # Note written in the file that marks the tour as seen (welcome-done in the settings folder).
-welcome-done-file-note = You have seen the Welcome tour. You can open it from All apps. To see it again at your next login, delete this file.
+welcome-done-file-note = The Welcome tour has been seen, and opens from All apps. Delete the file to see it again at the next login.
 
 ## Foot of every page
 
@@ -59,12 +63,18 @@ welcome-installed =
         [one] { $names } is in the ring now.
        *[other] { $names } are in the ring now.
     }
+# Foot after apps went in: they are in the menu now. Shown when the desktop has the bar, in place of the message above.
+welcome-installed-bar =
+    { $n ->
+        [one] { $names } is in the menu now.
+       *[other] { $names } are in the menu now.
+    }
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle couldn't install the apps. { $why }
 # Said when Flatpak gave no reason for the apps not going in.
 welcome-flatpak-refused = Flatpak wouldn't install them.
 # Foot of the apps pages: the apps picked so far.
-welcome-chosen = You chose { $names }.
+welcome-chosen = Chosen: { $names }.
 # Names of apps when there are more than three: the first two, then how many others.
 welcome-named-more = { $first }, { $second } and { $more } more
 
@@ -93,7 +103,7 @@ welcome-kind-notes = Notes and passwords
 # Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF and games
 # Shown in a card of apps when none of them is on Flathub.
-welcome-kind-empty = None of these are on Flathub just now.
+welcome-kind-empty = None are on Flathub just now.
 # Beside an app that has been installed.
 welcome-app-installed = Installed
 # Beside an app that is going in now.
@@ -110,39 +120,43 @@ welcome-plugins-card = The plugins
 # Name of the button that opens Apps at its Plugins page.
 welcome-plugins-open = Open plugins in Apps
 # Said in the plugins card while there are none to show.
-welcome-plugins-none = You can see the available plugins in Apps.
+welcome-plugins-none = Available plugins are in Apps.
 
 ## Crash reports page
 
 # The one question about crash reports.
-welcome-reports-question = Send a report when something goes wrong, to help fix Trindle? You always see it first.
+welcome-reports-question = Send a report when a problem occurs, to help fix Trindle? The report is always shown first.
 # Second note under the question about crash reports.
-welcome-reports-settings = You can change this in Settings, under Crash reports.
+welcome-reports-settings = Changeable in Settings, under Crash reports.
 # The answer that turns crash reports off.
 welcome-reports-no = No
 # The answer that turns crash reports on.
 welcome-reports-yes = Yes, ask me
 # Name the screen reader gives to the choice between the two answers.
-welcome-reports-choice = Send a report when something goes wrong
+welcome-reports-choice = Send a report when a problem occurs
 
 ## Good to know page
 
 # Head of a card on the last page.
 welcome-know-boxes = Apps run in their own boxes
 # Line in that card.
-welcome-know-boxes-line = An app has to ask before it can use your files, camera or microphone.
+welcome-know-boxes-line = An app has to ask before it can use files, camera or microphone.
 # Head of a card on the last page.
 welcome-know-updates = Security updates install automatically
 # Line in that card.
-welcome-know-updates-line = They install every day without asking. Other updates wait for you to install them.
+welcome-know-updates-line = They install every day without asking. Other updates wait to be installed.
 # Head of a card on the last page.
 welcome-know-ring = Settings and Apps are in the ring
+# Head of a card on the last page. Shown when the desktop has the bar, in place of the head above.
+welcome-know-ring-bar = Settings and Apps are on the bar
 # Line in that card.
 welcome-know-ring-line = They are in the middle of the ring, above the time.
+# Line in that card. Shown when the desktop has the bar, in place of the line above.
+welcome-know-ring-line-bar = They are at the right end, before the time.
 # Head of a card on the last page.
 welcome-know-help = Help is in Settings
 # Line in that card.
-welcome-know-help-line = You can open this tour again from All apps. It is called Welcome.
+welcome-know-help-line = Open the tour again from All apps, where it is called Welcome.
 
 ## Pictures (src/welcome/pictures.rs)
 
@@ -150,9 +164,9 @@ welcome-know-help-line = You can open this tour again from All apps. It is calle
 ## The question on the first page, and the pages added for it
 
 # Title of the first page, which asks how much the person knows.
-welcome-page-level = How much do you know?
+welcome-page-level = Experience level
 # Sentence under that title.
-welcome-sentence-level = Pick the one closest to you, and the tour skips what you know.
+welcome-sentence-level = Pick the closest one, and the tour skips what is already known.
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = New to Linux
 # Line in that answer's card.
@@ -166,25 +180,25 @@ welcome-level-trindle = Used Trindle before
 # Line in that answer's card.
 welcome-level-trindle-line = Closes the tour now and won't show it again.
 # Title of the page about files and folders.
-welcome-page-files = Your files
+welcome-page-files = Files
 # Sentence under that title.
-welcome-sentence-files = All your files are in your home folder.
+welcome-sentence-files = All files are in the home folder.
 # Title of the page about getting software.
 welcome-page-software = Getting software
 # Sentence under that title.
-welcome-sentence-software = You get apps from Apps, not from setup files you download.
+welcome-sentence-software = Apps come from Apps, not from setup files downloaded from the web.
 # Title of the page about the administrator password.
 welcome-page-admin = The administrator password
 # Sentence under that title.
-welcome-sentence-admin = Before a change affects the whole computer, you type a password.
+welcome-sentence-admin = Before a change affects the whole computer, a password is asked for.
 # Title of the page about snapshots.
 welcome-page-snapshots = Snapshots
 # Sentence under that title.
-welcome-sentence-snapshots = Trindle saves copies of the system, so you can undo an update.
+welcome-sentence-snapshots = Trindle saves copies of the system, so an update can be undone.
 # Title of the page about the person's own words.
-welcome-page-words = Your own words
+welcome-page-words = Custom words
 # Sentence under that title.
-welcome-sentence-words = You can change any word Trindle shows, or add a language of your own.
+welcome-sentence-words = Change any word Trindle shows, or add another language.
 # Head of a card on the files page.
 welcome-files-home = A home folder
 # Line in that card.
@@ -192,7 +206,7 @@ welcome-files-home-line = Documents, Downloads and Pictures are inside it. Folde
 # Head of a card on the files page.
 welcome-files-drives = No drive letters
 # Line in that card.
-welcome-files-drives-line = A USB stick or another disk appears in Folders when you plug it in.
+welcome-files-drives-line = A USB stick or another disk appears in Folders when plugged in.
 # Head of a card on the files page.
 welcome-files-hidden = Hidden files
 # Line in that card.
@@ -212,33 +226,33 @@ welcome-admin-why-line = Installing something for everyone, or changing a disk, 
 # Head of a card on the administrator password page.
 welcome-admin-who = Whose password
 # Line in that card.
-welcome-admin-who-line = An administrator's password. This is usually the one you log in with.
+welcome-admin-who-line = An administrator's password, usually the one used to log in.
 # Head of a card on the administrator password page.
 welcome-admin-not = When it does not ask
 # Line in that card.
-welcome-admin-not-line = You don't need it for apps you install just for yourself, or for your own files.
+welcome-admin-not-line = Not needed for apps installed for one person only, or for personal files.
 # Head of a card on the snapshots page.
-welcome-snap-taken = Taken for you
+welcome-snap-taken = Taken automatically
 # Line in that card.
 welcome-snap-taken-line = On a Btrfs system, Trindle takes a snapshot before and after every software change.
 # Head of a card on the snapshots page.
 welcome-snap-boot = If it won't start
 # Line in that card.
 welcome-snap-boot-line = In the boot menu, choose Trindle snapshots, then pick a snapshot.
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-change = Change a word
 # Line in that card.
-welcome-words-change-line = Find any word Trindle shows and type your own. For example, you could replace "Click here to open the file" with "Open it, brew".
-# Head of a card on the your own words page.
+welcome-words-change-line = Find any word Trindle shows and type a replacement. For example, replace "Click here to open the file" with "Open it, brew".
+# Head of a card on the custom words page.
 welcome-words-share = Share a sheet
 # Line in that card.
-welcome-words-share-line = Export your words to a file, or import one that a friend sent you. Trindle checks it before it uses it.
-# Head of a card on the your own words page.
+welcome-words-share-line = Export the words to a file, or import one from a friend. Trindle checks it before use.
+# Head of a card on the custom words page.
 welcome-words-all = Every program at once
 # Line in that card.
 welcome-words-all-line = All of Trindle gets its words from one place, so a change shows up everywhere.
-# Line under the cards on the your own words page, saying where it is done.
-welcome-words-where = You'll find it in Settings, under Region and language. Help explains it step by step.
+# Line under the cards on the custom words page, saying where it is done.
+welcome-words-where = Found in Settings, under Region and language. Help explains it step by step.
 # Name of the round button that opens that Settings page.
 welcome-words-open = Open Region and language
 
@@ -248,12 +262,14 @@ welcome-words-open = Open Region and language
 welcome-sentence-ring-one = Push the pointer against any edge of the screen and click once.
 # Sentence under the title of the open-the-ring page, when the edge is set to a double click.
 welcome-sentence-ring-two = Push the pointer against any edge of the screen and double-click.
+# Sentence under the title of the open-the-menu page. Shown when the desktop has the bar, in place of the two sentences above.
+welcome-sentence-ring-bar = Click the menu button at the left end of the bar.
 # Sentence under the title of the crash reports page.
-welcome-sentence-reports-plain = Reports are anonymous, and each one helps fix what went wrong.
+welcome-sentence-reports-plain = Reports are anonymous, and each one helps fix the problem.
 # Title of the page about the half circles at the top of the screen that show what is in use.
 welcome-page-marks = The marks at the top
 # Sentence under that title.
-welcome-sentence-marks = A half circle at the top means a program is using something of yours.
+welcome-sentence-marks = A half circle at the top means a program is using something private.
 # Under each answer on the first page: how many pages that answer shows.
 welcome-level-pages =
     { $n ->
@@ -263,21 +279,31 @@ welcome-level-pages =
 # Under the answer for someone who has used Trindle.
 welcome-level-closes = Closes the tour
 # First point on the ring page, marked on the picture: the apps round the outside.
-welcome-hello-apps = Your apps
+welcome-hello-apps = Apps
 # Line under it.
 welcome-hello-apps-line = They are round the outside. Right-click one to keep it there.
+# Shown when the desktop has the bar, in place of the line above: the apps are in the menu, and keeping one puts it on the bar.
+welcome-hello-apps-line-bar = They are in the menu. Right-click one to keep it on the bar.
 # Second point: the round buttons in the middle.
 welcome-hello-switches = Quick switches
 # Line under it.
 welcome-hello-switches-line = Sound, Wi-Fi, Bluetooth and more. Each takes one click.
+# Second point on the first page, marked on the picture. Shown when the desktop has the bar, in place of the head of the quick switches: the sliders and switches in the menu's left column.
+welcome-hello-switches-bar = Sliders and switches
+# Line under it. Shown when the desktop has the bar, in place of the line above.
+welcome-hello-switches-line-bar = Sliders for sound and brightness, switches for the microphone, Bluetooth and Wi-Fi.
 # Third point: the clock.
 welcome-hello-time = The time and date
 # Line under it.
 welcome-hello-time-line = It's always in the middle.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-time-line-bar = It's at the right end of the bar.
 # Fourth point: the button at the bottom of the middle that lists every app.
 welcome-hello-all = Every app
 # Line under it.
 welcome-hello-all-line = The button at the bottom shows all of them.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-all-line-bar = The menu button at the left end of the bar shows all of them.
 # First point on the open-the-ring page.
 welcome-ring-edge = Push against an edge
 # Line under it.
@@ -288,6 +314,10 @@ welcome-ring-click-one = Click once
 welcome-ring-click-two = Double-click
 # Line under either.
 welcome-ring-click-line = The ring opens in the middle of the screen.
+# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+welcome-ring-menu-bar = Click the menu button
+# Line under it.
+welcome-ring-menu-line-bar = It's at the left end of the bar.
 # Third point.
 welcome-ring-super = Or press the Super key
 # Line under it.
@@ -296,10 +326,14 @@ welcome-ring-super-line = It often has a Windows logo on it.
 welcome-ring-close = Close it
 # Line under it.
 welcome-ring-close-line = Click anywhere outside it, or press Escape.
+# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+welcome-ring-type-bar = Type to find an app
+# Line under it.
+welcome-ring-type-line-bar = The menu narrows to the apps that match. Enter opens the first.
 # Point on the files page, marked on the Trash.
 welcome-files-trash = The Trash
 # Line under it.
-welcome-files-trash-line = A deleted file waits there until you empty it.
+welcome-files-trash-line = A deleted file waits there until the trash is emptied.
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Search for any app
 # Line under it.
@@ -307,23 +341,23 @@ welcome-software-search-line = Type a name, or browse by kind on the left.
 # Point on the software page, marked on an app's install button.
 welcome-software-install = One click installs it
 # Line under it.
-welcome-software-install-line = It installs just for you, with no password. If you remove it later, nothing is left behind.
+welcome-software-install-line = It installs for one person only, with no password. Removing it later leaves nothing behind.
 # Fourth point on the administrator password page.
-welcome-admin-care = Only for what you started
+welcome-admin-care = Only for what was started
 # Line under it.
-welcome-admin-care-line = Only type it for a change you asked for yourself, never because a website or message tells you to.
+welcome-admin-care-line = Only type it for a change asked for personally, never because a website or message says so.
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = Administrator password
 # What the made-up password window asks.
-welcome-admin-sample-message = Apps wants to install a program for everyone on this computer.
+welcome-admin-sample-message = Apps wants to install a program for everyone on the computer.
 # The line under it in the made-up window.
-welcome-admin-sample-note = Type your password to allow it.
+welcome-admin-sample-note = Type the password to allow it.
 # The main button of the made-up window.
 welcome-admin-sample-allow = Allow
 # First point on the crash reports page.
 welcome-reports-anon = Anonymous
 # Line under it.
-welcome-reports-anon-line = A report never contains your name, your email address or the computer's name.
+welcome-reports-anon-line = A report never contains a name, an email address or the computer's name.
 # Second point.
 welcome-reports-private = Nothing private
 # Line under it.
@@ -331,7 +365,7 @@ welcome-reports-private-line = No files, passwords or Wi-Fi names. Folder names,
 # Point on the marks page, marked on the top edge of the picture.
 welcome-marks-where = Top middle of the screen
 # Line under it.
-welcome-marks-where-line = It stays on top of every window while a program is using something of yours.
+welcome-marks-where-line = It stays on top of every window while a program is using something private.
 # Head of the key of colours on the marks page.
 welcome-marks-key = What each colour means
 # Point on the snapshots page, marked on the list.
@@ -339,23 +373,27 @@ welcome-snap-back = Go back with one click
 # Line under it.
 welcome-snap-back-line = Puts the system back as it was at that moment.
 # Point on the snapshots page, marked on the camera button.
-welcome-snap-take = Take one yourself
+welcome-snap-take = Take one now
 # Line under it.
-welcome-snap-take-line = Do it any time, before you try something new.
+welcome-snap-take-line = Do it any time, before trying something new.
 # Head of the column of the made-up word sheet that holds what Trindle says.
 welcome-words-sheet-said = Trindle says
 # Head of the column that holds the person's own words.
-welcome-words-sheet-yours = Your words
+welcome-words-sheet-yours = Custom words
 # Made-up own words in the sheet, in place of "Start using Trindle".
-welcome-words-sheet-start = Let's go
+welcome-words-sheet-start = Start
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = Get them all
 # Made-up own words in the sheet, in place of "Close".
 welcome-words-sheet-close = Done for now
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = The open ring. The apps are round the outside, the quick switches and the time are in the middle, and the button for every app is at the bottom. Numbers mark each part.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-shot-bar = The bar along the bottom of the screen, with its menu open. The apps fill the menu, the sliders and switches are in its left column, the menu button is at the left end of the bar and the time is at the right end. Numbers mark each part.
 # What the screen reader says for the moving picture of opening the ring.
 welcome-picture-ring-open = A screen. The pointer moves to the very top edge and clicks, and the ring opens in the middle. Then the Super key is pressed, and the ring opens again.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-open-bar = A screen with the bar along the bottom and its menu open. The pointer is on the menu button at the left end. Below the screen is the Super key, which opens the menu too.
 # What the screen reader says for the screenshot of Folders.
 welcome-picture-folders = Folders showing the home folder, with Documents, Downloads, Music and Pictures in it. Numbers mark each part.
 # What the screen reader says for the screenshot of Apps.
@@ -363,7 +401,7 @@ welcome-picture-apps = Apps, open at Discover. There is a search box and a list 
 # What the screen reader says for the screenshot of the Plugins page in Apps.
 welcome-picture-plugins-shot = Apps, open at Plugins. Each plugin shows what it asks for, and has an install button.
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = The Report a problem window. It has a box for describing what went wrong, and a line saying what the report contains.
+welcome-picture-report = The Report a problem window. It has a box for describing the problem, and a line saying what the report contains.
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Settings, Snapshots. It shows a list of snapshots, each with a button to go back to it, and a button to take a new one. Numbers mark each part.
 # What the screen reader says for the picture of the password window.
@@ -377,7 +415,7 @@ welcome-plugins-in-apps = In Apps, under Plugins
 # Line under it.
 welcome-plugins-in-apps-line = Every plugin is tested before it is listed, and one click installs it.
 # Second point on the plugins page.
-welcome-plugins-allowed = Only what you allow
+welcome-plugins-allowed = Only what is allowed
 # Line under it.
 welcome-plugins-allowed-line = Each plugin says what it needs, and runs in its own box.
 # Head of the list of plugins on offer now, read from the catalogue.
@@ -387,13 +425,15 @@ welcome-level-adds = Adds the basics:
 # Above the list for someone who has used Linux.
 welcome-level-shows = Shows Trindle's own parts:
 # In the card for someone who has used Trindle: where the tour is found again.
-welcome-level-again = You can open Welcome again from All apps.
+welcome-level-again = Open Welcome again from All apps.
 # What the screen reader says for the picture on the Good to know card about boxes.
-welcome-picture-know-boxes = Apps, Permissions. Switches that tell you when a program uses the network or opens your files.
+welcome-picture-know-boxes = Apps, Permissions. Switches that show when a program uses the network or opens files.
 # What the screen reader says for the picture on the Good to know card about updates.
 welcome-picture-know-updates = Apps, Updates. The Security updates switch is on, set to every day.
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = The middle of the ring. Round buttons for Settings, Apps and more are above the time.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-know-ring-bar = The right end of the bar. Buttons for Settings, Apps and more are before the time and the power button.
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = The list in Settings, with Help at the bottom.
 
@@ -401,19 +441,19 @@ welcome-picture-know-help = The list in Settings, with Help at the bottom.
 welcome-page-firewall = Firewall
 
 # The one sentence under the firewall page's title.
-welcome-sentence-firewall = Choose whether other computers can connect to this one.
+welcome-sentence-firewall = Choose whether other computers can connect.
 
 # Heading of the first point on the firewall page.
 welcome-firewall-on = Keeps strangers out
 
 # Line under it.
-welcome-firewall-on-line = Other devices on the network can't reach this computer unless it contacted them first. Browsing, updates and printers still work.
+welcome-firewall-on-line = Other devices on the network can't reach the computer unless it contacted them first. Browsing, updates and printers still work.
 
 # Heading of the second point on the firewall page.
 welcome-firewall-ports = Ports are closed
 
 # Line under it.
-welcome-firewall-ports-line = If other people connect to a program on your computer, such as a game server, you need to open its port in Settings, under Firewall and blocking.
+welcome-firewall-ports-line = If other people connect to a program on the computer, such as a game server, its port must be opened in Settings, under Firewall and blocking.
 
 # The question on the firewall page.
 welcome-firewall-question = Switch on the firewall?
@@ -428,7 +468,7 @@ welcome-firewall-no = Leave it off
 welcome-firewall-choice = The firewall
 
 # Small note under the answers.
-welcome-firewall-settings = You can change this later in Settings, under Firewall and blocking.
+welcome-firewall-settings = Changeable later in Settings, under Firewall and blocking.
 
 # Red words when the firewall could not be switched and no reason was given.
 welcome-firewall-not-changed = Trindle couldn't change the firewall.
@@ -440,7 +480,7 @@ welcome-picture-firewall = Settings, Firewall and blocking. It shows the firewal
 welcome-connect-title = Connect to the internet
 
 # The one line under that title.
-welcome-connect-line = You need a connection for updates and new apps.
+welcome-connect-line = A connection is needed for updates and new apps.
 
 # Small button of that step that opens the network settings.
 welcome-connect-choose = Network settings
@@ -452,7 +492,7 @@ welcome-connect-skip = Skip
 welcome-wifi-looking = Looking for networks
 
 # Shown on that step when the computer has no Wi-Fi.
-welcome-wifi-none = This computer has no Wi-Fi.
+welcome-wifi-none = The computer has no Wi-Fi.
 
 # Shown on that step when Wi-Fi is switched off.
 welcome-wifi-off = Wi-Fi is off.
@@ -480,7 +520,7 @@ welcome-wifi-join = Join
 welcome-wifi-cancel = Cancel
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = Wrong password. Try again.
+welcome-wifi-wrong-password = Incorrect password. Try again.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Couldn't join { $name }.

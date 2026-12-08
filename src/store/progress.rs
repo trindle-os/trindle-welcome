@@ -24,7 +24,6 @@ fn percent(line: &str) -> Option<f64> {
 pub fn how_far(line: &str) -> Option<f64> {
     let line = line.trim();
     let (verb, rest) = line.split_once(' ')?;
-
     if !verb.ends_with("ing") {
         return None;
     }
@@ -59,9 +58,7 @@ fn row_size(line: &str) -> Option<f64> {
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Where {
-
     pub share: f64,
-
     pub bytes: Option<(f64, f64)>,
 }
 
@@ -72,7 +69,6 @@ pub struct Job {
 }
 
 impl Job {
-
     pub fn heard(&mut self, line: &str) -> Option<Where> {
         if let Some(size) = row_size(line) {
             self.sizes.push(size);
@@ -149,7 +145,6 @@ mod tests {
         assert_eq!(how_far("Installing app/org.mozilla.firefox/x86_64/stable"), None);
         assert_eq!(how_far("error: Flatpak refused"), None);
         assert_eq!(how_far(""), None);
-
         assert_eq!(how_far("Downloading 9.8 MB/s"), None);
     }
 

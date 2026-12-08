@@ -1,4 +1,4 @@
-# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
+# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
 welcome-common-in-use-microphone = الميكروفون قيد الاستخدام
 
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
@@ -23,10 +23,10 @@ welcome-common-in-use-input = برنامج آخر يستخدم الفأرة ول
 welcome-common-in-use-input-by = { $who } يستخدم لوحة المفاتيح والفأرة
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = برنامج يقرأ الملفات التي نسختها
+welcome-common-in-use-files = برنامج يقرأ الملفات المنسوخة
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
-welcome-common-in-use-files-by = { $who } يقرأ الملفات التي نسختها
+welcome-common-in-use-files-by = { $who } يقرأ الملفات المنسوخة
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
 welcome-common-in-use-home-network = الشبكة المنزلية قيد الاستخدام
@@ -50,7 +50,7 @@ welcome-settings-common-list-comma = { "، " }
 welcome-store-catalogue-unreadable = تعذّر على Trindle قراءة الفهرس. { $why }
 
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = تعذّر على Trindle جلب قائمة التطبيقات من Flathub. تحقق من اتصالك بالإنترنت. { $why }
+welcome-store-catalogue-not-fetched = تعذّر على Trindle جلب قائمة التطبيقات من Flathub. تحقق من الاتصال بالإنترنت. { $why }
 
 # Red words under the search box when nothing that was dropped on the window is a kind Apps takes.
 welcome-store-left-minute = تبقّت نحو دقيقة

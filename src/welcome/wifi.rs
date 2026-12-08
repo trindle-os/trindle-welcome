@@ -1,4 +1,4 @@
-//! The step asking to connect: the Wi-Fi networks near by, joined right there.
+//! The step asking to connect.
 
 use trindle_common::wifi::{signal_level, Joined, Net, Seen};
 use zeroize::Zeroizing;
@@ -37,15 +37,11 @@ pub enum WifiMsg {
 
 #[derive(Default)]
 pub(super) struct WifiStep {
-
     pub seen: Option<Seen>,
     pub reading: bool,
-
     pub typing: Option<(String, Zeroizing<String>, bool)>,
     pub joining: Option<String>,
-
     pub failed: Option<String>,
-
     pub turn: u32,
 }
 
@@ -54,7 +50,6 @@ fn keep_order(old: &[Net], near: &mut [Net]) {
 }
 
 impl Welcome {
-
     pub(super) fn look_wifi(&mut self, rescan: bool) {
         self.wifi.reading = true;
         self.ask(Ask::WifiLook(rescan));

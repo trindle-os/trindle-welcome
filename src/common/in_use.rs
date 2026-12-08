@@ -1,4 +1,4 @@
-//! The things that can be watching or listening, as the dots in the Welcome show them. A copy of Trindle's `common/in_use.rs` kept to the kinds and their looks.
+//! The things that can be watching or listening, as the dots in the Welcome show them.
 
 use crate::toolkit::t;
 
@@ -23,16 +23,12 @@ pub enum Kind {
     Camera,
     Screen,
     Input,
-
     Files,
-
     HomeNetwork,
-
     Usb,
 }
 
 impl Kind {
-
     pub const ALL: [Kind; 7] = [Kind::Microphone, Kind::Camera, Kind::Screen, Kind::Input, Kind::Files, Kind::HomeNetwork, Kind::Usb];
 
     pub fn colour_name(self) -> &'static str {
@@ -71,4 +67,3 @@ impl Kind {
         }
     }
 }
-

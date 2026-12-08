@@ -10,8 +10,8 @@ unmaintained = "workspace"
 # `cargo audit` also names three crates their authors no longer look after:
 # zbus_names (RUSTSEC-2026-0371), zvariant (RUSTSEC-2026-0370) and zvariant_derive
 # (RUSTSEC-2026-0372). They come only through accesskit_unix 0.23 (screen-reader
-# support over D-Bus) in the toolkit, not from Help itself. Each is only a warning
-# that nobody is maintaining it: no vulnerability is reported, and Help passes them
+# support over D-Bus) in the toolkit, not from the Welcome itself. Each is only a warning
+# that nobody is maintaining it: no vulnerability is reported, and the Welcome passes them
 # nothing from outside. Only the toolkit can replace them.
 ignore = [
     # quick-xml 0.38 comes only through accesskit_unix 0.23, atspi-common and

@@ -20,5 +20,3 @@ packaging/build-deb.sh target/deb
 ```
 
 Cargo fetches the Trindle Toolkit and Help from their repositories at the commits `Cargo.toml` names. To work on them together, point a `[patch]` in `.cargo/config.toml` (not committed) at the folders beside this one.
-
-Comments are stripped from the published code to keep it lean.

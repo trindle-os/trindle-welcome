@@ -1,4 +1,4 @@
-//! Test only: reads a Help page from the trindle-help version Cargo.toml names, for the checks that tie the Welcome's words to Help.
+//! Test only.
 
 use std::path::Path;
 use trindle_help::CONTENT;

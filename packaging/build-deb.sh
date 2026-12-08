@@ -46,9 +46,10 @@ Breaks: trindle (<< $main_without_welcome)
 Maintainer: Trindle <help@trindle.org>
 Description: The Welcome for Trindle: a short tour at the first login
  Opens once at the first login on a computer with Trindle, and again from All apps.
- This works only on a Wayland desktop.
+ Works only on a Wayland desktop.
 CONTROL
 cat > "$stage/DEBIAN/postinst" <<'POSTINST'
+#!/bin/sh
 set -e
 if [ "$1" = configure ] && command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database -q /usr/share/applications || true

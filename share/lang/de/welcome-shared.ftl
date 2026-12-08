@@ -1,4 +1,4 @@
-# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
+# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
 welcome-common-in-use-microphone = Mikrofon in Benutzung
 
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
@@ -22,20 +22,16 @@ welcome-common-in-use-screen = Bildschirm wird aufgenommen
 welcome-common-in-use-screen-by = Bildschirm wird aufgenommen von { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-# SAFETY: needs a human review before it ships
-welcome-common-in-use-input = Ein anderes Programm nutzt deine Maus und Tastatur
+welcome-common-in-use-input = Ein anderes Programm nutzt Maus und Tastatur
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
-# SAFETY: needs a human review before it ships
-welcome-common-in-use-input-by = { $who } nutzt deine Tastatur und Maus
+welcome-common-in-use-input-by = { $who } nutzt Tastatur und Maus
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-# SAFETY: needs a human review before it ships
-welcome-common-in-use-files = Ein Programm liest die Dateien, die du kopiert hast
+welcome-common-in-use-files = Ein Programm liest die kopierten Dateien
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
-# SAFETY: needs a human review before it ships
-welcome-common-in-use-files-by = { $who } liest die Dateien, die du kopiert hast
+welcome-common-in-use-files-by = { $who } liest die kopierten Dateien
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
 # SAFETY: needs a human review before it ships
@@ -64,7 +60,7 @@ welcome-settings-common-list-comma = { ", " }
 welcome-store-catalogue-unreadable = Trindle konnte den Katalog nicht lesen. { $why }
 
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = Trindle konnte die Liste der Apps nicht von Flathub laden. Prüfe deine Internetverbindung. { $why }
+welcome-store-catalogue-not-fetched = Trindle konnte die Liste der Apps nicht von Flathub laden. Internetverbindung prüfen. { $why }
 
 # Red words under the search box when nothing that was dropped on the window is a kind Apps takes.
 welcome-store-left-minute = noch etwa eine Minute

@@ -1,4 +1,4 @@
-# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
+# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
 welcome-common-in-use-microphone = Микрофон используется
 
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
@@ -17,16 +17,16 @@ welcome-common-in-use-screen = Идёт запись экрана
 welcome-common-in-use-screen-by = Запись экрана ведёт: { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Другая программа управляет вашей мышью и клавиатурой
+welcome-common-in-use-input = Другая программа управляет мышью и клавиатурой
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
-welcome-common-in-use-input-by = { $who } управляет вашей клавиатурой и мышью
+welcome-common-in-use-input-by = { $who } управляет клавиатурой и мышью
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Программа читает скопированные вами файлы
+welcome-common-in-use-files = Программа читает скопированные файлы
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
-welcome-common-in-use-files-by = { $who } читает скопированные вами файлы
+welcome-common-in-use-files-by = { $who } читает скопированные файлы
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
 welcome-common-in-use-home-network = Домашняя сеть используется

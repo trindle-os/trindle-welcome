@@ -30,7 +30,6 @@ pub(super) fn install(shown: &Rc<Shown<Welcome>>, ids: Vec<String>, events: &Loo
             None => {}
         }
     };
-
     let hold = events.hold();
     let w = Rc::downgrade(shown);
     run::stream(&run::line_by_line(&crate::common::gentle::argv(&argv)), on_line, move |ok| {

@@ -6,9 +6,11 @@ welcome-title = Selamat datang di Trindle
 
 # Title of the second page, about opening the ring.
 welcome-page-ring = Buka ring
+# Shown when the desktop has the bar, in place of the title above: the page about opening the menu.
+welcome-page-ring-bar = Buka menu
 
 # Title of the third page, where the first apps are picked.
-welcome-page-apps = Pilih aplikasi Anda
+welcome-page-apps = Pilih aplikasi
 
 # Title of the fourth page, where more apps are picked.
 welcome-page-more-apps = Lebih banyak pilihan
@@ -23,16 +25,18 @@ welcome-page-reports = Bantu perbaiki Trindle
 welcome-page-know = Perlu diketahui
 
 # Sentence under the title of the first page.
-welcome-sentence-hello = Semua yang Anda perlukan ada dalam satu lingkaran, yang disebut ring.
+welcome-sentence-hello = Semua yang diperlukan ada dalam satu lingkaran, yang disebut ring.
+# Shown when the desktop has the bar, in place of the sentence above.
+welcome-sentence-hello-bar = Semua yang diperlukan ada di bilah atau di menunya.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Hampir belum ada yang terpasang, jadi pilih aplikasi yang Anda mau.
+welcome-sentence-apps = Hampir belum ada yang terpasang, jadi pilih beberapa aplikasi.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Pilih beberapa lagi, lalu pasang semua yang Anda pilih dengan satu klik.
+welcome-sentence-more-apps = Pilih beberapa lagi, lalu pasang semua yang dipilih dengan satu klik.
 
 # Sentence under the title of the fifth page.
-welcome-sentence-plugins = Plugin adalah tambahan dari Aplikasi, dan hanya dapat melakukan apa yang Anda izinkan.
+welcome-sentence-plugins = Plugin adalah tambahan dari Aplikasi, dan hanya dapat melakukan apa yang diizinkan.
 
 # Sentence under the title of the last page.
 welcome-sentence-know = Beberapa hal yang membuat Trindle berbeda.
@@ -44,8 +48,7 @@ welcome-step = Langkah { $n } dari { $total }
 welcome-page-spoken = { $title }. Langkah { $n } dari { $total }. { $sentence }
 
 # Note written in the file that marks the tour as seen (welcome-done in the settings folder).
-# SAFETY: needs a human review before it ships
-welcome-done-file-note = Anda sudah melihat tur Welcome. Anda bisa membukanya dari Semua aplikasi. Untuk melihatnya lagi saat login berikutnya, hapus file ini.
+welcome-done-file-note = Tur Welcome sudah dilihat, dan bisa dibuka dari Semua aplikasi. Hapus file ini untuk melihatnya lagi saat login berikutnya.
 
 # Name of the round button at the foot that closes the tour.
 welcome-close = Tutup
@@ -79,6 +82,11 @@ welcome-installed =
     { $n ->
        *[other] { $names } sekarang ada di ring.
     }
+# Foot after apps went in: they are in the menu now. Shown when the desktop has the bar, in place of the message above.
+welcome-installed-bar =
+    { $n ->
+       *[other] { $names } sekarang ada di menu.
+    }
 
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle tidak dapat memasang aplikasi. { $why }
@@ -87,7 +95,7 @@ welcome-failed = Trindle tidak dapat memasang aplikasi. { $why }
 welcome-flatpak-refused = Flatpak tidak mau memasangnya.
 
 # Foot of the apps pages: the apps picked so far.
-welcome-chosen = Anda memilih { $names }.
+welcome-chosen = Dipilih: { $names }.
 
 # Names of apps when there are more than three: the first two, then how many others.
 welcome-named-more = { $first }, { $second } dan { $more } lainnya
@@ -110,10 +118,10 @@ welcome-kind-media = Musik dan video
 # Head of a card of apps: pictures and drawing.
 welcome-kind-pictures = Gambar dan menggambar
 
-# Head of a card of apps: notes and writing.
+# Head of a card of apps: notes and passwords.
 welcome-kind-notes = Catatan dan kata sandi
 
-# Head of a card of apps: PDF and documents.
+# Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF dan gim
 
 # Shown in a card of apps when none of them is on Flathub.
@@ -138,14 +146,13 @@ welcome-plugins-card = Plugin
 welcome-plugins-open = Buka plugin di Aplikasi
 
 # Said in the plugins card while there are none to show.
-welcome-plugins-none = Anda bisa melihat plugin yang tersedia di Aplikasi.
+welcome-plugins-none = Plugin yang tersedia ada di Aplikasi.
 
 # The one question about crash reports.
-# SAFETY: needs a human review before it ships
-welcome-reports-question = Kirim laporan saat ada yang salah, untuk membantu memperbaiki Trindle? Anda selalu melihatnya lebih dahulu.
+welcome-reports-question = Kirim laporan saat terjadi masalah, untuk membantu memperbaiki Trindle? Laporan selalu ditampilkan lebih dahulu.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Anda dapat mengubahnya di Pengaturan, di bawah Laporan kerusakan.
+welcome-reports-settings = Dapat diubah di Pengaturan, di bawah Laporan kerusakan.
 
 # The answer that turns crash reports off.
 # SAFETY: needs a human review before it ships
@@ -156,38 +163,41 @@ welcome-reports-no = Tidak
 welcome-reports-yes = Ya, tanya saya
 
 # Name the screen reader gives to the choice between the two answers.
-welcome-reports-choice = Kirim laporan saat ada yang salah
+welcome-reports-choice = Kirim laporan saat terjadi masalah
 
 # Head of a card on the last page.
 welcome-know-boxes = Aplikasi berjalan di kotaknya sendiri
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-know-boxes-line = Aplikasi harus bertanya dulu sebelum dapat memakai file, kamera, atau mikrofon Anda.
+welcome-know-boxes-line = Aplikasi harus bertanya dulu sebelum dapat memakai file, kamera, atau mikrofon.
 
 # Head of a card on the last page.
 welcome-know-updates = Pembaruan keamanan terpasang otomatis
 
 # Line in that card.
-welcome-know-updates-line = Pembaruan itu terpasang setiap hari tanpa bertanya. Pembaruan lain menunggu Anda memasangnya.
+welcome-know-updates-line = Pembaruan itu terpasang setiap hari tanpa bertanya. Pembaruan lain menunggu untuk dipasang.
 
 # Head of a card on the last page.
 welcome-know-ring = Pengaturan dan Aplikasi ada di ring
+# Head of a card on the last page. Shown when the desktop has the bar, in place of the head above.
+welcome-know-ring-bar = Pengaturan dan Aplikasi ada di bilah
 
 # Line in that card.
 welcome-know-ring-line = Letaknya di tengah ring, di atas waktu.
+# Line in that card. Shown when the desktop has the bar, in place of the line above.
+welcome-know-ring-line-bar = Letaknya di ujung kanan, sebelum waktu.
 
 # Head of a card on the last page.
 welcome-know-help = Bantuan ada di Pengaturan
 
 # Line in that card.
-welcome-know-help-line = Anda dapat membuka tur ini lagi dari Semua aplikasi. Namanya Welcome.
+welcome-know-help-line = Buka tur lagi dari Semua aplikasi, tempat namanya Welcome.
 
 # Title of the first page, which asks how much the person knows.
-welcome-page-level = Seberapa banyak yang Anda ketahui?
+welcome-page-level = Tingkat pengalaman
 
 # Sentence under that title.
-welcome-sentence-level = Pilih yang paling sesuai dengan Anda, dan tur akan melewati apa yang sudah Anda tahu.
+welcome-sentence-level = Pilih yang paling dekat, dan tur akan melewati apa yang sudah diketahui.
 
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = Baru mengenal Linux
@@ -208,36 +218,35 @@ welcome-level-trindle = Pernah memakai Trindle
 welcome-level-trindle-line = Menutup tur sekarang dan tidak menampilkannya lagi.
 
 # Title of the page about files and folders.
-welcome-page-files = File Anda
+welcome-page-files = File
 
 # Sentence under that title.
-welcome-sentence-files = Semua file Anda ada di folder rumah Anda.
+welcome-sentence-files = Semua file ada di folder rumah.
 
 # Title of the page about getting software.
 welcome-page-software = Mendapatkan perangkat lunak
 
 # Sentence under that title.
-welcome-sentence-software = Anda mendapatkan aplikasi dari Aplikasi, bukan dari file penyiapan yang Anda unduh.
+welcome-sentence-software = Aplikasi berasal dari Aplikasi, bukan dari file penyiapan yang diunduh dari web.
 
 # Title of the page about the administrator password.
 # SAFETY: needs a human review before it ships
 welcome-page-admin = Kata sandi administrator
 
 # Sentence under that title.
-# SAFETY: needs a human review before it ships
-welcome-sentence-admin = Sebelum perubahan memengaruhi seluruh komputer, Anda mengetik kata sandi.
+welcome-sentence-admin = Sebelum perubahan memengaruhi seluruh komputer, kata sandi diminta.
 
 # Title of the page about snapshots.
 welcome-page-snapshots = Snapshot
 
 # Sentence under that title.
-welcome-sentence-snapshots = Trindle menyimpan salinan sistem, jadi Anda bisa membatalkan pembaruan.
+welcome-sentence-snapshots = Trindle menyimpan salinan sistem, jadi pembaruan dapat dibatalkan.
 
 # Title of the page about the person's own words.
-welcome-page-words = Kata-kata Anda sendiri
+welcome-page-words = Kata kustom
 
 # Sentence under that title.
-welcome-sentence-words = Anda dapat mengubah kata apa pun yang ditampilkan Trindle, atau menambahkan bahasa Anda sendiri.
+welcome-sentence-words = Ubah kata apa pun yang ditampilkan Trindle, atau tambahkan bahasa lain.
 
 # Head of a card on the files page.
 welcome-files-home = Folder rumah
@@ -249,7 +258,7 @@ welcome-files-home-line = Dokumen, Unduhan, dan Gambar ada di dalamnya. Folders 
 welcome-files-drives = Tanpa huruf drive
 
 # Line in that card.
-welcome-files-drives-line = Flash disk USB atau disk lain muncul di Folders saat Anda menancapkannya.
+welcome-files-drives-line = Flash disk USB atau disk lain muncul di Folders saat dicolokkan.
 
 # Head of a card on the files page.
 welcome-files-hidden = File tersembunyi
@@ -282,19 +291,17 @@ welcome-admin-why-line = Memasang sesuatu untuk semua orang, atau mengubah disk,
 welcome-admin-who = Kata sandi siapa
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-who-line = Kata sandi seorang administrator. Biasanya yang Anda pakai untuk masuk.
+welcome-admin-who-line = Kata sandi seorang administrator, biasanya yang dipakai untuk masuk.
 
 # Head of a card on the administrator password page.
 # SAFETY: needs a human review before it ships
 welcome-admin-not = Kapan tidak diminta
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-not-line = Anda tidak memerlukannya untuk aplikasi yang Anda pasang hanya untuk diri sendiri, atau untuk file Anda sendiri.
+welcome-admin-not-line = Tidak diperlukan untuk aplikasi yang dipasang hanya untuk satu orang, atau untuk file pribadi.
 
 # Head of a card on the snapshots page.
-welcome-snap-taken = Dibuat untuk Anda
+welcome-snap-taken = Dibuat otomatis
 
 # Line in that card.
 welcome-snap-taken-line = Pada sistem Btrfs, Trindle membuat snapshot sebelum dan sesudah setiap perubahan perangkat lunak.
@@ -305,28 +312,27 @@ welcome-snap-boot = Jika tidak mau menyala
 # Line in that card.
 welcome-snap-boot-line = Di menu boot, pilih snapshot Trindle, lalu pilih sebuah snapshot.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-change = Ubah sebuah kata
 
 # Line in that card.
-welcome-words-change-line = Temukan kata apa pun yang ditampilkan Trindle dan ketik kata Anda sendiri. Misalnya, Anda bisa mengganti "Klik di sini untuk membuka file" dengan "Buka, brew".
+welcome-words-change-line = Temukan kata apa pun yang ditampilkan Trindle dan ketik penggantinya. Misalnya, ganti "Click here to open the file" dengan "Open it, brew".
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 # SAFETY: needs a human review before it ships
 welcome-words-share = Bagikan satu lembar
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-words-share-line = Ekspor kata-kata Anda ke file, atau impor yang dikirim teman. Trindle memeriksanya sebelum memakainya.
+welcome-words-share-line = Ekspor kata ke file, atau impor yang dikirim teman. Trindle memeriksanya sebelum dipakai.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-all = Semua program sekaligus
 
 # Line in that card.
 welcome-words-all-line = Seluruh Trindle mengambil kata-katanya dari satu tempat, jadi perubahan terlihat di mana-mana.
 
-# Line under the cards on the your own words page, saying where it is done.
-welcome-words-where = Anda akan menemukannya di Pengaturan, di bawah Wilayah dan bahasa. Bantuan menjelaskannya langkah demi langkah.
+# Line under the cards on the custom words page, saying where it is done.
+welcome-words-where = Ada di Pengaturan, di bawah Wilayah dan bahasa. Bantuan menjelaskannya langkah demi langkah.
 
 # Name of the round button that opens that Settings page.
 welcome-words-open = Buka Wilayah dan bahasa
@@ -336,15 +342,17 @@ welcome-sentence-ring-one = Dorong penunjuk ke tepi layar mana pun dan klik seka
 
 # Sentence under the title of the open-the-ring page, when the edge is set to a double click.
 welcome-sentence-ring-two = Dorong penunjuk ke tepi layar mana pun dan klik dua kali.
+# Sentence under the title of the open-the-menu page. Shown when the desktop has the bar, in place of the two sentences above.
+welcome-sentence-ring-bar = Klik tombol menu di ujung kiri bilah.
 
 # Sentence under the title of the crash reports page.
-welcome-sentence-reports-plain = Laporan bersifat anonim, dan setiap laporan membantu memperbaiki apa yang salah.
+welcome-sentence-reports-plain = Laporan bersifat anonim, dan setiap laporan membantu memperbaiki masalah.
 
 # Title of the page about the half circles at the top of the screen that show what is in use.
 welcome-page-marks = Tanda di bagian atas
 
 # Sentence under that title.
-welcome-sentence-marks = Setengah lingkaran di atas berarti sebuah program sedang memakai sesuatu milik Anda.
+welcome-sentence-marks = Setengah lingkaran di atas berarti sebuah program sedang memakai sesuatu yang bersifat pribadi.
 
 # Under each answer on the first page: how many pages that answer shows.
 welcome-level-pages =
@@ -356,28 +364,38 @@ welcome-level-pages =
 welcome-level-closes = Menutup tur
 
 # First point on the ring page, marked on the picture: the apps round the outside.
-welcome-hello-apps = Aplikasi Anda
+welcome-hello-apps = Aplikasi
 
 # Line under it.
 welcome-hello-apps-line = Letaknya di sekeliling. Klik kanan satu untuk menyimpannya di sana.
+# Shown when the desktop has the bar, in place of the line above: the apps are in the menu, and keeping one puts it on the bar.
+welcome-hello-apps-line-bar = Letaknya di menu. Klik kanan satu untuk menyimpannya di bilah.
 
 # Second point: the round buttons in the middle.
 welcome-hello-switches = Sakelar cepat
 
 # Line under it.
 welcome-hello-switches-line = Suara, Wi-Fi, Bluetooth, dan lainnya. Masing-masing cukup satu klik.
+# Second point on the first page, marked on the picture. Shown when the desktop has the bar, in place of the head of the quick switches: the sliders and switches in the menu's left column.
+welcome-hello-switches-bar = Penggeser dan sakelar
+# Line under it. Shown when the desktop has the bar, in place of the line above.
+welcome-hello-switches-line-bar = Penggeser untuk suara dan kecerahan, sakelar untuk mikrofon, Bluetooth, dan Wi-Fi.
 
 # Third point: the clock.
 welcome-hello-time = Waktu dan tanggal
 
 # Line under it.
 welcome-hello-time-line = Selalu ada di tengah.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-time-line-bar = Letaknya di ujung kanan bilah.
 
 # Fourth point: the button at the bottom of the middle that lists every app.
 welcome-hello-all = Semua aplikasi
 
 # Line under it.
 welcome-hello-all-line = Tombol di bagian bawah menampilkan semuanya.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-all-line-bar = Tombol menu di ujung kiri bilah menampilkan semuanya.
 
 # First point on the open-the-ring page.
 welcome-ring-edge = Dorong ke tepi
@@ -393,6 +411,10 @@ welcome-ring-click-two = Klik dua kali
 
 # Line under either.
 welcome-ring-click-line = Ring terbuka di tengah layar.
+# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+welcome-ring-menu-bar = Klik tombol menu
+# Line under it.
+welcome-ring-menu-line-bar = Letaknya di ujung kiri bilah.
 
 # Third point.
 welcome-ring-super = Atau tekan tombol Super
@@ -405,12 +427,16 @@ welcome-ring-close = Tutup
 
 # Line under it.
 welcome-ring-close-line = Klik di mana saja di luarnya, atau tekan Escape.
+# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+welcome-ring-type-bar = Ketik untuk mencari aplikasi
+# Line under it.
+welcome-ring-type-line-bar = Menu menyempit ke aplikasi yang cocok. Enter membuka yang pertama.
 
 # Point on the files page, marked on the Trash.
 welcome-files-trash = Tempat Sampah
 
 # Line under it.
-welcome-files-trash-line = File yang dihapus menunggu di sana sampai Anda mengosongkannya.
+welcome-files-trash-line = File yang dihapus menunggu di sana sampai tempat sampah dikosongkan.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Cari aplikasi apa pun
@@ -422,13 +448,13 @@ welcome-software-search-line = Ketik nama, atau telusuri menurut jenis di sebela
 welcome-software-install = Satu klik memasangnya
 
 # Line under it.
-welcome-software-install-line = Terpasang hanya untuk Anda, tanpa kata sandi. Jika Anda menghapusnya nanti, tidak ada yang tertinggal.
+welcome-software-install-line = Terpasang hanya untuk satu orang, tanpa kata sandi. Jika dihapus nanti, tidak ada yang tertinggal.
 
 # Fourth point on the administrator password page.
-welcome-admin-care = Hanya untuk yang Anda mulai
+welcome-admin-care = Hanya untuk yang dimulai
 
 # Line under it.
-welcome-admin-care-line = Ketik hanya untuk perubahan yang Anda minta sendiri, jangan pernah karena sebuah situs web atau pesan menyuruhnya.
+welcome-admin-care-line = Ketik hanya untuk perubahan yang diminta sendiri, jangan pernah karena sebuah situs web atau pesan menyuruhnya.
 
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = Kata sandi administrator
@@ -437,7 +463,7 @@ welcome-admin-sample-title = Kata sandi administrator
 welcome-admin-sample-message = Aplikasi ingin memasang program untuk semua orang di komputer ini.
 
 # The line under it in the made-up window.
-welcome-admin-sample-note = Ketik kata sandi Anda untuk mengizinkannya.
+welcome-admin-sample-note = Ketik kata sandi untuk mengizinkannya.
 
 # The main button of the made-up window.
 welcome-admin-sample-allow = Izinkan
@@ -446,7 +472,7 @@ welcome-admin-sample-allow = Izinkan
 welcome-reports-anon = Anonim
 
 # Line under it.
-welcome-reports-anon-line = Laporan tidak pernah berisi nama Anda, alamat email Anda, atau nama komputer.
+welcome-reports-anon-line = Laporan tidak pernah berisi nama, alamat email, atau nama komputer.
 
 # Second point.
 welcome-reports-private = Tidak ada yang pribadi
@@ -458,7 +484,7 @@ welcome-reports-private-line = Tanpa file, kata sandi, atau nama Wi-Fi. Nama fol
 welcome-marks-where = Tengah atas layar
 
 # Line under it.
-welcome-marks-where-line = Tanda itu tetap berada di atas semua jendela selama sebuah program memakai sesuatu milik Anda.
+welcome-marks-where-line = Tanda itu tetap berada di atas semua jendela selama sebuah program memakai sesuatu yang bersifat pribadi.
 
 # Head of the key of colours on the marks page.
 welcome-marks-key = Arti setiap warna
@@ -470,19 +496,19 @@ welcome-snap-back = Kembali dengan satu klik
 welcome-snap-back-line = Mengembalikan sistem seperti pada saat itu.
 
 # Point on the snapshots page, marked on the camera button.
-welcome-snap-take = Buat sendiri
+welcome-snap-take = Buat satu sekarang
 
 # Line under it.
-welcome-snap-take-line = Lakukan kapan saja, sebelum Anda mencoba sesuatu yang baru.
+welcome-snap-take-line = Lakukan kapan saja, sebelum mencoba sesuatu yang baru.
 
 # Head of the column of the made-up word sheet that holds what Trindle says.
 welcome-words-sheet-said = Kata Trindle
 
 # Head of the column that holds the person's own words.
-welcome-words-sheet-yours = Kata Anda
+welcome-words-sheet-yours = Kata kustom
 
 # Made-up own words in the sheet, in place of "Start using Trindle".
-welcome-words-sheet-start = Ayo mulai
+welcome-words-sheet-start = Mulai
 
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = Pasang semuanya
@@ -492,9 +518,13 @@ welcome-words-sheet-close = Cukup untuk sekarang
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Ring yang terbuka. Aplikasi ada di sekelilingnya, sakelar cepat dan waktu di tengah, dan tombol semua aplikasi di bagian bawah. Angka menandai setiap bagian.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-shot-bar = Bilah di sepanjang bagian bawah layar, dengan menunya terbuka. Aplikasi memenuhi menu, penggeser dan sakelar ada di kolom kirinya, tombol menu di ujung kiri bilah, dan waktu di ujung kanan. Angka menandai setiap bagian.
 
 # What the screen reader says for the moving picture of opening the ring.
 welcome-picture-ring-open = Sebuah layar. Penunjuk bergerak ke tepi paling atas dan mengklik, lalu ring terbuka di tengah. Kemudian tombol Super ditekan, dan ring terbuka lagi.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-open-bar = Sebuah layar dengan bilah di sepanjang bagian bawah dan menunya terbuka. Penunjuk ada di tombol menu di ujung kiri. Di bawah layar ada tombol Super, yang juga membuka menu.
 
 # What the screen reader says for the screenshot of Folders.
 welcome-picture-folders = Folders menampilkan folder rumah, berisi Dokumen, Unduhan, Musik, dan Gambar. Angka menandai setiap bagian.
@@ -506,7 +536,7 @@ welcome-picture-apps = Aplikasi, terbuka di Temukan. Ada kotak pencarian dan daf
 welcome-picture-plugins-shot = Aplikasi, terbuka di Plugin. Setiap plugin menampilkan apa yang diminta, dan memiliki tombol pasang.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Jendela Laporkan masalah. Ada kotak untuk menjelaskan apa yang salah, dan satu baris yang menyebut isi laporan.
+welcome-picture-report = Jendela Laporkan masalah. Ada kotak untuk menjelaskan masalah, dan satu baris yang menyebut isi laporan.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Pengaturan, Snapshot. Menampilkan daftar snapshot, masing-masing dengan tombol untuk kembali ke sana, dan tombol untuk membuat snapshot baru. Angka menandai setiap bagian.
@@ -527,7 +557,7 @@ welcome-plugins-in-apps = Di Aplikasi, di bawah Plugin
 welcome-plugins-in-apps-line = Setiap plugin diuji sebelum didaftarkan, dan satu klik memasangnya.
 
 # Second point on the plugins page.
-welcome-plugins-allowed = Hanya yang Anda izinkan
+welcome-plugins-allowed = Hanya yang diizinkan
 
 # Line under it.
 welcome-plugins-allowed-line = Setiap plugin menyebut apa yang dibutuhkan, dan berjalan di kotaknya sendiri.
@@ -542,16 +572,18 @@ welcome-level-adds = Menambahkan dasar-dasarnya:
 welcome-level-shows = Menampilkan bagian khas Trindle:
 
 # In the card for someone who has used Trindle: where the tour is found again.
-welcome-level-again = Anda dapat membuka Welcome lagi dari Semua aplikasi.
+welcome-level-again = Buka Welcome lagi dari Semua aplikasi.
 
 # What the screen reader says for the picture on the Good to know card about boxes.
-welcome-picture-know-boxes = Aplikasi, Izin. Sakelar yang memberi tahu Anda saat sebuah program memakai jaringan atau membuka file Anda.
+welcome-picture-know-boxes = Aplikasi, Izin. Sakelar yang menunjukkan saat sebuah program memakai jaringan atau membuka file.
 
 # What the screen reader says for the picture on the Good to know card about updates.
 welcome-picture-know-updates = Aplikasi, Pembaruan. Sakelar Pembaruan keamanan menyala, diatur setiap hari.
 
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Bagian tengah ring. Tombol bulat untuk Pengaturan, Aplikasi, dan lainnya ada di atas waktu.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-know-ring-bar = Ujung kanan bilah. Tombol untuk Pengaturan, Aplikasi, dan lainnya ada sebelum waktu dan tombol daya.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Daftar di Pengaturan, dengan Bantuan di bagian bawah.
@@ -560,19 +592,19 @@ welcome-picture-know-help = Daftar di Pengaturan, dengan Bantuan di bagian bawah
 welcome-page-firewall = Firewall
 
 # The one sentence under the firewall page's title.
-welcome-sentence-firewall = Pilih apakah komputer lain boleh terhubung ke komputer ini.
+welcome-sentence-firewall = Pilih apakah komputer lain boleh terhubung.
 
 # Heading of the first point on the firewall page.
 welcome-firewall-on = Menahan orang asing
 
 # Line under it.
-welcome-firewall-on-line = Perangkat lain di jaringan tidak dapat menjangkau komputer ini kecuali komputer ini menghubungi mereka lebih dahulu. Menjelajah, pembaruan, dan printer tetap berfungsi.
+welcome-firewall-on-line = Perangkat lain di jaringan tidak dapat menjangkau komputer kecuali komputer menghubungi mereka lebih dahulu. Menjelajah, pembaruan, dan printer tetap berfungsi.
 
 # Heading of the second point on the firewall page.
 welcome-firewall-ports = Port ditutup
 
 # Line under it.
-welcome-firewall-ports-line = Jika orang lain terhubung ke sebuah program di komputer Anda, seperti server game, Anda perlu membuka port-nya di Pengaturan, di bawah Firewall dan pemblokiran.
+welcome-firewall-ports-line = Jika orang lain terhubung ke sebuah program di komputer, seperti server game, port-nya harus dibuka di Pengaturan, di bawah Firewall dan pemblokiran.
 
 # The question on the firewall page.
 welcome-firewall-question = Nyalakan firewall?
@@ -587,7 +619,7 @@ welcome-firewall-no = Biarkan mati
 welcome-firewall-choice = Firewall
 
 # Small note under the answers.
-welcome-firewall-settings = Anda dapat mengubahnya nanti di Pengaturan, di bawah Firewall dan pemblokiran.
+welcome-firewall-settings = Dapat diubah nanti di Pengaturan, di bawah Firewall dan pemblokiran.
 
 # Red words when the firewall could not be switched and no reason was given.
 welcome-firewall-not-changed = Trindle tidak dapat mengubah firewall.
@@ -601,7 +633,7 @@ welcome-picture-firewall = Pengaturan, Firewall dan pemblokiran. Menampilkan sak
 welcome-connect-title = Hubungkan ke internet
 
 # The one line under that title.
-welcome-connect-line = Anda memerlukan koneksi untuk pembaruan dan aplikasi baru.
+welcome-connect-line = Koneksi diperlukan untuk pembaruan dan aplikasi baru.
 
 # Small button of that step that opens the network settings.
 welcome-connect-choose = Pengaturan jaringan
@@ -613,7 +645,7 @@ welcome-connect-skip = Lewati
 welcome-wifi-looking = Mencari jaringan
 
 # Shown on that step when the computer has no Wi-Fi.
-welcome-wifi-none = Komputer ini tidak punya Wi-Fi.
+welcome-wifi-none = Komputer tidak punya Wi-Fi.
 
 # Shown on that step when Wi-Fi is switched off.
 welcome-wifi-off = Wi-Fi mati.

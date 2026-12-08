@@ -1,4 +1,4 @@
-//! The plugins the catalogue offers, as Trindle itself reads them. The signed index and its checks stay in `trindle-plugin`, so the Welcome never holds that code.
+//! The plugins the catalogue offers, as Trindle itself reads them.
 
 use std::path::PathBuf;
 use std::process::{Command, Stdio};

@@ -5,7 +5,7 @@ use super::pages::reports_question;
 
 #[test]
 fn the_tour_asks_about_crash_reports_once_plainly_and_yes_until_the_person_says_no() {
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.reports = reports_on();
     assert!(w.reports || std::fs::read_to_string(crate::common::files::trindle_conf()).is_ok_and(|c| c.contains("report_offer=off")), "yes until the person says no");
@@ -26,7 +26,7 @@ fn reports_are_offered_unless_the_person_said_no_and_the_edge_clicks_are_read() 
     assert!(clicks_in("<core><edgeClicks> 1 </edgeClicks></core>") == Some(1));
     assert!(clicks_in("<core><edgeClicks>9</edgeClicks></core>") == Some(2), "held to one or two");
     assert!(clicks_in("<core></core>").is_none());
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.clicks = 2;
     w.go_to(PAGES.iter().position(|p| *p == Page::Ring).unwrap());
@@ -42,11 +42,11 @@ fn the_tour_follows_the_language_and_falls_back_word_by_word() {
     use crate::toolkit::lang::{english, with_catalogue, Bundle, Catalogue};
     let french = "welcome-title = Bienvenue dans Trindle\nwelcome-next = Suivant\nwelcome-installed =\n    { $n ->\n        [one] { $names } est dans l'anneau.\n       *[other] { $names } sont dans l'anneau.\n    }\n";
     with_catalogue(Catalogue::new(Bundle::from_text("fr", french), english()), || {
-        let mut w = Welcome::new(None);
+        let mut w = Welcome::new(None, false);
         w.moving = false;
-        assert_eq!(Page::Hello.title(), "Bienvenue dans Trindle");
+        assert_eq!(Page::Hello.title(Desk::Ring(1)), "Bienvenue dans Trindle");
         assert_eq!(w.main_words(), "Suivant");
-        assert_eq!(Page::Ring.title(), "Open the ring", "a word French lacks is English");
+        assert_eq!(Page::Ring.title(Desk::Ring(1)), "Open the ring", "a word French lacks is English");
         w.install = Install::Done(vec!["org.videolan.VLC".into()]);
         assert!(w.status().said().contains(&"VLC est dans l'anneau.".to_string()));
         w.install = Install::Done(vec!["org.videolan.VLC".into(), "org.gimp.GIMP".into()]);
@@ -56,7 +56,7 @@ fn the_tour_follows_the_language_and_falls_back_word_by_word() {
 
 #[test]
 fn the_tour_asks_about_the_firewall_and_a_change_that_fails_goes_back_and_says_why() {
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.firewall = false;
     w.go_to(PAGES.iter().position(|p| *p == Page::Firewall).unwrap());
@@ -80,14 +80,14 @@ fn the_tour_asks_about_the_firewall_and_a_change_that_fails_goes_back_and_says_w
 
 #[test]
 fn the_end_asks_to_connect_only_without_a_connection() {
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.online = true;
     w.go_to(PAGES.len() - 1);
     w.update(Msg::Main);
     assert!(!w.connect && w.asked.contains(&Ask::Close), "a connection: no step");
 
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.online = false;
     w.go_to(PAGES.len() - 1);
@@ -104,7 +104,7 @@ fn the_end_asks_to_connect_only_without_a_connection() {
 
 #[test]
 fn the_connect_step_moves_on_when_a_connection_appears_and_can_be_skipped() {
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.online = false;
     w.go_to(PAGES.len() - 1);
@@ -117,7 +117,7 @@ fn the_connect_step_moves_on_when_a_connection_appears_and_can_be_skipped() {
     w.set_online(false);
     assert!(w.connect, "a connection that goes again does not bring the step back or take it away");
 
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.online = false;
     w.go_to(PAGES.len() - 1);
@@ -128,7 +128,7 @@ fn the_connect_step_moves_on_when_a_connection_appears_and_can_be_skipped() {
 
 #[test]
 fn a_connection_appearing_before_the_end_does_not_close_the_tour() {
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.online = false;
     w.set_online(true);

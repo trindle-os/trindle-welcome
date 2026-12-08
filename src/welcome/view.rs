@@ -1,6 +1,4 @@
-//! What each page of the tour looks like: a picture on the left that fills
-//! its card, the points it shows on the right, the apps to pick, and the
-//! foot with its status.
+//! What each page of the tour looks like.
 
 use crate::toolkit::picture::Drawn;
 use crate::toolkit::{t, theme};
@@ -8,8 +6,8 @@ use crate::toolkit::tiles::{empty_state, standard_ring_with};
 use crate::toolkit::widget::{button, card, choice, column, drawing, form_label, label, lead, Length, main_action, Node, note, row, space, Tone};
 
 use super::{Install, MainAct, Msg, pictures, Welcome};
-use super::pages::{know_cards, Kinds, Level, level_topics, marks, name_of, named, Page, plugin_points, Point, reports_question, sheet_rows};
-use super::pictures::Photo;
+use super::pages::{know_cards, Desk, Kinds, Level, level_topics, marks, name_of, named, Page, plugin_points, Point, reports_question, sheet_rows};
+use super::pictures::{Photo, Pic};
 
 pub(super) const PART_GAP: f32 = 16.0;
 
@@ -88,7 +86,6 @@ fn points(points: &[Point], foot: Vec<Node<Msg>>) -> Node<Msg> {
 }
 
 impl Welcome {
-
     fn clock(&self) -> impl Fn() -> Option<f32> + 'static {
         let (began, moving, held) = (self.began, self.moving, self.held);
         move || moving.then(|| held.unwrap_or_else(|| began.elapsed().as_secs_f32() % theme::welcome().run))
@@ -115,15 +112,15 @@ impl Welcome {
     }
 
     pub(super) fn animating(&self) -> bool {
-        (self.moving && self.here().moves()) || matches!(self.install, Install::Running(_, share, _) if share <= 0.0)
+        (self.moving && self.here().moves(self.desk())) || matches!(self.install, Install::Running(_, share, _) if share <= 0.0)
     }
 
     pub(super) fn view_page(&self) -> Node<Msg> {
         let page = self.here();
-        let said = page.points(self.clicks);
+        let said = page.points(self.desk());
         match page {
             Page::Level => self.level_page(),
-            Page::Hello => self.pair(shot(Photo::Ring, &said), points(&said, Vec::new())),
+            Page::Hello => self.pair(self.hello_picture(&said), points(&said, Vec::new())),
             Page::Files => self.pair(shot(Photo::Folders, &said), points(&said, Vec::new())),
             Page::Software => self.pair(shot(Photo::Apps, &said), points(&said, Vec::new())),
             Page::Snapshots => self.pair(shot(Photo::Snapshots, &said), points(&said, Vec::new())),
@@ -143,7 +140,7 @@ impl Welcome {
             Page::Firewall => self.firewall_page(&said),
             Page::Apps | Page::MoreApps => self.picker(page.kinds().unwrap_or_default()),
             Page::Plugins => self.plugins(),
-            Page::Know => know_page(),
+            Page::Know => know_page(self.desk()),
         }
     }
 
@@ -156,8 +153,8 @@ impl Welcome {
         let cards = Level::ALL.into_iter().map(|l| {
             let (icon, name, line) = l.card();
             let (head, list, count) = match l {
-                Level::New => (t!("welcome-level-adds"), level_topics(l), t!("welcome-level-pages", n = l.pages())),
-                Level::Linux => (t!("welcome-level-shows"), level_topics(l), t!("welcome-level-pages", n = l.pages())),
+                Level::New => (t!("welcome-level-adds"), level_topics(l, self.desk()), t!("welcome-level-pages", n = l.pages())),
+                Level::Linux => (t!("welcome-level-shows"), level_topics(l, self.desk()), t!("welcome-level-pages", n = l.pages())),
                 Level::Trindle => (t!("welcome-level-closes"), vec![t!("welcome-level-again")], String::new()),
             };
             let mut inside = vec![note(head)];
@@ -176,9 +173,20 @@ impl Welcome {
         (self.body_height() - LEVEL_WORDS).floor().max(LEVEL_PICTURE_LEAST)
     }
 
+    fn hello_picture(&self, said: &[Point]) -> Node<Msg> {
+        if !self.bar {
+            return shot(Photo::Ring, said);
+        }
+        let (wall, marks) = (Drawn::default(), marks(said));
+        picture(pictures::bar_shot_words(), move |c, p| pictures::bar_shot(c, p, &marks, &wall))
+    }
+
     fn open_ring(&self) -> Node<Msg> {
-        let (t, clicks) = (self.clock(), self.clicks);
-        let (wall, ring) = (Drawn::default(), Drawn::default());
+        let wall = Drawn::default();
+        if self.bar {
+            return picture(pictures::open_bar_words(), move |c, p| pictures::open_bar(c, p, &wall));
+        }
+        let (t, clicks, ring) = (self.clock(), self.clicks, Drawn::default());
         picture(Photo::Wallpaper.words(), move |c, p| pictures::open_ring(c, p, t(), clicks, &wall, &ring))
     }
 
@@ -245,7 +253,6 @@ impl Welcome {
         parts.push(label(name).cut().width(Length::Fill));
         parts.push(end);
         let inner = row(parts).gap(ROW_GAP);
-
         let glows = matches!(&self.install, Install::Done(ids) if ids.iter().any(|i| i == id));
         let c = if glows {
             card(inner).snug().glow(self.glow)
@@ -326,14 +333,16 @@ impl Welcome {
                     Some(l) => t!("welcome-installing-left", names = names(ids), left = l),
                     None => t!("welcome-installing", names = names(ids)),
                 };
-
                 let known = (*share > 0.0).then_some(*share);
                 let figure = known.map(|v| format!("{}%", (v * 100.0).round()));
                 row(vec![standard_ring_with(known, figure, 34.0).width(Length::Shrink),
                          label(words).cut().width(Length::Fill)])
                     .gap(theme::sheet().gap)
             }
-            Install::Done(ids) => label(t!("welcome-installed", n = ids.len(), names = names(ids))).cut(),
+            Install::Done(ids) => {
+                let (n, names) = (ids.len(), names(ids));
+                label(if self.bar { t!("welcome-installed-bar", n = n, names = names) } else { t!("welcome-installed", n = n, names = names) }).cut()
+            }
             Install::Failed(_, why) => row(vec![
                 label(t!("welcome-failed", why = why)).tone(Tone::Problem).cut().width(Length::Fill),
                 button("view-refresh-symbolic", t!("welcome-retry")).on_press(Msg::Retry).off(!self.online),
@@ -348,17 +357,17 @@ impl Welcome {
     }
 }
 
-fn know_page() -> Node<Msg> {
-    let tile = |&(photo, icon, head, line): &(Photo, &'static str, &'static str, &'static str)| {
+fn know_page(desk: Desk) -> Node<Msg> {
+    let tile = |&(pic, icon, head, line): &(Pic, &'static str, &'static str, &'static str)| {
         let drawn = Drawn::default();
-        let shown = drawing((160.0, 60.0), photo.words(), move |c, p| pictures::shot(c, p, photo, &[], &drawn))
+        let shown = drawing((160.0, 60.0), pic.words(), move |c, p| pictures::know(c, p, pic, &drawn))
             .width(Length::Fill).height(Length::Fill);
         let words = row(vec![badge(icon, None, BADGE),
                              column(vec![form_label(head), note(line).width(Length::Fill)]).gap(2.0).width(Length::Fill)]).gap(14.0);
         card(column(vec![shown, words]).gap(theme::sheet().gap)).height(Length::Fill)
     };
     let gap = theme::bento().gap;
-    let rows = know_cards().chunks(2).map(|c| row(c.iter().map(tile).collect()).gap(gap).height(Length::Fill)).collect();
+    let rows = know_cards(desk).chunks(2).map(|c| row(c.iter().map(tile).collect()).gap(gap).height(Length::Fill)).collect();
     column(rows).gap(gap).height(Length::Fill)
 }
 

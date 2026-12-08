@@ -1,0 +1,171 @@
+//! Tests for the Welcome on a desktop with the bottom bar instead of the ring.
+
+use std::collections::BTreeMap;
+
+use crate::toolkit::theme::Theme;
+use crate::toolkit::ui::Ui;
+
+use super::*;
+use super::pages::{know_cards, Desk, Point};
+use super::pictures::{self, Pic};
+
+fn with(bar: bool) -> Welcome {
+    let mut w = Welcome::new(None, bar);
+    w.moving = false;
+    w.clicks = 1;
+    w
+}
+
+fn has_word(text: &str, word: &str) -> bool {
+    text.split(|c: char| !c.is_alphanumeric()).any(|w| w.eq_ignore_ascii_case(word))
+}
+
+fn line(p: &Point) -> String {
+    format!("{} {}", p.head, p.line)
+}
+
+fn everything(bar: bool) -> String {
+    let mut w = with(bar);
+    let desk = w.desk();
+    let mut all = if bar { vec![pictures::bar_shot_words().to_string(), pictures::open_bar_words().to_string()] } else { Vec::new() };
+    all.extend(know_cards(desk).iter().flat_map(|(pic, _, head, line)| [pic.words().to_string(), head.to_string(), line.to_string()]));
+    w.install = Install::Done(vec!["org.videolan.VLC".into(), "org.gimp.GIMP".into()]);
+    all.push(w.status().said().join("\n"));
+    w.install = Install::Done(vec!["org.videolan.VLC".into()]);
+    all.push(w.status().said().join("\n"));
+    w.install = Install::Idle;
+    for (n, page) in PAGES.iter().enumerate() {
+        w.go_to(n);
+        all.push(page.spoken(n + 1, PAGES.len(), desk));
+        all.extend(page.points(desk).iter().map(line));
+        all.push(w.view().said().join("\n"));
+    }
+    all.join("\n")
+}
+
+#[test]
+fn with_the_bar_no_word_names_the_ring_and_with_the_ring_none_names_the_bar() {
+    let bar = everything(true);
+    assert!(!has_word(&bar, "ring"), "the bar's pages name the ring:\n{bar}");
+    assert!(bar.contains("menu") && bar.contains("the bar"), "the bar's pages speak of the menu and the bar");
+    assert!(!bar.to_lowercase().contains("bottom bar"), "its name is Bar:\n{bar}");
+    let ring = everything(false);
+    assert!(!ring.to_lowercase().contains("the bar") && !has_word(&ring, "bar"), "the ring's pages name the bar:\n{ring}");
+    assert!(has_word(&ring, "ring"));
+}
+
+#[test]
+fn the_bar_has_its_own_pages_for_the_first_two_and_the_ring_keeps_its_words() {
+    let (ring, bar) = (Desk::Ring(1), Desk::Bar);
+    assert_eq!(Page::Ring.title(ring), "Open the ring");
+    assert_eq!(Page::Ring.title(bar), "Open the menu");
+    assert_eq!(Page::Ring.sentence(Desk::Ring(2)), t!("welcome-sentence-ring-two"));
+    assert_eq!(Page::Ring.sentence(bar), t!("welcome-sentence-ring-bar"));
+    assert_eq!(Page::Hello.sentence(ring), "Everything needed is in one circle, called the ring.");
+    assert_ne!(Page::Hello.sentence(bar), Page::Hello.sentence(ring));
+    for page in PAGES {
+        if !matches!(page, Page::Hello | Page::Ring | Page::Know) {
+            assert_eq!(page.sentence(bar), page.sentence(ring), "{page:?} is the same on both desktops");
+            assert_eq!(page.points(bar), page.points(ring), "{page:?} has the same points on both");
+        }
+    }
+    let spoken = Page::Ring.spoken(3, 15, bar);
+    assert!(spoken.contains("Open the menu") && spoken.contains(Page::Ring.sentence(bar)), "{spoken}");
+}
+
+#[test]
+fn the_bars_marks_are_on_its_pictures_places_and_each_has_a_number() {
+    let points = Page::Hello.points(Desk::Bar);
+    let marks = pages::marks(&points);
+    assert_eq!(marks, [pictures::BAR_APPS, pictures::BAR_SWITCHES, pictures::BAR_TIME, pictures::BAR_MENU_BUTTON]);
+    assert!(marks.iter().all(|(x, y)| (0.0..=1.0).contains(x) && (0.0..=1.0).contains(y)));
+    assert_eq!(points.len(), Page::Hello.points(Desk::Ring(1)).len(), "as many points as the ring's");
+    assert!(Page::Ring.points(Desk::Bar).iter().all(|p| p.at.is_none()), "the open page has icons, not marks");
+}
+
+#[test]
+fn the_good_to_know_card_shows_the_ring_shot_or_the_bars_end() {
+    let [.., ring, _] = know_cards(Desk::Ring(1));
+    let [.., bar, _] = know_cards(Desk::Bar);
+    assert_eq!(ring.0, Pic::Shot(pictures::Photo::KnowRing));
+    assert_eq!(bar.0, Pic::BarEnd);
+    assert!(ring.2.contains("ring") && bar.2.contains("bar"));
+}
+
+#[test]
+fn the_page_that_opens_the_ring_shows_nothing_that_moves_with_the_bar() {
+    let mut w = with(true);
+    w.moving = true;
+    w.go_to(at_page(Page::Ring));
+    assert!(!w.animating());
+    let mut w = with(false);
+    w.moving = true;
+    w.go_to(at_page(Page::Ring));
+    assert!(w.animating());
+}
+
+fn at_page(page: Page) -> usize {
+    PAGES.iter().position(|p| *p == page).expect("a page")
+}
+
+#[test]
+fn every_page_fits_its_window_and_every_picture_has_words_with_either_desktop() {
+    use crate::toolkit::widget::What;
+    fn check(n: &Node<Msg>, page: Page) {
+        if let What::Drawing { size, tip, .. } = &n.what {
+            assert!(size.0 < 100.0 || !tip.is_empty(), "a picture on {page:?} has no words");
+        }
+        n.items().iter().for_each(|i| check(i, page));
+    }
+    let look = theme::welcome();
+    for bar in [false, true] {
+        let mut w = with(bar);
+        w.installed = ["org.mozilla.firefox".to_string()].into_iter().collect();
+        w.picked = ["org.gimp.GIMP".to_string()].into_iter().collect();
+        for (width, height) in [(look.least_width, look.least_height), (look.width, look.height), (1600.0, 1000.0)] {
+            w.resized(width, height);
+            for (n, page) in PAGES.iter().enumerate() {
+                w.go_to(n);
+                check(&w.view(), *page);
+                let needs = Ui::new(w.view(), Theme::new(false, "#fbc711")).natural_height(width);
+                assert!(needs <= height, "bar {bar}: {page:?} needs {needs} points at {width} by {height}");
+            }
+        }
+    }
+}
+
+#[test]
+fn the_bars_pictures_are_drawn_at_every_size_in_both_looks() {
+    let mut w = with(true);
+    for light in [false, true] {
+        for (size, scale) in [((1040u32, 680u32), 1.0f32), ((908, 612), 1.0), ((1040, 680), 1.75)] {
+            w.resized(size.0 as f32, size.1 as f32);
+            for page in [Page::Hello, Page::Ring, Page::Know] {
+                w.go_to(at_page(page));
+                let mut px = tiny_skia::Pixmap::new((size.0 as f32 * scale) as u32, (size.1 as f32 * scale) as u32).unwrap();
+                Ui::new(w.view(), Theme::new(light, "#fbc711")).paint(&mut px.as_mut(), scale);
+                let first = px.pixels()[0];
+                assert!(px.pixels().iter().any(|p| *p != first), "{page:?} is drawn at {size:?}, light {light}");
+            }
+        }
+    }
+}
+
+#[test]
+fn the_desktop_is_the_bar_only_when_the_setting_says_bar() {
+    let conf = |v: Option<&str>| v.map(|v| BTreeMap::from([("ring_style".to_string(), v.to_string())])).unwrap_or_default();
+    assert!(bar_in(&conf(Some("bar"))));
+    for other in [None, Some("ring"), Some("Bar"), Some(""), Some("bar ")] {
+        assert!(!bar_in(&conf(other)), "{other:?} is the ring");
+    }
+    assert_eq!(with(true).desk(), Desk::Bar);
+    assert_eq!(with(false).desk(), Desk::Ring(1));
+}
+
+#[test]
+fn closing_the_first_tour_greets_with_the_ring_and_with_the_bar_starts_nothing() {
+    assert_eq!(greeting(true, false), Some(&["trindle-ring"][..]));
+    assert_eq!(greeting(true, true), None, "the menu stays shut");
+    assert_eq!(greeting(false, false), None, "a later tour opens nothing");
+    assert_eq!(greeting(false, true), None);
+}

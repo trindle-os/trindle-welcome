@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.2.16
+
+- Builds on the beta 5 toolkit and Help. Nothing on screen changed.
+
+## 0.2.15
+
+- On-screen wording is professional: Incorrect password replaces Wrong password, and the report lines say a problem occurs instead of something going wrong, in every language.
+
+## 0.2.14
+
+- Translator comments in every language say bar, and one old page name in them is gone. No words on screen changed.
+
+## 0.2.13
+
+- The bar is called Bar, not Bottom bar.
+
+## 0.2.12
+
+- With the bottom bar chosen, the tour teaches the bar and its menu in place of the ring: the first page, the page about opening the menu, the line after apps go in and the Good to know card, with pictures drawn for the bar. With the ring nothing changes.
+- With the bar, closing the first tour starts nothing, as `trindle-ring` would open the bar's menu, which stays shut at login.
+
+## 0.2.11
+
+- Built on the Toolkit commit e56238b, with its plainer words.
+- The English words and the package description no longer say you, your, we, our, this or these; a test keeps them out.
+- The minimum Rust is 1.89, the Toolkit's own.
+
 ## 0.2.10
 
 - Offline, the step before the apps lists the Wi-Fi networks nearby, strongest first, and joins one right there: a password box opens under the network, a spinner shows while it joins, a wrong password is said in red and asked again, and once joined the apps come next. With no Wi-Fi, or Wi-Fi off, it says so, offers to turn Wi-Fi on and says a cable works too.

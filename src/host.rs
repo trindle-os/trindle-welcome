@@ -1,4 +1,4 @@
-//! What Welcome tells the toolkit about itself: its words and the person's choices, read from the files Trindle keeps them in.
+//! What Welcome tells the toolkit about itself.
 
 use crate::toolkit::host::{Act, Host};
 use crate::toolkit::ui::Labels;

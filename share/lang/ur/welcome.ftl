@@ -6,9 +6,11 @@ welcome-title = Trindle میں خوش آمدید
 
 # Title of the second page, about opening the ring.
 welcome-page-ring = حلقہ کھولیں
+# Shown when the desktop has the bar, in place of the title above: the page about opening the menu.
+welcome-page-ring-bar = مینو کھولیں
 
 # Title of the third page, where the first apps are picked.
-welcome-page-apps = اپنی ایپس چنیں
+welcome-page-apps = ایپس چنیں
 
 # Title of the fourth page, where more apps are picked.
 welcome-page-more-apps = چننے کو مزید
@@ -23,17 +25,18 @@ welcome-page-reports = Trindle ٹھیک کرنے میں مدد کریں
 welcome-page-know = جاننے کی باتیں
 
 # Sentence under the title of the first page.
-welcome-sentence-hello = آپ کی ضرورت کی ہر چیز ایک دائرے میں ہے، جسے حلقہ کہتے ہیں۔
+welcome-sentence-hello = ضرورت کی ہر چیز ایک دائرے میں ہے، جسے حلقہ کہتے ہیں۔
+# Shown when the desktop has the bar, in place of the sentence above.
+welcome-sentence-hello-bar = ضرورت کی ہر چیز بار پر یا اس کے مینو میں ہے۔
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = ابھی تقریباً کچھ بھی انسٹال نہیں ہے، اس لیے اپنی مطلوبہ ایپس چنیں۔
+welcome-sentence-apps = ابھی تقریباً کچھ بھی انسٹال نہیں ہے، اس لیے کچھ ایپس چنیں۔
 
 # Sentence under the title of the fourth page.
 welcome-sentence-more-apps = مزید چنیں، پھر چنی ہوئی سب ایپس ایک کلک میں انسٹال کریں۔
 
 # Sentence under the title of the fifth page.
-# SAFETY: needs a human review before it ships
-welcome-sentence-plugins = پلگ انز ایپس سے ملنے والے اضافے ہیں، اور وہ صرف وہی کر سکتے ہیں جس کی آپ اجازت دیں۔
+welcome-sentence-plugins = پلگ انز ایپس سے ملنے والے اضافے ہیں، اور صرف وہی کر سکتے ہیں جس کی اجازت ہو۔
 
 # Sentence under the title of the last page.
 welcome-sentence-know = چند باتیں جو Trindle کو مختلف بناتی ہیں۔
@@ -45,7 +48,7 @@ welcome-step = مرحلہ { $n } از { $total }
 welcome-page-spoken = { $title }۔ مرحلہ { $n } از { $total }۔ { $sentence }
 
 # Note written in the file that marks the tour as seen (welcome-done in the settings folder).
-welcome-done-file-note = آپ خوش آمدید کا ٹور دیکھ چکے ہیں۔ آپ اسے تمام ایپس سے کھول سکتے ہیں۔ اگلے لاگ ان پر دوبارہ دیکھنے کے لیے یہ فائل مٹا دیں۔
+welcome-done-file-note = خوش آمدید کا ٹور دیکھا جا چکا ہے، اور تمام ایپس سے کھلتا ہے۔ اگلے لاگ ان پر دوبارہ دیکھنے کے لیے فائل مٹا دیں۔
 
 # Name of the round button at the foot that closes the tour.
 welcome-close = بند کریں
@@ -80,6 +83,12 @@ welcome-installed =
         [one] { $names } اب حلقہ میں ہے۔
        *[other] { $names } اب حلقہ میں ہیں۔
     }
+# Foot after apps went in: they are in the menu now. Shown when the desktop has the bar, in place of the message above.
+welcome-installed-bar =
+    { $n ->
+        [one] { $names } اب مینو میں ہے۔
+       *[other] { $names } اب مینو میں ہیں۔
+    }
 
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle ایپس انسٹال نہیں کر سکا۔ { $why }
@@ -88,7 +97,7 @@ welcome-failed = Trindle ایپس انسٹال نہیں کر سکا۔ { $why }
 welcome-flatpak-refused = Flatpak نے انہیں انسٹال نہیں کیا۔
 
 # Foot of the apps pages: the apps picked so far.
-welcome-chosen = آپ نے یہ چنا: { $names }۔
+welcome-chosen = چنی گئیں: { $names }۔
 
 # Names of apps when there are more than three: the first two, then how many others.
 welcome-named-more = { $first }، { $second } اور { $more } مزید
@@ -111,10 +120,10 @@ welcome-kind-media = موسیقی اور ویڈیو
 # Head of a card of apps: pictures and drawing.
 welcome-kind-pictures = تصاویر اور ڈرائنگ
 
-# Head of a card of apps: notes and writing.
+# Head of a card of apps: notes and passwords.
 welcome-kind-notes = نوٹس اور پاس ورڈ
 
-# Head of a card of apps: PDF and documents.
+# Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF اور گیمز
 
 # Shown in a card of apps when none of them is on Flathub.
@@ -139,13 +148,13 @@ welcome-plugins-card = پلگ انز
 welcome-plugins-open = ایپس میں پلگ انز کھولیں
 
 # Said in the plugins card while there are none to show.
-welcome-plugins-none = دستیاب پلگ انز آپ ایپس میں دیکھ سکتے ہیں۔
+welcome-plugins-none = دستیاب پلگ انز ایپس میں ہیں۔
 
 # The one question about crash reports.
-welcome-reports-question = کچھ غلط ہونے پر رپورٹ بھیجیں تاکہ Trindle کو ٹھیک کرنے میں مدد ملے؟ آپ اسے ہمیشہ پہلے دیکھتے ہیں۔
+welcome-reports-question = مسئلہ پیش آنے پر رپورٹ بھیجیں تاکہ Trindle کو ٹھیک کرنے میں مدد ملے؟ رپورٹ ہمیشہ پہلے دکھائی جاتی ہے۔
 
 # Second note under the question about crash reports.
-welcome-reports-settings = آپ اسے سیٹنگز میں، کریش رپورٹس کے تحت بدل سکتے ہیں۔
+welcome-reports-settings = سیٹنگز میں، کریش رپورٹس کے تحت بدلی جا سکتی ہے۔
 
 # The answer that turns crash reports off.
 welcome-reports-no = نہیں
@@ -154,88 +163,90 @@ welcome-reports-no = نہیں
 welcome-reports-yes = ہاں، مجھ سے پوچھیں
 
 # Name the screen reader gives to the choice between the two answers.
-welcome-reports-choice = کچھ غلط ہونے پر رپورٹ بھیجیں
+welcome-reports-choice = مسئلہ پیش آنے پر رپورٹ بھیجیں
 
 # Head of a card on the last page.
 welcome-know-boxes = ایپس اپنے اپنے ڈبوں میں چلتی ہیں
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-know-boxes-line = ایپ کو آپ کی فائلیں، کیمرا یا مائیکروفون استعمال کرنے سے پہلے پوچھنا پڑتا ہے۔
+welcome-know-boxes-line = ایپ کو فائلیں، کیمرا یا مائیکروفون استعمال کرنے سے پہلے پوچھنا پڑتا ہے۔
 
 # Head of a card on the last page.
 welcome-know-updates = حفاظتی اپ ڈیٹس خود انسٹال ہوتی ہیں
 
 # Line in that card.
-welcome-know-updates-line = یہ ہر روز بغیر پوچھے انسٹال ہوتی ہیں۔ باقی اپ ڈیٹس انسٹال کرنے کے لیے آپ کا انتظار کرتی ہیں۔
+welcome-know-updates-line = یہ ہر روز بغیر پوچھے انسٹال ہوتی ہیں۔ باقی اپ ڈیٹس انسٹال ہونے کا انتظار کرتی ہیں۔
 
 # Head of a card on the last page.
 welcome-know-ring = سیٹنگز اور ایپس حلقہ میں ہیں
+# Head of a card on the last page. Shown when the desktop has the bar, in place of the head above.
+welcome-know-ring-bar = سیٹنگز اور ایپس بار پر ہیں
 
 # Line in that card.
 welcome-know-ring-line = یہ حلقہ کے بیچ میں ہیں، وقت کے اوپر۔
+# Line in that card. Shown when the desktop has the bar, in place of the line above.
+welcome-know-ring-line-bar = یہ بائیں سرے پر ہیں، وقت سے پہلے۔
 
 # Head of a card on the last page.
 welcome-know-help = مدد سیٹنگز میں ہے
 
 # Line in that card.
-welcome-know-help-line = آپ اس ٹور کو تمام ایپس سے دوبارہ کھول سکتے ہیں۔ اس کا نام "خوش آمدید" ہے۔
+welcome-know-help-line = ٹور کو تمام ایپس سے دوبارہ کھولیں، جہاں اس کا نام "خوش آمدید" ہے۔
 
 # Title of the first page, which asks how much the person knows.
-welcome-page-level = آپ کتنا جانتے ہیں؟
+welcome-page-level = تجربے کی سطح
 
 # Sentence under that title.
-welcome-sentence-level = جو آپ کے سب سے قریب ہو وہ چنیں، اور سیر میں وہ باتیں چھوڑ دی جائیں گی جو آپ پہلے سے جانتے ہیں۔
+welcome-sentence-level = سب سے قریبی چنیں، اور ٹور وہ باتیں چھوڑ دیتا ہے جو پہلے سے معلوم ہیں۔
 
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = Linux میں نیا
 
-# Line in that card.
+# Line in that answer's card.
 welcome-level-new-line = ہر صفحہ، بشمول یہ کہ کوئی بھی Linux ڈیسک ٹاپ کیسے کام کرتا ہے۔
 
 # Name of the answer for someone who has used Linux.
 welcome-level-linux = پہلے Linux استعمال کیا ہے
 
-# Line in that card.
+# Line in that answer's card.
 welcome-level-linux-line = صرف وہ جو Trindle میں خاص ہے۔ Linux کی بنیادی باتیں چھوڑ دی جاتی ہیں۔
 
 # Name of the answer for someone who has used Trindle.
 welcome-level-trindle = پہلے Trindle استعمال کیا ہے
 
-# Line in that card.
+# Line in that answer's card.
 welcome-level-trindle-line = سیر ابھی بند کرتا ہے اور دوبارہ نہیں دکھاتا۔
 
 # Title of the page about files and folders.
-welcome-page-files = آپ کی فائلیں
+welcome-page-files = فائلیں
 
 # Sentence under that title.
-welcome-sentence-files = آپ کی تمام فائلیں آپ کے ہوم فولڈر میں ہیں۔
+welcome-sentence-files = تمام فائلیں ہوم فولڈر میں ہیں۔
 
 # Title of the page about getting software.
 welcome-page-software = سافٹ ویئر حاصل کرنا
 
 # Sentence under that title.
-welcome-sentence-software = آپ ایپس "ایپس" سے لیتے ہیں، ڈاؤن لوڈ کی گئی سیٹ اپ فائلوں سے نہیں۔
+welcome-sentence-software = ایپس "ایپس" سے ملتی ہیں، ویب سے ڈاؤن لوڈ کی گئی سیٹ اپ فائلوں سے نہیں۔
 
 # SAFETY: needs a human review before it ships
 # Title of the page about the administrator password.
 welcome-page-admin = منتظم کا پاس ورڈ
 
 # Sentence under that title.
-# SAFETY: needs a human review before it ships
-welcome-sentence-admin = پورے کمپیوٹر پر اثر ڈالنے والی کسی تبدیلی سے پہلے آپ پاس ورڈ لکھتے ہیں۔
+welcome-sentence-admin = پورے کمپیوٹر پر اثر ڈالنے والی تبدیلی سے پہلے پاس ورڈ مانگا جاتا ہے۔
 
 # Title of the page about snapshots.
 welcome-page-snapshots = سنیپ شاٹس
 
 # Sentence under that title.
-welcome-sentence-snapshots = Trindle نظام کی نقلیں محفوظ کرتا ہے، تاکہ آپ کسی اپ ڈیٹ کو واپس کر سکیں۔
+welcome-sentence-snapshots = Trindle نظام کی نقلیں محفوظ کرتا ہے، تاکہ اپ ڈیٹ واپس کیا جا سکے۔
 
 # Title of the page about the person's own words.
-welcome-page-words = آپ کے اپنے الفاظ
+welcome-page-words = حسب ضرورت الفاظ
 
 # Sentence under that title.
-welcome-sentence-words = آپ Trindle کا دکھایا ہوا کوئی بھی لفظ بدل سکتے ہیں، یا اپنی زبان شامل کر سکتے ہیں۔
+welcome-sentence-words = Trindle کا دکھایا ہوا کوئی بھی لفظ بدلیں، یا دوسری زبان شامل کریں۔
 
 # Head of a card on the files page.
 welcome-files-home = ہوم فولڈر
@@ -247,7 +258,7 @@ welcome-files-home-line = دستاویزات، ڈاؤن لوڈز اور تصاو
 welcome-files-drives = ڈرائیو کے حروف نہیں
 
 # Line in that card.
-welcome-files-drives-line = USB اسٹک یا دوسری ڈسک لگاتے ہی Folders میں نظر آتی ہے۔
+welcome-files-drives-line = USB اسٹک یا دوسری ڈسک لگانے پر Folders میں نظر آتی ہے۔
 
 # Head of a card on the files page.
 welcome-files-hidden = چھپی ہوئی فائلیں
@@ -279,20 +290,18 @@ welcome-admin-why-line = سب کے لیے کچھ انسٹال کرنا یا ڈس
 # Head of a card on the administrator password page.
 welcome-admin-who = کس کا پاس ورڈ
 
-# SAFETY: needs a human review before it ships
 # Line in that card.
-welcome-admin-who-line = کسی منتظم کا پاس ورڈ۔ یہ عموماً وہی ہوتا ہے جس سے آپ لاگ ان کرتے ہیں۔
+welcome-admin-who-line = کسی منتظم کا پاس ورڈ، عموماً وہی جس سے لاگ ان کیا جاتا ہے۔
 
 # SAFETY: needs a human review before it ships
 # Head of a card on the administrator password page.
 welcome-admin-not = کب نہیں پوچھتا
 
-# SAFETY: needs a human review before it ships
 # Line in that card.
-welcome-admin-not-line = جو ایپس آپ صرف اپنے لیے انسٹال کرتے ہیں، یا آپ کی اپنی فائلوں کے لیے اس کی ضرورت نہیں پڑتی۔
+welcome-admin-not-line = صرف ایک شخص کے لیے انسٹال کی گئی ایپس یا ذاتی فائلوں کے لیے ضروری نہیں۔
 
 # Head of a card on the snapshots page.
-welcome-snap-taken = آپ کے لیے لیا جاتا ہے
+welcome-snap-taken = خودکار طور پر لیا جاتا ہے
 
 # Line in that card.
 welcome-snap-taken-line = Btrfs نظام پر Trindle ہر سافٹ ویئر تبدیلی سے پہلے اور بعد میں ایک سنیپ شاٹ لیتا ہے۔
@@ -303,26 +312,26 @@ welcome-snap-boot = شروع نہ ہو تو
 # Line in that card.
 welcome-snap-boot-line = بوٹ مینو میں Trindle snapshots چنیں، پھر کوئی سنیپ شاٹ چنیں۔
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-change = لفظ بدلیں
 
 # Line in that card.
-welcome-words-change-line = Trindle جو بھی لفظ دکھاتا ہے اسے ڈھونڈیں اور اپنا لکھیں۔ مثلاً آپ "Click here to open the file" کی جگہ "Open it, brew" رکھ سکتے ہیں۔
+welcome-words-change-line = Trindle جو بھی لفظ دکھاتا ہے اسے ڈھونڈیں اور اس کی جگہ نیا لکھیں۔ مثلاً "Click here to open the file" کی جگہ "Open it, brew" رکھیں۔
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-share = شیٹ شیئر کریں
 
 # Line in that card.
-welcome-words-share-line = اپنے الفاظ فائل میں برآمد کریں، یا کسی دوست کی بھیجی ہوئی فائل درآمد کریں۔ Trindle اسے استعمال کرنے سے پہلے اس کی جانچ کرتا ہے۔
+welcome-words-share-line = الفاظ فائل میں برآمد کریں، یا کسی دوست کی فائل درآمد کریں۔ Trindle استعمال سے پہلے اس کی جانچ کرتا ہے۔
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-all = ہر پروگرام ایک ساتھ
 
 # Line in that card.
 welcome-words-all-line = پورا Trindle اپنے الفاظ ایک ہی جگہ سے لیتا ہے، اس لیے ایک تبدیلی ہر جگہ نظر آتی ہے۔
 
-# Line under the cards on the your own words page, saying where it is done.
-welcome-words-where = یہ ترتیبات میں، خطہ اور زبان کے تحت ہے۔ مدد اسے قدم بہ قدم سمجھاتی ہے۔
+# Line under the cards on the custom words page, saying where it is done.
+welcome-words-where = سیٹنگز میں، خطہ اور زبان کے تحت ملتا ہے۔ مدد اسے قدم بہ قدم سمجھاتی ہے۔
 
 # Name of the round button that opens that Settings page.
 welcome-words-open = خطہ اور زبان کھولیں
@@ -332,15 +341,17 @@ welcome-sentence-ring-one = پوائنٹر کو اسکرین کے کسی بھی 
 
 # Sentence under the title of the open-the-ring page, when the edge is set to a double click.
 welcome-sentence-ring-two = پوائنٹر کو اسکرین کے کسی بھی کنارے سے لگائیں اور ڈبل کلک کریں۔
+# Sentence under the title of the open-the-menu page. Shown when the desktop has the bar, in place of the two sentences above.
+welcome-sentence-ring-bar = بار کے دائیں سرے پر مینو بٹن پر کلک کریں۔
 
 # Sentence under the title of the crash reports page.
-welcome-sentence-reports-plain = رپورٹس گمنام ہوتی ہیں، اور ہر رپورٹ خرابی ٹھیک کرنے میں مدد دیتی ہے۔
+welcome-sentence-reports-plain = رپورٹس گمنام ہوتی ہیں، اور ہر رپورٹ مسئلہ ٹھیک کرنے میں مدد دیتی ہے۔
 
 # Title of the page about the half circles at the top of the screen that show what is in use.
 welcome-page-marks = اوپر کے نشان
 
 # Sentence under that title.
-welcome-sentence-marks = اوپر آدھا دائرہ ہو تو کوئی پروگرام آپ کی کوئی چیز استعمال کر رہا ہے۔
+welcome-sentence-marks = اوپر آدھا دائرہ ہو تو کوئی پروگرام کوئی نجی چیز استعمال کر رہا ہے۔
 
 # Under each answer on the first page: how many pages that answer shows.
 welcome-level-pages =
@@ -353,28 +364,38 @@ welcome-level-pages =
 welcome-level-closes = ٹور بند ہو جاتا ہے
 
 # First point on the ring page, marked on the picture: the apps round the outside.
-welcome-hello-apps = آپ کی ایپس
+welcome-hello-apps = ایپس
 
 # Line under it.
 welcome-hello-apps-line = یہ باہر کی طرف گول ترتیب میں ہیں۔ کسی ایک پر رائٹ کلک کر کے اسے وہیں رکھیں۔
+# Shown when the desktop has the bar, in place of the line above: the apps are in the menu, and keeping one puts it on the bar.
+welcome-hello-apps-line-bar = یہ مینو میں ہیں۔ کسی ایک پر رائٹ کلک کر کے اسے بار پر رکھیں۔
 
 # Second point: the round buttons in the middle.
 welcome-hello-switches = فوری سوئچ
 
 # Line under it.
 welcome-hello-switches-line = آواز، Wi-Fi، Bluetooth اور مزید۔ ہر ایک کے لیے ایک کلک کافی ہے۔
+# Second point on the first page, marked on the picture. Shown when the desktop has the bar, in place of the head of the quick switches: the sliders and switches in the menu's left column.
+welcome-hello-switches-bar = سلائیڈر اور سوئچ
+# Line under it. Shown when the desktop has the bar, in place of the line above.
+welcome-hello-switches-line-bar = آواز اور روشنی کے لیے سلائیڈر، مائیکروفون، Bluetooth اور Wi-Fi کے لیے سوئچ۔
 
 # Third point: the clock.
 welcome-hello-time = وقت اور تاریخ
 
 # Line under it.
 welcome-hello-time-line = یہ ہمیشہ بیچ میں رہتا ہے۔
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-time-line-bar = یہ بار کے بائیں سرے پر ہے۔
 
 # Fourth point: the button at the bottom of the middle that lists every app.
 welcome-hello-all = ہر ایپ
 
 # Line under it.
 welcome-hello-all-line = نیچے کا بٹن سب کو دکھاتا ہے۔
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-all-line-bar = بار کے دائیں سرے پر مینو بٹن سب کو دکھاتا ہے۔
 
 # First point on the open-the-ring page.
 welcome-ring-edge = کنارے سے لگائیں
@@ -390,6 +411,10 @@ welcome-ring-click-two = ڈبل کلک کریں
 
 # Line under either.
 welcome-ring-click-line = حلقہ اسکرین کے بیچ میں کھلتا ہے۔
+# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+welcome-ring-menu-bar = مینو بٹن پر کلک کریں
+# Line under it.
+welcome-ring-menu-line-bar = یہ بار کے دائیں سرے پر ہے۔
 
 # Third point.
 welcome-ring-super = یا Super کلید دبائیں
@@ -402,12 +427,16 @@ welcome-ring-close = اسے بند کریں
 
 # Line under it.
 welcome-ring-close-line = اس کے باہر کہیں بھی کلک کریں، یا Escape دبائیں۔
+# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+welcome-ring-type-bar = ایپ ڈھونڈنے کے لیے ٹائپ کریں
+# Line under it.
+welcome-ring-type-line-bar = مینو میل کھانے والی ایپس تک محدود ہو جاتا ہے۔ Enter پہلی کو کھولتا ہے۔
 
 # Point on the files page, marked on the Trash.
 welcome-files-trash = ردی دان
 
 # Line under it.
-welcome-files-trash-line = حذف کی ہوئی فائل وہاں اس وقت تک رہتی ہے جب تک آپ اسے خالی نہ کریں۔
+welcome-files-trash-line = حذف کی ہوئی فائل وہاں اس وقت تک رہتی ہے جب تک ردی کی ٹوکری خالی نہ کی جائے۔
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = کوئی بھی ایپ تلاش کریں
@@ -419,13 +448,13 @@ welcome-software-search-line = نام لکھیں، یا بائیں طرف قسم
 welcome-software-install = ایک کلک سے انسٹال
 
 # Line under it.
-welcome-software-install-line = یہ صرف آپ کے لیے انسٹال ہوتی ہے، بغیر پاس ورڈ کے۔ اگر آپ اسے بعد میں ہٹائیں تو کچھ باقی نہیں رہتا۔
+welcome-software-install-line = یہ صرف ایک شخص کے لیے انسٹال ہوتی ہے، بغیر پاس ورڈ کے۔ بعد میں ہٹانے پر کچھ باقی نہیں رہتا۔
 
 # Fourth point on the administrator password page.
-welcome-admin-care = صرف اس کے لیے جو آپ نے شروع کیا
+welcome-admin-care = صرف شروع کی گئی چیز کے لیے
 
 # Line under it.
-welcome-admin-care-line = اسے صرف اسی تبدیلی کے لیے لکھیں جو آپ نے خود مانگی ہو، کسی ویب سائٹ یا پیغام کے کہنے پر کبھی نہیں۔
+welcome-admin-care-line = اسے صرف ذاتی طور پر مانگی گئی تبدیلی کے لیے لکھیں، کسی ویب سائٹ یا پیغام کے کہنے پر کبھی نہیں۔
 
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = منتظم کا پاس ورڈ
@@ -434,7 +463,7 @@ welcome-admin-sample-title = منتظم کا پاس ورڈ
 welcome-admin-sample-message = ایپس اس کمپیوٹر کے سب لوگوں کے لیے ایک پروگرام انسٹال کرنا چاہتی ہے۔
 
 # The line under it in the made-up window.
-welcome-admin-sample-note = اجازت دینے کے لیے اپنا پاس ورڈ لکھیں۔
+welcome-admin-sample-note = اجازت دینے کے لیے پاس ورڈ لکھیں۔
 
 # The main button of the made-up window.
 welcome-admin-sample-allow = اجازت دیں
@@ -443,7 +472,7 @@ welcome-admin-sample-allow = اجازت دیں
 welcome-reports-anon = گمنام
 
 # Line under it.
-welcome-reports-anon-line = رپورٹ میں آپ کا نام، آپ کا ای میل پتہ یا کمپیوٹر کا نام کبھی نہیں ہوتا۔
+welcome-reports-anon-line = رپورٹ میں نام، ای میل پتہ یا کمپیوٹر کا نام کبھی نہیں ہوتا۔
 
 # Second point.
 welcome-reports-private = کچھ نجی نہیں
@@ -455,7 +484,7 @@ welcome-reports-private-line = کوئی فائل، پاس ورڈ یا Wi-Fi نا
 welcome-marks-where = اسکرین کا اوپری درمیانی حصہ
 
 # Line under it.
-welcome-marks-where-line = جب کوئی پروگرام آپ کی کوئی چیز استعمال کر رہا ہو تو یہ ہر ونڈو کے اوپر رہتا ہے۔
+welcome-marks-where-line = جب کوئی پروگرام کوئی نجی چیز استعمال کر رہا ہو تو یہ ہر ونڈو کے اوپر رہتا ہے۔
 
 # Head of the key of colours on the marks page.
 welcome-marks-key = ہر رنگ کا مطلب
@@ -467,7 +496,7 @@ welcome-snap-back = ایک کلک سے واپس جائیں
 welcome-snap-back-line = سسٹم کو ویسا ہی کر دیتا ہے جیسا اس لمحے تھا۔
 
 # Point on the snapshots page, marked on the camera button.
-welcome-snap-take = خود ایک لیں
+welcome-snap-take = ابھی ایک لیں
 
 # Line under it.
 welcome-snap-take-line = اسے کسی بھی وقت کریں، کچھ نیا آزمانے سے پہلے۔
@@ -476,10 +505,10 @@ welcome-snap-take-line = اسے کسی بھی وقت کریں، کچھ نیا آ
 welcome-words-sheet-said = Trindle کہتا ہے
 
 # Head of the column that holds the person's own words.
-welcome-words-sheet-yours = آپ کے الفاظ
+welcome-words-sheet-yours = حسب ضرورت الفاظ
 
 # Made-up own words in the sheet, in place of "Start using Trindle".
-welcome-words-sheet-start = چلیں
+welcome-words-sheet-start = شروع
 
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = سب لے لیں
@@ -489,9 +518,13 @@ welcome-words-sheet-close = ابھی کے لیے ہو گیا
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = کھلا ہوا حلقہ۔ ایپس باہر کی طرف ہیں، فوری سوئچ اور وقت بیچ میں ہیں، اور ہر ایپ کا بٹن نیچے ہے۔ نمبر ہر حصے کی نشاندہی کرتے ہیں۔
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-shot-bar = اسکرین کے نچلے کنارے پر بار، اس کے مینو کے کھلے ہونے کے ساتھ۔ ایپس مینو کو بھرتی ہیں، سلائیڈر اور سوئچ اس کے دائیں کالم میں ہیں، مینو بٹن بار کے دائیں سرے پر ہے اور وقت بائیں سرے پر ہے۔ نمبر ہر حصے کی نشاندہی کرتے ہیں۔
 
 # What the screen reader says for the moving picture of opening the ring.
 welcome-picture-ring-open = ایک اسکرین۔ پوائنٹر بالکل اوپر کے کنارے پر جا کر کلک کرتا ہے، اور حلقہ بیچ میں کھل جاتا ہے۔ پھر Super کلید دبائی جاتی ہے، اور حلقہ دوبارہ کھلتا ہے۔
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-open-bar = ایک اسکرین جس کے نچلے کنارے پر بار ہے اور اس کا مینو کھلا ہے۔ پوائنٹر دائیں سرے پر مینو بٹن پر ہے۔ اسکرین کے نیچے Super کلید ہے، جو مینو کو بھی کھولتی ہے۔
 
 # What the screen reader says for the screenshot of Folders.
 welcome-picture-folders = Folders میں ہوم فولڈر دکھایا گیا ہے، جس میں دستاویزات، ڈاؤن لوڈز، موسیقی اور تصاویر ہیں۔ نمبر ہر حصے کی نشاندہی کرتے ہیں۔
@@ -503,7 +536,7 @@ welcome-picture-apps = ایپس، دریافت پر کھلی ہوئی۔ ایک �
 welcome-picture-plugins-shot = ایپس، پلگ انز پر کھلی ہوئی۔ ہر پلگ ان دکھاتا ہے کہ وہ کیا مانگتا ہے، اور اس پر انسٹال کا بٹن ہے۔
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = مسئلے کی اطلاع دیں ونڈو۔ اس میں یہ بتانے کے لیے ایک خانہ ہے کہ کیا غلط ہوا، اور ایک سطر جو بتاتی ہے کہ رپورٹ میں کیا ہوتا ہے۔
+welcome-picture-report = مسئلے کی اطلاع دیں ونڈو۔ اس میں مسئلے کی وضاحت کے لیے ایک خانہ ہے، اور ایک سطر جو بتاتی ہے کہ رپورٹ میں کیا ہوتا ہے۔
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = سیٹنگز، سنیپ شاٹس۔ اس میں سنیپ شاٹس کی فہرست ہے، ہر ایک کے ساتھ واپس جانے کا بٹن، اور نیا سنیپ شاٹ لینے کا بٹن۔ نمبر ہر حصے کی نشاندہی کرتے ہیں۔
@@ -524,7 +557,7 @@ welcome-plugins-in-apps = ایپس میں، پلگ انز کے تحت
 welcome-plugins-in-apps-line = ہر پلگ ان فہرست میں آنے سے پہلے جانچا جاتا ہے، اور ایک کلک سے انسٹال ہو جاتا ہے۔
 
 # Second point on the plugins page.
-welcome-plugins-allowed = صرف وہ جس کی آپ اجازت دیں
+welcome-plugins-allowed = صرف جس کی اجازت ہو
 
 # Line under it.
 welcome-plugins-allowed-line = ہر پلگ ان بتاتا ہے کہ اسے کیا چاہیے، اور اپنے الگ ماحول میں چلتا ہے۔
@@ -539,16 +572,18 @@ welcome-level-adds = بنیادی چیزیں شامل کرتا ہے:
 welcome-level-shows = Trindle کے اپنے حصے دکھاتا ہے:
 
 # In the card for someone who has used Trindle: where the tour is found again.
-welcome-level-again = آپ خوش آمدید کو تمام ایپس سے دوبارہ کھول سکتے ہیں۔
+welcome-level-again = خوش آمدید کو تمام ایپس سے دوبارہ کھولیں۔
 
 # What the screen reader says for the picture on the Good to know card about boxes.
-welcome-picture-know-boxes = ایپس، اجازتیں۔ ایسے سوئچ جو بتاتے ہیں جب کوئی پروگرام نیٹ ورک استعمال کرے یا آپ کی فائلیں کھولے۔
+welcome-picture-know-boxes = ایپس، اجازتیں۔ ایسے سوئچ جو بتاتے ہیں جب کوئی پروگرام نیٹ ورک استعمال کرے یا فائلیں کھولے۔
 
 # What the screen reader says for the picture on the Good to know card about updates.
 welcome-picture-know-updates = ایپس، اپ ڈیٹس۔ سکیورٹی اپ ڈیٹس کا سوئچ آن ہے، ہر روز پر مقرر۔
 
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = حلقے کا بیچ۔ وقت کے اوپر سیٹنگز، ایپس اور مزید کے گول بٹن ہیں۔
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-know-ring-bar = بار کا بایاں سرا۔ سیٹنگز، ایپس اور مزید کے بٹن وقت اور پاور بٹن سے پہلے ہیں۔
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = سیٹنگز کی فہرست، جس کے نیچے مدد ہے۔
@@ -557,19 +592,19 @@ welcome-picture-know-help = سیٹنگز کی فہرست، جس کے نیچے م
 welcome-page-firewall = فائر وال
 
 # The one sentence under the firewall page's title.
-welcome-sentence-firewall = چنیں کہ دوسرے کمپیوٹر اس کمپیوٹر سے جڑ سکتے ہیں یا نہیں۔
+welcome-sentence-firewall = چنیں کہ دوسرے کمپیوٹر جڑ سکتے ہیں یا نہیں۔
 
 # Heading of the first point on the firewall page.
 welcome-firewall-on = اجنبیوں کو باہر رکھتا ہے
 
 # Line under it.
-welcome-firewall-on-line = نیٹ ورک پر دوسرے آلات اس کمپیوٹر تک نہیں پہنچ سکتے، جب تک اس کمپیوٹر نے پہلے ان سے رابطہ نہ کیا ہو۔ براؤزنگ، اپ ڈیٹس اور پرنٹر پھر بھی چلتے ہیں۔
+welcome-firewall-on-line = نیٹ ورک پر دوسرے آلات کمپیوٹر تک نہیں پہنچ سکتے، جب تک اس نے پہلے ان سے رابطہ نہ کیا ہو۔ براؤزنگ، اپ ڈیٹس اور پرنٹر پھر بھی چلتے ہیں۔
 
 # Heading of the second point on the firewall page.
 welcome-firewall-ports = پورٹس بند ہیں
 
 # Line under it.
-welcome-firewall-ports-line = اگر دوسرے لوگ آپ کے کمپیوٹر پر کسی پروگرام سے جڑتے ہیں، جیسے گیم سرور، تو آپ کو اس کی پورٹ سیٹنگز میں، فائر وال اور بلاکنگ کے تحت کھولنی ہوگی۔
+welcome-firewall-ports-line = اگر دوسرے لوگ کمپیوٹر کے کسی پروگرام سے جڑتے ہیں، جیسے گیم سرور، تو اس کی پورٹ سیٹنگز میں، فائر وال اور بلاکنگ کے تحت کھولنا ضروری ہے۔
 
 # The question on the firewall page.
 welcome-firewall-question = فائر وال آن کریں؟
@@ -584,7 +619,7 @@ welcome-firewall-no = بند رہنے دیں
 welcome-firewall-choice = فائر وال
 
 # Small note under the answers.
-welcome-firewall-settings = آپ اسے بعد میں سیٹنگز، فائر وال اور بلاکنگ میں بدل سکتے ہیں۔
+welcome-firewall-settings = بعد میں سیٹنگز، فائر وال اور بلاکنگ میں بدلا جا سکتا ہے۔
 
 # Red words when the firewall could not be switched and no reason was given.
 welcome-firewall-not-changed = Trindle فائر وال نہیں بدل سکا۔
@@ -610,7 +645,7 @@ welcome-connect-skip = چھوڑیں
 welcome-wifi-looking = نیٹ ورک تلاش ہو رہے ہیں
 
 # Shown on that step when the computer has no Wi-Fi.
-welcome-wifi-none = اس کمپیوٹر میں Wi-Fi نہیں ہے۔
+welcome-wifi-none = کمپیوٹر میں Wi-Fi نہیں ہے۔
 
 # Shown on that step when Wi-Fi is switched off.
 welcome-wifi-off = Wi-Fi بند ہے۔

@@ -1,5 +1,4 @@
 //! The Flathub catalog, read from Flatpak's local appstream file.
-//! Browsing and search need no network; parsing runs off the main loop.
 
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader};
@@ -28,11 +27,8 @@ pub struct App {
     pub icon: Option<PathBuf>,
     pub homepage: String,
     pub keywords: String,
-
     pub screenshots: Vec<(String, String)>,
-
     pub released: Option<u64>,
-
     pub repo: String,
 }
 
@@ -114,7 +110,6 @@ pub fn parse(place: &Path) -> Result<Catalogue, String> {
             Event::Start(ref e) => parser.start(e, false),
             Event::Empty(ref e) => parser.start(e, true),
             Event::Text(ref t) => parser.text(t),
-
             Event::GeneralRef(ref r) => parser.reference(r),
             Event::CData(ref t) => parser.cdata(t),
             Event::End(ref e) => parser.end(e.local_name().as_ref()),
@@ -144,9 +139,7 @@ struct Parser<'a> {
     place: &'a Path,
     apps: Catalogue,
     app: Option<App>,
-
     path: Vec<Vec<u8>>,
-
     langs: Vec<bool>,
     into: Into,
     text: String,
@@ -207,7 +200,6 @@ impl<'a> Parser<'a> {
             }
             return;
         }
-
         if name == b"release" && self.path.last().map(Vec::as_slice) == Some(b"releases") {
             if let Some(a) = self.app.as_mut() {
                 a.released = a.released.max(released(e));
@@ -350,7 +342,6 @@ impl<'a> Parser<'a> {
 
     fn finish_component(&mut self) {
         let mut a = self.app.take().unwrap_or_default();
-
         a.id = bare_id(&a.id);
         if a.name.is_empty() {
             a.name = a.id.clone();
@@ -363,7 +354,6 @@ impl<'a> Parser<'a> {
             a.repo = repo_of_url(&a.homepage).unwrap_or_default();
         }
         for size in ["128x128", "64x64"] {
-
             let plain = |i: &&String| !i.is_empty() && !i.contains('/') && *i != ".." && *i != ".";
             if let Some(f) = self.icons.iter().filter(plain).map(|i| self.place.join("icons").join(size).join(i)).find(|f| f.is_file()) {
                 a.icon = Some(f);
@@ -399,7 +389,6 @@ pub fn load(done: impl FnOnce(Option<Catalogue>, String) + 'static) {
             return;
         }
     }
-
     let add = add_flathub(REMOTE);
     let add: Vec<&str> = add.iter().map(String::as_str).collect();
     capture(&add, None, move |_ok, _out, _err| {

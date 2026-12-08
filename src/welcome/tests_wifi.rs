@@ -12,7 +12,7 @@ const NEAR: &str = "enabled\n#adapters\n1\n#saved\nExample cafe\n#near\n\
     :81:WPA2:John Smith's Wi-Fi\n:64:WPA2:Example cafe\n:52::Example library\n:30:WPA1 WPA2:Example office\n:12:WPA2:Example flat 4\n";
 
 fn on_the_step(out: &str) -> Welcome {
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w.online = false;
     let apps = PAGES.iter().position(|p| *p == Page::Apps).unwrap();
@@ -152,7 +152,6 @@ fn hostile_names_never_reach_the_page() {
 #[test]
 fn the_step_fits_every_window_size() {
     let look = theme::welcome();
-
     let many = ":90:WPA2:Example network 0\n:89:WPA2:Example network 1\n:88:WPA2:Example network 2\n";
     for (width, height) in [(look.least_width, look.least_height), (look.width, look.height), (1600.0, 1000.0)] {
         for out in [format!("enabled\n#adapters\n1\n#near\n{many}"), "disabled\n#adapters\n1\n".into(), "enabled\n#adapters\n0\n".into()] {
@@ -196,8 +195,7 @@ fn pictures_of_the_wifi_step() {
             w.resized(ww, wh);
             shoot(&w, dark, name);
         }
-
-        let mut w = Welcome::new(None);
+        let mut w = Welcome::new(None, false);
         w.moving = false;
         w.resized(ww, wh);
         shoot(&w, dark, "first-page");
@@ -205,7 +203,7 @@ fn pictures_of_the_wifi_step() {
     let look = theme::welcome();
     let (lw, lh) = (look.least_width, look.least_height);
     for dark in [false, true] {
-        let mut w = Welcome::new(None);
+        let mut w = Welcome::new(None, false);
         w.moving = false;
         w.resized(lw, lh);
         let mut ui = Ui::new(w.view(), Theme::new(!dark, &crate::common::style::accent()));
@@ -219,7 +217,7 @@ fn pictures_of_the_wifi_step() {
 fn each_answer_on_the_first_page_has_a_picture_of_one_size() {
     let look = theme::welcome();
     for (width, height) in [(look.least_width, look.least_height), (look.width, look.height)] {
-        let mut w = Welcome::new(None);
+        let mut w = Welcome::new(None, false);
         w.moving = false;
         w.resized(width, height);
         let mut sizes = Vec::new();

@@ -1,8 +1,4 @@
-//! trindle-welcome: the tour at the first login. It asks how much the person
-//! knows, then steps through the pages that fit: the basics of any Linux
-//! desktop and what is Trindle's own (the ring, choosing apps, plugins, the
-//! dots, snapshots, their own words). It opens by itself once; "Welcome" in
-//! All apps opens it again.
+//! trindle-welcome.
 
 mod pages;
 mod view;
@@ -17,7 +13,7 @@ use std::rc::{Rc, Weak};
 use std::time::{Duration, Instant};
 
 use install::install;
-use pages::{every_app, Level, Mark, offered, Page, PAGES, title};
+use pages::{every_app, Desk, Level, Mark, offered, Page, PAGES, title};
 use view::PART_GAP;
 use wifi::{Password, WifiMsg, WifiStep};
 
@@ -55,11 +51,8 @@ fn mark_done_at(f: &std::path::Path) {
 #[derive(Clone, Debug, PartialEq)]
 enum Install {
     Idle,
-
     Running(Vec<String>, f32, Option<String>),
-
     Done(Vec<String>),
-
     Failed(Vec<String>, String),
 }
 
@@ -68,35 +61,22 @@ enum MainAct {
     Install,
     Start,
     Next,
-
     Skip,
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Ask {
-
     Install(Vec<String>),
-
     Close,
-
     Plugins,
-
     Reports(bool),
-
     Firewall(bool),
-
     Say(String),
-
     Seen,
-
     Words,
-
     Network,
-
     WifiLook(bool),
-
     WifiJoin(String, Option<Password>),
-
     WifiOn,
 }
 
@@ -104,26 +84,17 @@ pub enum Ask {
 pub enum Msg {
     Next,
     Back,
-
     Main,
     Close,
     Pick(String),
     Plugins,
-
     Reports(bool),
-
     Firewall(bool),
-
     FirewallDone(bool, Option<String>),
-
     Retry,
-
     Level(Level),
-
     Words,
-
     Network,
-
     Wifi(WifiMsg),
 }
 
@@ -136,49 +107,35 @@ struct Offered {
 
 pub struct Welcome {
     page: usize,
-
     level: Level,
     picked: BTreeSet<String>,
     installed: HashSet<String>,
-
     known: Option<HashSet<String>>,
     icons: HashMap<String, PathBuf>,
-
     reading: bool,
-
     plugins: Vec<Offered>,
     install: Install,
-
     reports: bool,
-
     firewall: bool,
     firewall_said: Option<String>,
-
     clicks: u8,
-
+    bar: bool,
     glow: u32,
     online: bool,
-
     connect: bool,
-
     connect_then: Option<usize>,
-
     connect_asked: bool,
     wifi: WifiStep,
-
     began: Instant,
-
     held: Option<f32>,
     moving: bool,
-
     size: (f32, f32),
-
     post: Option<Post<Ask>>,
     asked: Vec<Ask>,
 }
 
 impl Welcome {
-    fn new(post: Option<Post<Ask>>) -> Welcome {
+    fn new(post: Option<Post<Ask>>, bar: bool) -> Welcome {
         let look = theme::welcome();
         Welcome {
             page: 0,
@@ -194,6 +151,7 @@ impl Welcome {
             firewall: firewall_on(),
             firewall_said: None,
             clicks: edge_clicks(),
+            bar,
             glow: 0,
             online: true,
             connect: false,
@@ -207,6 +165,10 @@ impl Welcome {
             post,
             asked: Vec::new(),
         }
+    }
+
+    fn desk(&self) -> Desk {
+        if self.bar { Desk::Bar } else { Desk::Ring(self.clicks) }
     }
 
     fn ask(&mut self, a: Ask) {
@@ -274,7 +236,6 @@ impl Welcome {
         if page == self.page {
             return;
         }
-
         if page > self.page && !self.online && !self.connect_asked && self.pages()[page] == Page::Apps {
             self.connect_asked = true;
             self.connect = true;
@@ -285,7 +246,7 @@ impl Welcome {
         }
         self.page = page;
         self.began = Instant::now();
-        self.ask(Ask::Say(self.here().spoken(page + 1, total, self.clicks)));
+        self.ask(Ask::Say(self.here().spoken(page + 1, total, self.desk())));
     }
 
     fn offered(&self, apps: &'static [(&'static str, &'static str)]) -> Vec<(&'static str, &'static str)> {
@@ -370,11 +331,10 @@ impl App for Welcome {
             return self.view_connect();
         }
         let page = self.here();
-
         let step = t!("welcome-step", n = self.page + 1, total = self.pages().len());
         let head = column(vec![
-            row(vec![page_title(page.title()).width(Length::Fill), note(step)]).gap(theme::sheet().gap),
-            headline(page.sentence(self.clicks)).width(Length::Fill),
+            row(vec![page_title(page.title(self.desk())).width(Length::Fill), note(step)]).gap(theme::sheet().gap),
+            headline(page.sentence(self.desk())).width(Length::Fill),
         ]).gap(4.0);
         column(vec![head, self.view_page().height(Length::Fill), self.foot()])
             .gap(PART_GAP).padding(theme::sheet().page_padding)
@@ -423,7 +383,7 @@ fn start(events: &Loop, first: bool) -> Option<Rc<Shown<Welcome>>> {
         let Some(shown) = s.borrow().upgrade() else { return };
         answer(a, &shown, &ev, first, &c);
     });
-    let app = Welcome::new(Some(post.clone()));
+    let app = Welcome::new(Some(post.clone()), bar_chosen());
     let screen = display.places().first().map(|p| (p[2] as f32, p[3] as f32)).unwrap_or((1280.0, 800.0));
     let (w, h) = window_size(screen);
     let kind = Kind::Window { title: title().into(), app_id: NAME.into() };
@@ -436,8 +396,8 @@ fn start(events: &Loop, first: bool) -> Option<Rc<Shown<Welcome>>> {
     read_what_is_there(&shown);
     keep_looking(&shown, events);
     shown.change(|s| s.set_online(crate::common::online()));
-    let (p, clicks) = shown.with(|s| (s.here(), s.clicks));
-    shown.announce(&p.spoken(1, PAGES.len(), clicks));
+    let (p, desk) = shown.with(|s| (s.here(), s.desk()));
+    shown.announce(&p.spoken(1, PAGES.len(), desk));
     Some(shown)
 }
 
@@ -446,7 +406,6 @@ fn connect_spoken(total: usize) -> String {
 }
 
 const FIREWALL_ON: &str = "/etc/trindle/firewall-on";
-
 const ADMIN: &str = "/usr/lib/trindle/libexec/trindle-admin";
 
 fn firewall_on() -> bool {
@@ -461,6 +420,18 @@ fn firewall_failed(err: &str) -> String {
 fn reports_on() -> bool {
     let conf = crate::common::files::read_env(&crate::common::files::trindle_conf());
     conf.get(crate::common::reports::OFFER_KEY).is_none_or(|v| v != "off")
+}
+
+fn bar_chosen() -> bool {
+    bar_in(&crate::common::files::read_env(&crate::common::files::trindle_conf()))
+}
+
+fn bar_in(conf: &std::collections::BTreeMap<String, String>) -> bool {
+    conf.get(crate::common::STYLE).is_some_and(|v| v == crate::common::BAR)
+}
+
+fn greeting(first: bool, bar: bool) -> Option<&'static [&'static str]> {
+    (first && !bar).then_some(&["trindle-ring"])
 }
 
 fn edge_clicks() -> u8 {
@@ -523,9 +494,8 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
             if closed.replace(true) {
                 return;
             }
-
-            if first {
-                spawn(&["trindle-ring"]);
+            if let Some(greet) = greeting(first, shown.with(|s| s.bar)) {
+                spawn(greet);
             }
             shown.window.set_visible(false);
             events.quit();
@@ -610,7 +580,6 @@ const FRAME: Duration = Duration::from_millis(33);
 pub fn main(args: Vec<String>) -> i32 {
     let first = args.iter().any(|a| a == "--first");
     let events = Loop::new();
-
     let Ok(bus) = crate::toolkit::bus::Bus::session(&events) else {
         let Some(_shown) = start(&events, first) else { return 1 };
         events.run();
@@ -649,6 +618,9 @@ pub fn main(args: Vec<String>) -> i32 {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod tests_bar;
 
 #[cfg(test)]
 mod tests_reports;

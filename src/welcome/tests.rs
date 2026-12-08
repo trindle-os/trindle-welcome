@@ -12,7 +12,7 @@ use super::plugins::Offer;
 use super::view::no_plugins_yet;
 
 fn welcome() -> Welcome {
-    let mut w = Welcome::new(None);
+    let mut w = Welcome::new(None, false);
     w.moving = false;
     w
 }
@@ -42,7 +42,6 @@ fn the_pages_step_forward_and_back_and_stop_at_the_ends() {
     assert_eq!(w.page, PAGES.len() - 1, "nothing after the last page");
     w.update(Msg::Back);
     assert_eq!(w.here(), Page::Words);
-
     assert!(w.asked.iter().any(|a| matches!(a, Ask::Say(s) if s.starts_with("Welcome to Trindle. Step 2 of 15."))));
 }
 
@@ -71,7 +70,6 @@ fn keys_move_through_the_pages_and_escape_closes() {
     assert_eq!(got(key(Keysym::Left), free), "Some(Back)");
     assert_eq!(got(key(Keysym::Return), free), "Some(Main)");
     assert_eq!(got(key(Keysym::Escape), on_arrows), "Some(Close)");
-
     assert_eq!(got(key(Keysym::Return), on_widget), "None");
     assert_eq!(got(key(Keysym::Right), on_arrows), "None");
     let ctrl = Input::Key { sym: Keysym::Right, text: None, mods: Mods { ctrl: true, ..Mods::default() }, repeat: false };
@@ -96,7 +94,6 @@ fn apps_picked_on_both_pages_install_with_one_press() {
     assert!(w.asked.contains(&Ask::Install(ids.clone())));
     assert_eq!(w.here(), Page::Plugins, "the tour carries on while they download");
     assert!(w.installing());
-
     w.update(Msg::Pick("org.gimp.GIMP".into()));
     assert!(w.picked.is_empty());
     w.progress(0.5, Some("about a minute left".into()));
@@ -189,13 +186,12 @@ fn every_page_has_its_name_one_sentence_and_its_step() {
     for (n, page) in PAGES.iter().enumerate() {
         w.go_to(n);
         let words = said(&w);
-        assert_eq!(words[0], page.title());
+        assert_eq!(words[0], page.title(w.desk()));
         assert!(words.contains(&format!("Step {} of {}", n + 1, PAGES.len())), "{page:?} says its step");
-        let sentence = page.sentence(1);
+        let sentence = page.sentence(w.desk());
         assert!(words.contains(&sentence.to_string()), "{page:?} says its sentence");
         assert!(!sentence.trim_end_matches('.').contains(". "), "{page:?}: one sentence, not two");
         assert!(sentence.len() <= 72, "{page:?}: short enough to stay on one line");
-
         for tip in ["Close", "Back"] {
             assert!(!words.contains(&tip.to_string()), "{page:?} has a caption {tip}");
         }
@@ -296,10 +292,8 @@ fn every_page_fits_without_scrolling() {
 
 #[test]
 fn the_window_fits_the_screen() {
-
     assert_eq!(window_size((1280.0, 800.0)), (1040.0, 680.0));
     assert_eq!(window_size((2256.0 / 1.75, 1504.0 / 1.75)), (1040.0, 680.0));
-
     let (w, h) = window_size((1920.0 / 1.75, 1080.0 / 1.75));
     assert!(w <= 1920.0 / 1.75 && h + 32.0 <= 1080.0 / 1.75, "{w} by {h}");
     assert!(h >= theme::welcome().least_height);
@@ -336,10 +330,10 @@ fn pictures_of_every_page() {
         let (ww, wh) = window_size(screen);
         let mut w = welcome();
         w.moving = std::env::var_os("WELCOME_MOVING").is_some();
+        w.bar = std::env::var_os("WELCOME_BAR").is_some();
         w.installed = ["org.mozilla.firefox".to_string()].into_iter().collect();
         w.picked = ["org.videolan.VLC".to_string(), "com.brave.Browser".to_string()].into_iter().collect();
         w.resized(ww, wh);
-
         let place = crate::common::files::home().join(".local/share/flatpak/appstream/flathub/x86_64/active");
         if let Ok(apps) = catalogue::parse(&place) {
             w.icons = every_app().filter_map(|(id, _)| apps.get(id)?.icon.clone().map(|p| (id.to_string(), p))).collect();
@@ -359,8 +353,7 @@ fn pictures_of_every_page() {
         for (n, page) in PAGES.iter().enumerate() {
             w.go_to(n);
             shoot(&w, dir.join(format!("welcome-{}-{:?}-{name}.png", n + 1, page).to_lowercase()));
-
-            if page.moves() && scale == 1.0 && std::env::var_os("WELCOME_MOMENTS").is_some() {
+            if page.moves(w.desk()) && scale == 1.0 && std::env::var_os("WELCOME_MOMENTS").is_some() {
                 w.moving = true;
                 for t in [0.8, 1.5, 1.7, 2.4, 3.2, 3.9, 4.6, 6.6] {
                     w.held = Some(t);
@@ -370,7 +363,6 @@ fn pictures_of_every_page() {
                 w.held = None;
             }
         }
-
         w.go_to(at(Page::Plugins));
         w.picked.clear();
         w.install = Install::Running(vec!["com.brave.Browser".into(), "org.videolan.VLC".into()], 0.4,
@@ -387,10 +379,8 @@ fn the_plugins_page_shows_what_the_catalogue_offers_and_names_none_itself() {
     let offer = |n: &str| Offer { name: n.into(), summary: format!("{n} does a thing."), icon: None };
     let mut w = welcome();
     w.go_to(at(Page::Plugins));
-
     let before = said(&w).join("\n");
     assert!(before.contains(no_plugins_yet()), "{before}");
-
     w.plugins = offered(&["One", "Two", "Three", "Four"].map(offer));
     let after = said(&w).join("\n");
     for n in ["One", "Two", "Three"] {
@@ -403,16 +393,19 @@ fn the_plugins_page_shows_what_the_catalogue_offers_and_names_none_itself() {
 fn welcome_draws_only_pairs_the_table_holds() {
     use crate::toolkit::theme::drawn;
     let offer = |n: &str| Offer { name: n.into(), summary: format!("{n} does a thing."), icon: None };
-    let w = std::cell::RefCell::new(welcome());
-    w.borrow_mut().plugins = offered(&["One", "Two", "Three"].map(offer));
+    let mut bar = Welcome::new(None, true);
+    bar.moving = false;
+    let both = std::cell::RefCell::new([welcome(), bar]);
+    both.borrow_mut().iter_mut().for_each(|w| w.plugins = offered(&["One", "Two", "Three"].map(offer)));
     drawn::none(drawn::in_every_look("Welcome", 60, || {
-        let mut w = w.borrow_mut();
         let mut pix = tiny_skia::Pixmap::new(1100, 760).unwrap();
-        for page in 0..PAGES.len() {
-            w.go_to(page);
-            drawn::page(&format!("page {} of Welcome", page + 1));
-            let mut ui = Ui::new(w.view(), Theme::for_page("welcome"));
-            ui.paint(&mut pix.as_mut(), 1.0);
+        for w in both.borrow_mut().iter_mut() {
+            for page in 0..PAGES.len() {
+                w.go_to(page);
+                drawn::page(&format!("page {} of Welcome", page + 1));
+                let mut ui = Ui::new(w.view(), Theme::for_page("welcome"));
+                ui.paint(&mut pix.as_mut(), 1.0);
+            }
         }
     }));
 }
@@ -483,7 +476,6 @@ fn shoot_the_marks() {
 #[test]
 fn the_dots_are_said_in_the_spec_help_and_settings_from_the_one_table() {
     use crate::common::in_use::Kind;
-
     let Ok(spec) = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/spec/trindle.md")) else { return };
     assert!(spec.contains("the Permissions page has a card at its foot, \"What the dots mean\""));
     let help = crate::common::help_pages::page("in-use-dots");
@@ -527,7 +519,6 @@ fn used_linux_skips_every_linux_basics_page_and_keeps_the_rest() {
     assert_eq!(w.here(), Page::Hello);
     w.update(Msg::Next);
     assert!(said(&w).contains(&format!("Step 3 of {}", shown.len())), "the step count follows the pages shown");
-
     for _ in 0..shown.len() {
         w.update(Msg::Next);
     }
@@ -558,12 +549,12 @@ fn your_own_words_is_a_page_with_a_way_to_settings_and_a_help_page() {
     let mut w = welcome();
     w.go_to(at(Page::Words));
     let said = said(&w);
-    assert!(said.contains(&"Your own words".to_string()));
+    assert!(said.contains(&"Custom words".to_string()));
     assert!(said.iter().any(|s| s == "button: Open Region and language"));
     w.update(Msg::Words);
     assert_eq!(w.asked.last(), Some(&Ask::Words));
     let help = crate::common::help_pages::page("own-words");
-    assert!(help.lines().any(|l| l == "title: Your own words"), "Help has the own-words page");
+    assert!(help.lines().any(|l| l == "title: Changing Trindle's words"), "Help has the own-words page");
     assert!(help.contains("Region and language"), "it says where in Settings");
     assert!(help.lines().any(|l| l.starts_with("## ")), "it has something to read");
 }

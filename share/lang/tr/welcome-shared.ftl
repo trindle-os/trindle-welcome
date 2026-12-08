@@ -1,4 +1,4 @@
-# Words the Welcome shares with Trindle's other programs, copied so it can stand alone.
+# Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
 welcome-common-in-use-microphone = Mikrofon kullanımda
 
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
@@ -17,16 +17,16 @@ welcome-common-in-use-screen = Ekran kaydediliyor
 welcome-common-in-use-screen-by = Ekranı kaydedenler: { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Başka bir program fareyi ve klavyenizi kullanıyor
+welcome-common-in-use-input = Başka bir program fareyi ve klavyeyi kullanıyor
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
-welcome-common-in-use-input-by = Klavyenizi ve farenizi kullananlar: { $who }
+welcome-common-in-use-input-by = Klavyeyi ve fareyi kullananlar: { $who }
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Bir program kopyaladığınız dosyaları okuyor
+welcome-common-in-use-files = Bir program kopyalanan dosyaları okuyor
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
-welcome-common-in-use-files-by = Kopyaladığınız dosyaları okuyanlar: { $who }
+welcome-common-in-use-files-by = Kopyalanan dosyaları okuyanlar: { $who }
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
 welcome-common-in-use-home-network = Ev ağı kullanımda
@@ -50,7 +50,7 @@ welcome-settings-common-list-comma = { ", " }
 welcome-store-catalogue-unreadable = Trindle kataloğu okuyamadı. { $why }
 
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = Trindle uygulama listesini Flathub'dan alamadı. İnternet bağlantınızı denetleyin. { $why }
+welcome-store-catalogue-not-fetched = Trindle uygulama listesini Flathub'dan alamadı. İnternet bağlantısını denetleyin. { $why }
 
 # Red words under the search box when nothing that was dropped on the window is a kind Apps takes.
 welcome-store-left-minute = yaklaşık bir dakika kaldı

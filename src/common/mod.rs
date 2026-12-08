@@ -8,6 +8,9 @@ pub mod reports;
 pub mod run;
 pub mod ui;
 
+pub const STYLE: &str = "ring_style";
+pub const BAR: &str = "bar";
+
 pub const DRAWING: &str = "TRINDLE_DRAWING";
 
 pub fn moving() -> bool {

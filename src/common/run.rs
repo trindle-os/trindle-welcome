@@ -1,4 +1,4 @@
-//! Starting programs: one left to itself, and one whose output is read as it appears.
+//! Starting programs.
 
 use std::io::{BufRead, BufReader};
 use std::os::fd::OwnedFd;
@@ -67,7 +67,6 @@ pub fn stream(argv: &[&str], on_line: impl Fn(&str) + 'static, done: impl FnOnce
     std::thread::spawn(move || {
         let mut lines = BufReader::new(std::fs::File::from(out));
         let mut line = Vec::new();
-
         while matches!(lines.read_until(b'\n', &mut line), Ok(n) if n > 0) {
             let text = String::from_utf8_lossy(&line).trim_end_matches(['\n', '\r']).to_string();
             if !text.is_empty() {
@@ -107,7 +106,6 @@ fn captured(argv: &[String], stdin: Option<String>) -> (bool, String, String) {
         Err(e) => return (false, String::new(), e.to_string()),
     };
     if let (Some(text), Some(mut pipe)) = (stdin, child.stdin.take()) {
-
         std::thread::spawn(move || {
             let _ = pipe.write_all(text.as_bytes());
         });

@@ -11,7 +11,6 @@ fn main() {
         .map(|r| r.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| n.ends_with(".md")).collect())
         .unwrap_or_default();
     files.sort();
-
     let mut data = String::new();
     for f in &files {
         let text = std::fs::read_to_string(pages.join(f)).unwrap_or_default();
@@ -22,7 +21,6 @@ fn main() {
     }
     let out = std::env::var("OUT_DIR").unwrap();
     std::fs::write(Path::new(&out).join("help.pages"), data).unwrap();
-
     let img = pages.join("img");
     let mut names: Vec<String> = std::fs::read_dir(&img)
         .map(|r| r.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| (n.ends_with(".png") || n.ends_with(".svg")) && !n.starts_with("errors-")).collect())

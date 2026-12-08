@@ -11,13 +11,13 @@ welcome-common-in-use-screen = Screen being recorded
 # Line on pointing at the dots, and its screen reader name, when programs record the screen. { $who } is the programs' names.
 welcome-common-in-use-screen-by = Screen being recorded by { $who }
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Another program is using your mouse and keyboard
+welcome-common-in-use-input = Another program is using the mouse and keyboard
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
-welcome-common-in-use-input-by = { $who } is using your keyboard and mouse
+welcome-common-in-use-input-by = { $who } is using the keyboard and mouse
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = A program is reading the files you copied
+welcome-common-in-use-files = A program is reading the copied files
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
-welcome-common-in-use-files-by = { $who } is reading the files you copied
+welcome-common-in-use-files-by = { $who } is reading the copied files
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
 welcome-common-in-use-home-network = Home network in use
@@ -40,7 +40,7 @@ welcome-settings-common-list-comma = { ", " }
 # Spoken name of the picture of the ring opening on a small screen.
 welcome-store-catalogue-unreadable = Trindle couldn't read the catalogue. { $why }
 # Red words when Flathub's list of apps could not be fetched. { $why } is what Flatpak said.
-welcome-store-catalogue-not-fetched = Trindle couldn't get the list of apps from Flathub. Check your internet connection. { $why }
+welcome-store-catalogue-not-fetched = Trindle couldn't get the list of apps from Flathub. Check the internet connection. { $why }
 
 ## Dropping a file on the window (src/store/dropped.rs)
 

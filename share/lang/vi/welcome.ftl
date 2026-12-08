@@ -6,9 +6,11 @@ welcome-title = Chào mừng đến với Trindle
 
 # Title of the second page, about opening the ring.
 welcome-page-ring = Mở vòng tròn
+# Shown when the desktop has the bar, in place of the title above: the page about opening the menu.
+welcome-page-ring-bar = Mở menu
 
 # Title of the third page, where the first apps are picked.
-welcome-page-apps = Chọn ứng dụng của bạn
+welcome-page-apps = Chọn ứng dụng
 
 # Title of the fourth page, where more apps are picked.
 welcome-page-more-apps = Còn nhiều lựa chọn khác
@@ -23,17 +25,18 @@ welcome-page-reports = Giúp sửa lỗi Trindle
 welcome-page-know = Nên biết
 
 # Sentence under the title of the first page.
-welcome-sentence-hello = Mọi thứ bạn cần đều nằm trong một vòng tròn, gọi tắt là vòng.
+welcome-sentence-hello = Mọi thứ cần thiết đều nằm trong một vòng tròn, gọi là vòng.
+# Shown when the desktop has the bar, in place of the sentence above.
+welcome-sentence-hello-bar = Mọi thứ cần thiết đều nằm trên thanh hoặc trong menu của thanh.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Hầu như chưa cài gì, nên hãy chọn các ứng dụng bạn muốn.
+welcome-sentence-apps = Hầu như chưa cài gì, nên hãy chọn vài ứng dụng.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Chọn thêm, rồi cài mọi thứ bạn đã chọn chỉ bằng một cú bấm.
+welcome-sentence-more-apps = Chọn thêm, rồi cài mọi ứng dụng đã chọn chỉ bằng một cú bấm.
 
 # Sentence under the title of the fifth page.
-# SAFETY: needs a human review before it ships
-welcome-sentence-plugins = Plugin là các phần bổ sung lấy từ Ứng dụng, và chỉ làm được những gì bạn cho phép.
+welcome-sentence-plugins = Plugin là phần bổ sung lấy từ Ứng dụng, và chỉ làm được những gì được cho phép.
 
 # Sentence under the title of the last page.
 welcome-sentence-know = Vài điều làm Trindle khác biệt.
@@ -45,8 +48,7 @@ welcome-step = Bước { $n } trên { $total }
 welcome-page-spoken = { $title }. Bước { $n } trên { $total }. { $sentence }
 
 # Note written in the file that marks the tour as seen (welcome-done in the settings folder).
-# SAFETY: needs a human review before it ships
-welcome-done-file-note = Bạn đã xem phần giới thiệu Chào mừng. Bạn có thể mở lại từ Tất cả ứng dụng. Để xem lại ở lần đăng nhập tiếp theo, hãy xóa tệp này.
+welcome-done-file-note = Phần giới thiệu Chào mừng đã được xem, và mở lại được từ Tất cả ứng dụng. Xóa tệp này để xem lại ở lần đăng nhập tiếp theo.
 
 # Name of the round button at the foot that closes the tour.
 welcome-close = Đóng
@@ -80,6 +82,11 @@ welcome-installed =
     { $n ->
        *[other] { $names } đã có trong vòng tròn.
     }
+# Foot after apps went in: they are in the menu now. Shown when the desktop has the bar, in place of the message above.
+welcome-installed-bar =
+    { $n ->
+       *[other] { $names } đã có trong menu.
+    }
 
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle không cài được các ứng dụng. { $why }
@@ -88,7 +95,7 @@ welcome-failed = Trindle không cài được các ứng dụng. { $why }
 welcome-flatpak-refused = Flatpak không chịu cài chúng.
 
 # Foot of the apps pages: the apps picked so far.
-welcome-chosen = Bạn đã chọn { $names }.
+welcome-chosen = Đã chọn: { $names }.
 
 # Names of apps when there are more than three: the first two, then how many others.
 welcome-named-more = { $first }, { $second } và { $more } ứng dụng khác
@@ -111,14 +118,14 @@ welcome-kind-media = Nhạc và video
 # Head of a card of apps: pictures and drawing.
 welcome-kind-pictures = Ảnh và vẽ
 
-# Head of a card of apps: notes and writing.
+# Head of a card of apps: notes and passwords.
 welcome-kind-notes = Ghi chú và mật khẩu
 
-# Head of a card of apps: PDF and documents.
+# Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF và trò chơi
 
 # Shown in a card of apps when none of them is on Flathub.
-welcome-kind-empty = Hiện chưa có ứng dụng nào trong số này trên Flathub.
+welcome-kind-empty = Hiện chưa có mục nào trên Flathub.
 
 # Beside an app that has been installed.
 welcome-app-installed = Đã cài
@@ -139,13 +146,13 @@ welcome-plugins-card = Các plugin
 welcome-plugins-open = Mở Plugin trong Ứng dụng
 
 # Said in the plugins card while there are none to show.
-welcome-plugins-none = Bạn có thể xem các plugin có sẵn trong Ứng dụng.
+welcome-plugins-none = Plugin có sẵn nằm trong Ứng dụng.
 
 # The one question about crash reports.
-welcome-reports-question = Gửi báo cáo khi có sự cố, để giúp sửa Trindle? Bạn luôn được xem báo cáo trước.
+welcome-reports-question = Gửi báo cáo khi xảy ra sự cố, để giúp sửa Trindle? Báo cáo luôn được hiển thị trước.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Bạn có thể đổi điều này trong Cài đặt, ở mục Báo cáo sự cố.
+welcome-reports-settings = Đổi được trong Cài đặt, ở mục Báo cáo sự cố.
 
 # The answer that turns crash reports off.
 welcome-reports-no = Không
@@ -154,38 +161,41 @@ welcome-reports-no = Không
 welcome-reports-yes = Có, hãy hỏi tôi
 
 # Name the screen reader gives to the choice between the two answers.
-welcome-reports-choice = Gửi báo cáo khi có sự cố
+welcome-reports-choice = Gửi báo cáo khi xảy ra sự cố
 
 # Head of a card on the last page.
 welcome-know-boxes = Ứng dụng chạy trong hộp riêng của chúng
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-know-boxes-line = Ứng dụng phải hỏi bạn trước khi dùng tệp, camera hoặc micro của bạn.
+welcome-know-boxes-line = Ứng dụng phải hỏi trước khi dùng tệp, camera hoặc micro.
 
 # Head of a card on the last page.
 welcome-know-updates = Cập nhật bảo mật được cài tự động
 
 # Line in that card.
-welcome-know-updates-line = Chúng được cài mỗi ngày mà không cần hỏi. Các bản cập nhật khác chờ bạn cài.
+welcome-know-updates-line = Chúng được cài mỗi ngày mà không cần hỏi. Các bản cập nhật khác chờ được cài.
 
 # Head of a card on the last page.
 welcome-know-ring = Cài đặt và Ứng dụng nằm trong vòng tròn
+# Head of a card on the last page. Shown when the desktop has the bar, in place of the head above.
+welcome-know-ring-bar = Cài đặt và Ứng dụng nằm trên thanh
 
 # Line in that card.
 welcome-know-ring-line = Chúng nằm ở giữa vòng, phía trên giờ.
+# Line in that card. Shown when the desktop has the bar, in place of the line above.
+welcome-know-ring-line-bar = Chúng nằm ở đầu bên phải, trước giờ.
 
 # Head of a card on the last page.
 welcome-know-help = Trợ giúp nằm trong Cài đặt
 
 # Line in that card.
-welcome-know-help-line = Bạn có thể mở lại phần giới thiệu này từ Tất cả ứng dụng. Nó có tên là Chào mừng.
+welcome-know-help-line = Mở lại phần giới thiệu từ Tất cả ứng dụng, nơi nó có tên Chào mừng.
 
 # Title of the first page, which asks how much the person knows.
-welcome-page-level = Bạn biết đến đâu?
+welcome-page-level = Trình độ
 
 # Sentence under that title.
-welcome-sentence-level = Chọn mức gần với bạn nhất, và phần giới thiệu sẽ bỏ qua những gì bạn đã biết.
+welcome-sentence-level = Chọn mức gần nhất, và phần giới thiệu sẽ bỏ qua những gì đã biết.
 
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = Mới dùng Linux
@@ -206,35 +216,34 @@ welcome-level-trindle = Đã dùng Trindle
 welcome-level-trindle-line = Đóng phần giới thiệu ngay và sẽ không hiện lại nữa.
 
 # Title of the page about files and folders.
-welcome-page-files = Tệp của bạn
+welcome-page-files = Tệp
 
 # Sentence under that title.
-welcome-sentence-files = Mọi tệp của bạn đều nằm trong thư mục cá nhân.
+welcome-sentence-files = Mọi tệp đều nằm trong thư mục cá nhân.
 
 # Title of the page about getting software.
 welcome-page-software = Cài phần mềm
 
 # Sentence under that title.
-welcome-sentence-software = Bạn lấy ứng dụng từ Ứng dụng, không phải từ tệp cài đặt tải về.
+welcome-sentence-software = Ứng dụng lấy từ Ứng dụng, không phải từ tệp cài đặt tải trên web.
 
 # Title of the page about the administrator password.
 welcome-page-admin = Mật khẩu quản trị viên
 
 # Sentence under that title.
-# SAFETY: needs a human review before it ships
-welcome-sentence-admin = Trước khi một thay đổi ảnh hưởng đến cả máy tính, bạn nhập mật khẩu.
+welcome-sentence-admin = Trước khi một thay đổi ảnh hưởng đến cả máy tính, hệ thống yêu cầu nhập mật khẩu.
 
 # Title of the page about snapshots.
 welcome-page-snapshots = Bản chụp hệ thống
 
 # Sentence under that title.
-welcome-sentence-snapshots = Trindle lưu các bản sao của hệ thống, nên bạn có thể hoàn tác một bản cập nhật.
+welcome-sentence-snapshots = Trindle lưu các bản sao của hệ thống, nên có thể hoàn tác một bản cập nhật.
 
 # Title of the page about the person's own words.
-welcome-page-words = Chữ của riêng bạn
+welcome-page-words = Chữ tùy chỉnh
 
 # Sentence under that title.
-welcome-sentence-words = Bạn có thể đổi bất kỳ chữ nào Trindle hiển thị, hoặc thêm ngôn ngữ của riêng bạn.
+welcome-sentence-words = Đổi bất kỳ chữ nào Trindle hiển thị, hoặc thêm một ngôn ngữ khác.
 
 # Head of a card on the files page.
 welcome-files-home = Thư mục cá nhân
@@ -246,7 +255,7 @@ welcome-files-home-line = Tài liệu, Tải về và Ảnh nằm trong đó. Fo
 welcome-files-drives = Không có ký tự ổ đĩa
 
 # Line in that card.
-welcome-files-drives-line = Ổ USB hoặc đĩa khác sẽ hiện trong Folders khi bạn cắm vào.
+welcome-files-drives-line = Ổ USB hoặc đĩa khác hiện trong Folders khi được cắm vào.
 
 # Head of a card on the files page.
 welcome-files-hidden = Tệp ẩn
@@ -277,18 +286,16 @@ welcome-admin-why-line = Cài đặt thứ gì đó cho mọi người, hoặc t
 welcome-admin-who = Mật khẩu của ai
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-who-line = Mật khẩu của một quản trị viên. Thường đó là mật khẩu bạn dùng để đăng nhập.
+welcome-admin-who-line = Mật khẩu của một quản trị viên, thường là mật khẩu dùng để đăng nhập.
 
 # Head of a card on the administrator password page.
 welcome-admin-not = Khi nào không hỏi
 
 # Line in that card.
-# SAFETY: needs a human review before it ships
-welcome-admin-not-line = Bạn không cần nó cho ứng dụng bạn cài chỉ cho riêng mình, hay cho tệp của bạn.
+welcome-admin-not-line = Không cần cho ứng dụng cài chỉ cho một người, hay cho tệp cá nhân.
 
 # Head of a card on the snapshots page.
-welcome-snap-taken = Chụp sẵn cho bạn
+welcome-snap-taken = Chụp tự động
 
 # Line in that card.
 welcome-snap-taken-line = Trên hệ thống Btrfs, Trindle chụp một bản trước và sau mỗi thay đổi phần mềm.
@@ -299,26 +306,26 @@ welcome-snap-boot = Nếu máy không khởi động
 # Line in that card.
 welcome-snap-boot-line = Trong menu khởi động, hãy chọn Trindle snapshots, rồi chọn một bản chụp.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-change = Đổi một chữ
 
 # Line in that card.
-welcome-words-change-line = Tìm bất kỳ chữ nào Trindle hiển thị và gõ chữ của bạn. Ví dụ, bạn có thể thay "Click here to open the file" bằng "Open it, brew".
+welcome-words-change-line = Tìm bất kỳ chữ nào Trindle hiển thị và gõ chữ thay thế. Ví dụ, thay "Click here to open the file" bằng "Open it, brew".
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-share = Chia sẻ một bộ chữ
 
 # Line in that card.
-welcome-words-share-line = Xuất chữ của bạn ra một tệp, hoặc nhập tệp mà bạn bè gửi cho bạn. Trindle kiểm tra tệp trước khi dùng.
+welcome-words-share-line = Xuất chữ ra một tệp, hoặc nhập tệp từ bạn bè. Trindle kiểm tra tệp trước khi dùng.
 
-# Head of a card on the your own words page.
+# Head of a card on the custom words page.
 welcome-words-all = Mọi chương trình cùng lúc
 
 # Line in that card.
 welcome-words-all-line = Cả Trindle lấy chữ từ một nơi, nên một thay đổi hiện ở mọi nơi.
 
-# Line under the cards on the your own words page, saying where it is done.
-welcome-words-where = Bạn sẽ thấy nó trong Cài đặt, ở mục Vùng và ngôn ngữ. Trợ giúp giải thích từng bước.
+# Line under the cards on the custom words page, saying where it is done.
+welcome-words-where = Nằm trong Cài đặt, ở mục Vùng và ngôn ngữ. Trợ giúp giải thích từng bước.
 
 # Name of the round button that opens that Settings page.
 welcome-words-open = Mở Vùng và ngôn ngữ
@@ -328,47 +335,54 @@ welcome-sentence-ring-one = Đẩy con trỏ vào bất kỳ cạnh nào của m
 
 # Sentence under the title of the open-the-ring page, when the edge is set to a double click.
 welcome-sentence-ring-two = Đẩy con trỏ vào bất kỳ cạnh nào của màn hình rồi bấm đúp.
+# Sentence under the title of the open-the-menu page. Shown when the desktop has the bar, in place of the two sentences above.
+welcome-sentence-ring-bar = Bấm nút menu ở đầu bên trái của thanh.
 
 # Sentence under the title of the crash reports page.
-welcome-sentence-reports-plain = Báo cáo là ẩn danh, và mỗi báo cáo giúp sửa những gì đã trục trặc.
+welcome-sentence-reports-plain = Báo cáo là ẩn danh, và mỗi báo cáo giúp sửa sự cố.
 
 # Title of the page about the half circles at the top of the screen that show what is in use.
 welcome-page-marks = Các dấu ở trên cùng
 
 # Sentence under that title.
-welcome-sentence-marks = Nửa vòng tròn ở trên cùng nghĩa là một chương trình đang dùng thứ gì đó của bạn.
-
-# Under each answer on the first page: how many pages that answer shows.
-    { $n ->
-       *[other] { $n } trang
-    }
+welcome-sentence-marks = Nửa vòng tròn ở trên cùng nghĩa là một chương trình đang dùng thứ gì đó riêng tư.
 
 # Under the answer for someone who has used Trindle.
 welcome-level-closes = Đóng phần giới thiệu
 
 # First point on the ring page, marked on the picture: the apps round the outside.
-welcome-hello-apps = Ứng dụng của bạn
+welcome-hello-apps = Ứng dụng
 
 # Line under it.
 welcome-hello-apps-line = Chúng xếp quanh bên ngoài. Bấm chuột phải vào một ứng dụng để giữ nó ở đó.
+# Shown when the desktop has the bar, in place of the line above: the apps are in the menu, and keeping one puts it on the bar.
+welcome-hello-apps-line-bar = Chúng nằm trong menu. Bấm chuột phải vào một ứng dụng để giữ nó trên thanh.
 
 # Second point: the round buttons in the middle.
 welcome-hello-switches = Công tắc nhanh
 
 # Line under it.
 welcome-hello-switches-line = Âm thanh, Wi-Fi, Bluetooth và nhiều hơn. Mỗi thứ chỉ cần một cú bấm.
+# Second point on the first page, marked on the picture. Shown when the desktop has the bar, in place of the head of the quick switches: the sliders and switches in the menu's left column.
+welcome-hello-switches-bar = Thanh trượt và công tắc
+# Line under it. Shown when the desktop has the bar, in place of the line above.
+welcome-hello-switches-line-bar = Thanh trượt cho âm thanh và độ sáng, công tắc cho micrô, Bluetooth và Wi-Fi.
 
 # Third point: the clock.
 welcome-hello-time = Giờ và ngày
 
 # Line under it.
 welcome-hello-time-line = Giờ luôn ở giữa.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-time-line-bar = Giờ nằm ở đầu bên phải của thanh.
 
 # Fourth point: the button at the bottom of the middle that lists every app.
 welcome-hello-all = Mọi ứng dụng
 
 # Line under it.
 welcome-hello-all-line = Nút ở phía dưới hiện tất cả.
+# Shown when the desktop has the bar, in place of the line above.
+welcome-hello-all-line-bar = Nút menu ở đầu bên trái của thanh hiện tất cả.
 
 # First point on the open-the-ring page.
 welcome-ring-edge = Đẩy vào một cạnh
@@ -384,6 +398,10 @@ welcome-ring-click-two = Bấm đúp
 
 # Line under either.
 welcome-ring-click-line = Vòng tròn mở ra ở giữa màn hình.
+# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+welcome-ring-menu-bar = Bấm nút menu
+# Line under it.
+welcome-ring-menu-line-bar = Nút nằm ở đầu bên trái của thanh.
 
 # Third point.
 welcome-ring-super = Hoặc nhấn phím Super
@@ -396,12 +414,16 @@ welcome-ring-close = Đóng nó
 
 # Line under it.
 welcome-ring-close-line = Bấm vào bất kỳ đâu bên ngoài, hoặc nhấn Escape.
+# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+welcome-ring-type-bar = Gõ để tìm một ứng dụng
+# Line under it.
+welcome-ring-type-line-bar = Menu thu gọn còn các ứng dụng khớp. Phím Enter mở ứng dụng đầu tiên.
 
 # Point on the files page, marked on the Trash.
 welcome-files-trash = Thùng rác
 
 # Line under it.
-welcome-files-trash-line = Tệp đã xóa nằm đó cho đến khi bạn dọn sạch.
+welcome-files-trash-line = Tệp đã xóa nằm đó cho đến khi thùng rác được dọn sạch.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Tìm bất kỳ ứng dụng nào
@@ -413,22 +435,22 @@ welcome-software-search-line = Gõ một cái tên, hoặc duyệt theo loại �
 welcome-software-install = Một cú bấm là cài xong
 
 # Line under it.
-welcome-software-install-line = Ứng dụng chỉ được cài cho riêng bạn, không cần mật khẩu. Nếu sau này bạn gỡ nó, sẽ không còn gì sót lại.
+welcome-software-install-line = Chỉ được cài cho một người, không cần mật khẩu. Gỡ sau này sẽ không còn gì sót lại.
 
 # Fourth point on the administrator password page.
-welcome-admin-care = Chỉ cho việc bạn đã bắt đầu
+welcome-admin-care = Chỉ cho việc đã bắt đầu
 
 # Line under it.
-welcome-admin-care-line = Chỉ nhập mật khẩu cho thay đổi do chính bạn yêu cầu, không bao giờ vì một trang web hay tin nhắn bảo bạn làm vậy.
+welcome-admin-care-line = Chỉ nhập mật khẩu cho thay đổi được yêu cầu trực tiếp, không bao giờ vì một trang web hay tin nhắn bảo làm vậy.
 
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = Mật khẩu quản trị viên
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Ứng dụng muốn cài một chương trình cho mọi người dùng máy tính này.
+welcome-admin-sample-message = Ứng dụng muốn cài một chương trình cho mọi người dùng máy tính.
 
 # The line under it in the made-up window.
-welcome-admin-sample-note = Nhập mật khẩu của bạn để cho phép.
+welcome-admin-sample-note = Nhập mật khẩu để cho phép.
 
 # The main button of the made-up window.
 welcome-admin-sample-allow = Cho phép
@@ -437,7 +459,7 @@ welcome-admin-sample-allow = Cho phép
 welcome-reports-anon = Ẩn danh
 
 # Line under it.
-welcome-reports-anon-line = Báo cáo không bao giờ chứa tên, địa chỉ email của bạn hay tên máy tính.
+welcome-reports-anon-line = Báo cáo không bao giờ chứa tên, địa chỉ email hay tên máy tính.
 
 # Second point.
 welcome-reports-private = Không có gì riêng tư
@@ -449,7 +471,7 @@ welcome-reports-private-line = Không có tệp, mật khẩu hay tên Wi-Fi. T�
 welcome-marks-where = Giữa phía trên màn hình
 
 # Line under it.
-welcome-marks-where-line = Nó luôn hiện trên mọi cửa sổ khi một chương trình đang dùng thứ gì đó của bạn.
+welcome-marks-where-line = Nó luôn hiện trên mọi cửa sổ khi một chương trình đang dùng thứ gì đó riêng tư.
 
 # Head of the key of colours on the marks page.
 welcome-marks-key = Ý nghĩa của từng màu
@@ -461,19 +483,19 @@ welcome-snap-back = Quay lại bằng một cú bấm
 welcome-snap-back-line = Đưa hệ thống về đúng như lúc đó.
 
 # Point on the snapshots page, marked on the camera button.
-welcome-snap-take = Tự chụp một bản
+welcome-snap-take = Chụp một bản ngay
 
 # Line under it.
-welcome-snap-take-line = Hãy làm lúc nào cũng được, trước khi thử điều gì mới.
+welcome-snap-take-line = Làm lúc nào cũng được, trước khi thử điều gì mới.
 
 # Head of the column of the made-up word sheet that holds what Trindle says.
 welcome-words-sheet-said = Trindle nói
 
 # Head of the column that holds the person's own words.
-welcome-words-sheet-yours = Chữ của bạn
+welcome-words-sheet-yours = Chữ tùy chỉnh
 
 # Made-up own words in the sheet, in place of "Start using Trindle".
-welcome-words-sheet-start = Đi thôi
+welcome-words-sheet-start = Bắt đầu
 
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = Lấy hết đi
@@ -483,9 +505,13 @@ welcome-words-sheet-close = Tạm xong rồi
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Vòng tròn đang mở. Ứng dụng xếp quanh bên ngoài, công tắc nhanh và giờ ở giữa, và nút cho mọi ứng dụng ở phía dưới. Các con số đánh dấu từng phần.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-shot-bar = Thanh dọc theo cạnh dưới của màn hình, với menu đang mở. Ứng dụng nằm đầy menu, thanh trượt và công tắc ở cột bên trái của menu, nút menu ở đầu bên trái của thanh và giờ ở đầu bên phải. Các con số đánh dấu từng phần.
 
 # What the screen reader says for the moving picture of opening the ring.
 welcome-picture-ring-open = Một màn hình. Con trỏ di chuyển đến cạnh trên cùng rồi bấm, và vòng tròn mở ra ở giữa. Sau đó phím Super được nhấn, và vòng tròn mở ra lần nữa.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-ring-open-bar = Một màn hình có thanh dọc theo cạnh dưới và menu đang mở. Con trỏ nằm trên nút menu ở đầu bên trái. Bên dưới màn hình là phím Super, cũng mở menu.
 
 # What the screen reader says for the screenshot of Folders.
 welcome-picture-folders = Folders hiển thị thư mục cá nhân, với Tài liệu, Tải về, Nhạc và Ảnh bên trong. Các con số đánh dấu từng phần.
@@ -497,7 +523,7 @@ welcome-picture-apps = Ứng dụng, mở ở mục Khám phá. Có một ô tì
 welcome-picture-plugins-shot = Ứng dụng, mở ở mục Plugin. Mỗi plugin cho biết nó xin những gì, và có một nút cài đặt.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Cửa sổ Báo cáo sự cố. Có một ô để mô tả điều gì đã trục trặc, và một dòng cho biết báo cáo chứa gì.
+welcome-picture-report = Cửa sổ Báo cáo sự cố. Có một ô để mô tả sự cố, và một dòng cho biết báo cáo chứa gì.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Cài đặt, Bản chụp hệ thống. Có danh sách các bản chụp, mỗi bản có một nút để quay lại, và một nút để chụp bản mới. Các con số đánh dấu từng phần.
@@ -518,7 +544,7 @@ welcome-plugins-in-apps = Trong Ứng dụng, mục Plugin
 welcome-plugins-in-apps-line = Mỗi plugin được kiểm tra trước khi được liệt kê, và một cú bấm là cài xong.
 
 # Second point on the plugins page.
-welcome-plugins-allowed = Chỉ những gì bạn cho phép
+welcome-plugins-allowed = Chỉ những gì được cho phép
 
 # Line under it.
 welcome-plugins-allowed-line = Mỗi plugin nói rõ nó cần gì, và chạy trong hộp riêng.
@@ -533,16 +559,18 @@ welcome-level-adds = Thêm những điều cơ bản:
 welcome-level-shows = Chỉ ra các phần riêng của Trindle:
 
 # In the card for someone who has used Trindle: where the tour is found again.
-welcome-level-again = Bạn có thể mở lại Chào mừng từ Tất cả ứng dụng.
+welcome-level-again = Mở lại Chào mừng từ Tất cả ứng dụng.
 
 # What the screen reader says for the picture on the Good to know card about boxes.
-welcome-picture-know-boxes = Ứng dụng, Quyền. Các công tắc cho bạn biết khi một chương trình dùng mạng hoặc mở tệp của bạn.
+welcome-picture-know-boxes = Ứng dụng, Quyền. Các công tắc cho biết khi một chương trình dùng mạng hoặc mở tệp.
 
 # What the screen reader says for the picture on the Good to know card about updates.
 welcome-picture-know-updates = Ứng dụng, Cập nhật. Công tắc Cập nhật bảo mật đang bật, đặt là mỗi ngày.
 
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Giữa vòng tròn. Các nút tròn cho Cài đặt, Ứng dụng và nhiều hơn nằm phía trên giờ.
+# Shown when the desktop has the bar, in place of the message above.
+welcome-picture-know-ring-bar = Đầu bên phải của thanh. Các nút cho Cài đặt, Ứng dụng và nhiều hơn nằm trước giờ và nút nguồn.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Danh sách trong Cài đặt, với Trợ giúp ở dưới cùng.
@@ -551,19 +579,19 @@ welcome-picture-know-help = Danh sách trong Cài đặt, với Trợ giúp ở 
 welcome-page-firewall = Tường lửa
 
 # The one sentence under the firewall page's title.
-welcome-sentence-firewall = Chọn xem máy tính khác có được kết nối với máy này hay không.
+welcome-sentence-firewall = Chọn xem máy tính khác có được kết nối hay không.
 
 # Heading of the first point on the firewall page.
 welcome-firewall-on = Giữ người lạ bên ngoài
 
 # Line under it.
-welcome-firewall-on-line = Các thiết bị khác trên mạng không thể truy cập máy tính này trừ khi máy này liên hệ với chúng trước. Duyệt web, cập nhật và máy in vẫn hoạt động.
+welcome-firewall-on-line = Các thiết bị khác trên mạng không thể truy cập máy tính trừ khi máy tính liên hệ với chúng trước. Duyệt web, cập nhật và máy in vẫn hoạt động.
 
 # Heading of the second point on the firewall page.
 welcome-firewall-ports = Các cổng đều đóng
 
 # Line under it.
-welcome-firewall-ports-line = Nếu người khác kết nối đến một chương trình trên máy tính của bạn, như máy chủ trò chơi, bạn cần mở cổng của nó trong Cài đặt, ở mục Tường lửa và chặn.
+welcome-firewall-ports-line = Nếu người khác kết nối đến một chương trình trên máy tính, như máy chủ trò chơi, cổng của nó phải được mở trong Cài đặt, ở mục Tường lửa và chặn.
 
 # The question on the firewall page.
 welcome-firewall-question = Bật tường lửa?
@@ -578,7 +606,7 @@ welcome-firewall-no = Để tắt
 welcome-firewall-choice = Tường lửa
 
 # Small note under the answers.
-welcome-firewall-settings = Bạn có thể đổi điều này sau trong Cài đặt, ở mục Tường lửa và chặn.
+welcome-firewall-settings = Đổi được sau trong Cài đặt, ở mục Tường lửa và chặn.
 
 # Red words when the firewall could not be switched and no reason was given.
 welcome-firewall-not-changed = Trindle không đổi được tường lửa.
@@ -586,20 +614,17 @@ welcome-firewall-not-changed = Trindle không đổi được tường lửa.
 # What the firewall page's picture shows, for the screen reader.
 welcome-picture-firewall = Cài đặt, Tường lửa và chặn. Có công tắc tường lửa và một cổng đang mở.
 
-
 # Under each answer on the first page: how many pages that answer shows.
 welcome-level-pages =
     { $n ->
        *[other] { $n } trang
     }
 
-
-
 # Title of the closing step shown when the computer has no internet connection.
 welcome-connect-title = Kết nối internet
 
 # The one line under that title.
-welcome-connect-line = Bạn cần có kết nối để cập nhật và cài ứng dụng mới.
+welcome-connect-line = Cần có kết nối để cập nhật và cài ứng dụng mới.
 
 # Small button of that step that opens the network settings.
 welcome-connect-choose = Cài đặt mạng
@@ -611,7 +636,7 @@ welcome-connect-skip = Bỏ qua
 welcome-wifi-looking = Đang tìm mạng
 
 # Shown on that step when the computer has no Wi-Fi.
-welcome-wifi-none = Máy tính này không có Wi-Fi.
+welcome-wifi-none = Máy tính không có Wi-Fi.
 
 # Shown on that step when Wi-Fi is switched off.
 welcome-wifi-off = Wi-Fi đang tắt.
@@ -640,7 +665,7 @@ welcome-wifi-join = Kết nối
 welcome-wifi-cancel = Hủy
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = Sai mật khẩu. Hãy thử lại.
+welcome-wifi-wrong-password = Mật khẩu không đúng. Hãy thử lại.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Không kết nối được với { $name }.
