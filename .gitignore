@@ -3,6 +3,4 @@ target/
 site/dist/
 __pycache__/
 deb-out/
-*HANDOVER*.md
-*-notes.md
 .publish/
