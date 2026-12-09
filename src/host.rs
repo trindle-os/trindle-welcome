@@ -1,4 +1,4 @@
-//! What Welcome tells the toolkit about itself.
+//! What Welcome tells the toolkit about itself: its words and the person's choices, read from the files Trindle keeps them in.
 
 use crate::toolkit::host::{Act, Host};
 use crate::toolkit::ui::Labels;
@@ -6,18 +6,22 @@ use trindle_toolkit::common::files::{home, read_env, trindle_conf};
 
 struct Welcome;
 
+/// Trindle's own icon set, as the main program names it, so the Welcome's
+/// icons are drawn even before Trindle has pointed GTK's setting at its theme.
 const OWN_ICONS: &str = "Trindle-Circle";
 
 fn setting(key: &str) -> String {
     read_env(&trindle_conf()).get(key).cloned().unwrap_or_default()
 }
 
+/// Where Trindle keeps the marks of its own helpers, under the home folder: the name its `common/own_helpers.rs` writes.
 const OWN_HELPERS: &str = ".local/state/trindle/own-helpers";
 
 fn reader_on() -> bool {
     reader_marked(&home().join(OWN_HELPERS))
 }
 
+/// Whether the marks file has the screen reader's line.
 fn reader_marked(file: &std::path::Path) -> bool {
     std::fs::read_to_string(file).is_ok_and(|t| t.lines().any(|l| l.trim() == "screen-reader"))
 }
@@ -62,6 +66,7 @@ impl Host for Welcome {
     }
 }
 
+/// Gives the toolkit Welcome's answers. Called before `main`, and so before every test.
 pub extern "C" fn set() {
     crate::toolkit::host::set(&Welcome);
 }
@@ -70,6 +75,7 @@ pub extern "C" fn set() {
 mod tests {
     use super::*;
 
+    /// A rename once turned the file's name into one nothing writes, so the tour never knew the screen reader was on.
     #[test]
     fn the_screen_reader_is_found_in_the_file_trindle_writes() {
         assert_eq!(OWN_HELPERS, ".local/state/trindle/own-helpers");

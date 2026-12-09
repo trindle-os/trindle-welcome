@@ -426,6 +426,9 @@ welcome-level-adds = Adds the basics:
 welcome-level-shows = Shows Trindle's own parts:
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = Open Welcome again from All apps.
+welcome-beta-heading = Trindle beta
+welcome-beta-line = Feedback is very welcome.
+welcome-beta-send = Send feedback
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Apps, Permissions. Switches that show when a program uses the network or opens files.
 # What the screen reader says for the picture on the Good to know card about updates.

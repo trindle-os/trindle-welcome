@@ -560,6 +560,9 @@ welcome-level-shows = Chỉ ra các phần riêng của Trindle:
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = Mở lại Chào mừng từ Tất cả ứng dụng.
+welcome-beta-heading = Trindle beta
+welcome-beta-line = Rất mong nhận được phản hồi của bạn.
+welcome-beta-send = Gửi phản hồi
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Ứng dụng, Quyền. Các công tắc cho biết khi một chương trình dùng mạng hoặc mở tệp.

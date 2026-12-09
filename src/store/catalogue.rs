@@ -1,8 +1,10 @@
 //! The Flathub catalog, read from Flatpak's local appstream file.
+//! Browsing and search need no network; parsing runs off the main loop.
 
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
+
 
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
@@ -14,6 +16,7 @@ use crate::toolkit::t;
 pub const REMOTE: &str = "flathub";
 const FLATHUB_URL: &str = "https://dl.flathub.org/repo/flathub.flatpakrepo";
 const STALE: u64 = 24 * 3600;
+
 
 #[derive(Default, Clone, Debug)]
 pub struct App {
@@ -27,8 +30,11 @@ pub struct App {
     pub icon: Option<PathBuf>,
     pub homepage: String,
     pub keywords: String,
+    /// (URL, caption), at a size suited to the app page.
     pub screenshots: Vec<(String, String)>,
+    /// When its newest release came out, as the catalogue says.
     pub released: Option<u64>,
+    /// The GitHub project it names, as its source code or its home page.
     pub repo: String,
 }
 
@@ -60,6 +66,7 @@ fn attr(e: &BytesStart, name: &[u8]) -> Option<String> {
         .map(|a| a.normalized_value(quick_xml::XmlVersion::Implicit1_0).map(|v| v.to_string()).unwrap_or_default())
 }
 
+/// Which element the text being read belongs to.
 #[derive(PartialEq, Clone, Copy)]
 enum Into {
     Nothing,
@@ -80,6 +87,8 @@ enum Into {
     Caption,
 }
 
+/// When a release came out: its `timestamp`, else its `date`. One still
+/// being made is not a release.
 fn released(e: &BytesStart) -> Option<u64> {
     if matches!(attr(e, b"type").as_deref(), Some("development" | "snapshot")) {
         return None;
@@ -89,10 +98,12 @@ fn released(e: &BytesStart) -> Option<u64> {
             .and_then(|n| u64::try_from(n).ok()))
 }
 
+/// The size nearest 752px wide: sharp on the app page without the full original.
 fn best_size(sizes: &[(u32, String)]) -> Option<String> {
     sizes.iter().min_by_key(|(w, _)| (*w as i64 - 752).abs()).map(|(_, u)| u.clone())
 }
 
+/// Streams one component at a time, keeping only untranslated text.
 pub fn parse(place: &Path) -> Result<Catalogue, String> {
     let gz = place.join("appstream.xml.gz");
     let reader: Box<dyn BufRead> = if gz.exists() {
@@ -120,6 +131,7 @@ pub fn parse(place: &Path) -> Result<Catalogue, String> {
     Ok(parser.apps)
 }
 
+/// Which of a component's one-only elements have been read already.
 #[derive(Default)]
 struct Seen {
     name: bool,
@@ -128,6 +140,7 @@ struct Seen {
     developer: bool,
 }
 
+/// The screenshot being read: its sizes, caption, and the width of the open image.
 #[derive(Default)]
 struct Shot {
     sizes: Vec<(u32, String)>,
@@ -135,11 +148,15 @@ struct Shot {
     width: u32,
 }
 
+/// Where the reading of the appstream file stands: the component being
+/// built and what is open in it.
 struct Parser<'a> {
     place: &'a Path,
     apps: Catalogue,
     app: Option<App>,
+    /// Element names inside the component.
     path: Vec<Vec<u8>>,
+    /// Beside `path`: does that element carry xml:lang.
     langs: Vec<bool>,
     into: Into,
     text: String,
@@ -160,6 +177,7 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// Whether words that arrive now are kept.
     fn wants_text(&self) -> bool {
         self.app.is_some() && self.into != Into::Nothing
     }
@@ -192,6 +210,7 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// An element opens (or is all in one tag, when `empty`).
     fn start(&mut self, e: &BytesStart, empty: bool) {
         let name = e.local_name().as_ref().to_vec();
         if self.app.is_none() {
@@ -218,6 +237,7 @@ impl<'a> Parser<'a> {
         self.langs.push(lang);
     }
 
+    /// A component of a kind that is a program starts a new app.
     fn begin_component(&mut self, e: &BytesStart) {
         let kind = attr(e, b"type").unwrap_or_default();
         if ["desktop-application", "desktop", "console-application"].contains(&kind.as_str()) {
@@ -233,6 +253,7 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// Which element the words inside the one just opened belong to.
     fn next_into(&mut self, e: &BytesStart, name: &[u8]) -> Into {
         let parent = self.path.last().map(|p| p.as_slice());
         if self.in_description {
@@ -272,6 +293,7 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// An element closes.
     fn end(&mut self, name: &[u8]) {
         if self.app.is_none() {
             return;
@@ -308,6 +330,7 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// The words of a closed element, kept where `into` says they belong.
     fn keep(&mut self, name: &[u8], depth: usize, done: String) {
         let Some(a) = self.app.as_mut() else { return };
         match self.into {
@@ -330,6 +353,7 @@ impl<'a> Parser<'a> {
         }
     }
 
+    /// A screenshot closes: its best size is kept, up to eight.
     fn close_screenshot(&mut self) {
         if let (Some(url), Some(a)) = (best_size(&self.shot.sizes), self.app.as_mut()) {
             if a.screenshots.len() < 8 {
@@ -340,6 +364,7 @@ impl<'a> Parser<'a> {
         self.shot.caption.clear();
     }
 
+    /// The component closes: the app is made whole and kept by its id.
     fn finish_component(&mut self) {
         let mut a = self.app.take().unwrap_or_default();
         a.id = bare_id(&a.id);
@@ -366,16 +391,20 @@ impl<'a> Parser<'a> {
     }
 }
 
+/// Where Flathub's description comes from: the copy Trindle carries, so the
+/// remote can be added on a computer that was set up offline.
 pub fn flathub_repo() -> String {
     let local = crate::common::files::share("flatpak").join("flathub.flatpakrepo");
     if local.is_file() { local.to_string_lossy().into_owned() } else { FLATHUB_URL.to_string() }
 }
 
+/// The argument list that gives this person Flathub if they have not got it.
 pub fn add_flathub(name: &str) -> Vec<String> {
     ["flatpak", "remote-add", "--user", "--if-not-exists", name].iter().map(|s| s.to_string())
         .chain([flathub_repo()]).collect()
 }
 
+/// `done(catalog or None, error)` on the main loop. Refreshes a stale catalog first.
 pub fn load(done: impl FnOnce(Option<Catalogue>, String) + 'static) {
     fn read(place: PathBuf, done: impl FnOnce(Option<Catalogue>, String) + 'static) {
         crate::common::run::on_thread(move || parse(&place), move |result| match result {
@@ -401,6 +430,7 @@ pub fn load(done: impl FnOnce(Option<Catalogue>, String) + 'static) {
     });
 }
 
+/// `done({app id: (installation, version)})`
 pub fn installed(done: impl FnOnce(HashMap<String, (String, String)>) + 'static) {
     capture(&["flatpak", "list", "--app", "--columns=application,installation,version"], None, move |_ok, out, _err| {
         let mut result = HashMap::new();
@@ -415,10 +445,14 @@ pub fn installed(done: impl FnOnce(HashMap<String, (String, String)>) + 'static)
     });
 }
 
+
+
+/// Whether the person lets Trindle look for updates and catalogues by itself (`check_updates_by_itself`, on unless "no").
 fn checks_on() -> bool {
     crate::common::files::read_env(&crate::common::files::trindle_conf()).get("check_updates_by_itself").is_none_or(|v| v.trim() != "no")
 }
 
+/// The Unix time of a date written `YYYY-MM-DDTHH:MM:SS`.
 fn unix_of(date: &str) -> Option<i64> {
     let num = |r: std::ops::Range<usize>| date.get(r)?.parse::<i64>().ok();
     let (y, m, d, h, mi, s) = (num(0..4)?, num(5..7)?, num(8..10)?, num(11..13)?, num(14..16)?, num(17..19)?);
@@ -433,6 +467,7 @@ fn unix_of(date: &str) -> Option<i64> {
     Some((era * 146_097 + doe - 719_468) * 86_400 + h * 3600 + mi * 60 + s)
 }
 
+/// The `owner/name` of a GitHub address, if it is one.
 fn repo_of_url(url: &str) -> Option<String> {
     let rest = url.trim().strip_prefix("https://github.com/")?;
     let mut parts = rest.trim_end_matches('/').split('/');
@@ -512,6 +547,7 @@ mod tests {
     }
 }
 
+/// An id without a launcher's `.desktop`; two words and `.desktop` is the app's own id (org.telegram.desktop).
 fn bare_id(id: &str) -> String {
     match id.strip_suffix(".desktop").filter(|b| b.split('.').count() != 2) {
         Some(bare) => bare.to_string(),

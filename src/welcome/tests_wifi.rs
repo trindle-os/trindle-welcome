@@ -11,6 +11,8 @@ use super::*;
 const NEAR: &str = "enabled\n#adapters\n1\n#saved\nExample cafe\n#near\n\
     :81:WPA2:John Smith's Wi-Fi\n:64:WPA2:Example cafe\n:52::Example library\n:30:WPA1 WPA2:Example office\n:12:WPA2:Example flat 4\n";
 
+/// Offline, gone forward to the apps: the step asking to connect, with the
+/// networks above read.
 fn on_the_step(out: &str) -> Welcome {
     let mut w = Welcome::new(None, false);
     w.moving = false;
@@ -149,6 +151,8 @@ fn hostile_names_never_reach_the_page() {
     assert!(said.contains("Fine") && !said.contains("Evil") && !said.contains("--ask"));
 }
 
+/// The step fits the smallest window and the house size, with networks and
+/// the password box open with its red line, and with no Wi-Fi.
 #[test]
 fn the_step_fits_every_window_size() {
     let look = theme::welcome();
@@ -167,6 +171,8 @@ fn the_step_fits_every_window_size() {
     }
 }
 
+/// Pictures of the step, light and dark, into the folder WELCOME_SHOTS names:
+/// `WELCOME_SHOTS=dir cargo test -- --ignored pictures_of_the_wifi_step`.
 #[test]
 #[ignore]
 fn pictures_of_the_wifi_step() {
@@ -213,6 +219,8 @@ fn pictures_of_the_wifi_step() {
     }
 }
 
+/// The first page's three answers each have a large picture, all one size,
+/// named for the screen reader by the answer.
 #[test]
 fn each_answer_on_the_first_page_has_a_picture_of_one_size() {
     let look = theme::welcome();

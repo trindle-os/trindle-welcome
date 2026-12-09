@@ -577,6 +577,9 @@ welcome-level-shows = Muestra las partes propias de Trindle:
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = Abrir Bienvenida otra vez desde Todas las aplicaciones.
+welcome-beta-heading = Trindle beta
+welcome-beta-line = Los comentarios son muy bienvenidos.
+welcome-beta-send = Enviar comentarios
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Aplicaciones, Permisos. Interruptores que muestran cuándo un programa usa la red o abre archivos.

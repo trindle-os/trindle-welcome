@@ -586,6 +586,9 @@ welcome-level-shows = يعرض ما يخص Trindle وحده:
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = يُفتح الترحيب مرة أخرى من كل التطبيقات.
+welcome-beta-heading = Trindle بيتا
+welcome-beta-line = ملاحظاتك موضع ترحيب كبير.
+welcome-beta-send = إرسال ملاحظات
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Apps، الأذونات: مفاتيح تُظهر متى يستخدم برنامج الشبكة أو يفتح الملفات.

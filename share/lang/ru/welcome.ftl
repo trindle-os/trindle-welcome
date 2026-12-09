@@ -581,6 +581,9 @@ welcome-level-shows = Показывает то, что относится к с
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = «Приветствие» можно снова открыть среди всех приложений.
+welcome-beta-heading = Trindle бета
+welcome-beta-line = Мы будем очень рады вашим отзывам.
+welcome-beta-send = Отправить отзыв
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = «Приложения», «Разрешения». Переключатели, которые сообщают, когда программа использует сеть или открывает файлы.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.18
+
+- Builds on the final beta 5 toolkit and Help, with rustc 1.98.1 named in rust-toolchain.toml. Nothing on screen changed.
+- No test reads the real clock; a check over every test keeps it so.
+
+## 0.2.17
+
+- The first page says in large letters that Trindle is a beta, asks for feedback, and has a Send feedback button, its words beside the icon, that opens the report window, in every language.
+
 ## 0.2.16
 
 - Builds on the beta 5 toolkit and Help. Nothing on screen changed.

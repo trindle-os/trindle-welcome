@@ -4,9 +4,13 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
+/// A language that only overrides some English lines.
 const PARTIAL: &str = "en-US";
+/// The fewest languages a package may hold beside English and its override.
 const LEAST: usize = 16;
 
+/// The names a message fills in, such as `$n`: every one English uses, a translation must use, and no others. How many
+/// plural lines a language has is its own business.
 fn placeholders(value: &str) -> Vec<String> {
     let mut found: Vec<String> = value.split('$').skip(1)
         .map(|rest| rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-').collect::<String>())

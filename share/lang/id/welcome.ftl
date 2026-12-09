@@ -573,6 +573,9 @@ welcome-level-shows = Menampilkan bagian khas Trindle:
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = Buka Welcome lagi dari Semua aplikasi.
+welcome-beta-heading = Trindle beta
+welcome-beta-line = Masukan Anda sangat kami harapkan.
+welcome-beta-send = Kirim masukan
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Aplikasi, Izin. Sakelar yang menunjukkan saat sebuah program memakai jaringan atau membuka file.

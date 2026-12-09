@@ -1,8 +1,9 @@
-//! The plugins the catalogue offers, as Trindle itself reads them.
+//! The plugins the catalogue offers, as Trindle itself reads them. The signed index and its checks stay in `trindle-plugin`, so the Welcome never holds that code.
 
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
+/// One plugin on offer: its name, one line about it, and its picture if it has been fetched.
 #[derive(Clone, Debug)]
 pub struct Offer {
     pub name: String,
@@ -10,6 +11,7 @@ pub struct Offer {
     pub icon: Option<PathBuf>,
 }
 
+/// What `trindle-plugin offers` prints, a plugin a line: name, summary and picture, parted by tabs.
 fn read(text: &str) -> Vec<Offer> {
     text.lines().filter_map(|line| {
         let mut parts = line.split('\t');
@@ -20,6 +22,7 @@ fn read(text: &str) -> Vec<Offer> {
     }).collect()
 }
 
+/// What is on offer; nothing when it cannot be read. This waits on the network, so it is run off the window's thread.
 pub fn gather() -> Vec<Offer> {
     let out = Command::new("trindle-plugin").arg("offers").stdin(Stdio::null()).stderr(Stdio::null()).output();
     out.ok().filter(|o| o.status.success()).map(|o| read(&String::from_utf8_lossy(&o.stdout))).unwrap_or_default()

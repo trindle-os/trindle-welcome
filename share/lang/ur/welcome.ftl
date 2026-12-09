@@ -573,6 +573,9 @@ welcome-level-shows = Trindle کے اپنے حصے دکھاتا ہے:
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = خوش آمدید کو تمام ایپس سے دوبارہ کھولیں۔
+welcome-beta-heading = Trindle بیٹا
+welcome-beta-line = آپ کی رائے کا بہت خیر مقدم ہے۔
+welcome-beta-send = رائے بھیجیں
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = ایپس، اجازتیں۔ ایسے سوئچ جو بتاتے ہیں جب کوئی پروگرام نیٹ ورک استعمال کرے یا فائلیں کھولے۔

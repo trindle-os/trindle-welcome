@@ -1,8 +1,38 @@
 //! How far through an install Flatpak says it is.
+//!
+//! Flatpak only writes progress when it is not told `--noninteractive`, which
+//! is why nothing anywhere passes that. With plain `-y` it writes one line per
+//! redraw:
+//!
+//! ```text
+//! Installing 1/2...
+//! Installing 2/2... ####            44%
+//! Installing 2/2... ############   100%  9.8 MB/s
+//! Installation complete.
+//! ```
+//!
+//! A step is one thing it has to fetch, and an app is often two or three of
+//! them: the program, its translations, sometimes a runtime. The number given
+//! back here is over the whole job, because that is the number somebody
+//! waiting actually wants: 44% of the second of two steps is 72% done, not
+//! 44%.
+//!
+//! Before it starts, Flatpak prints a table of the steps with the most each
+//! could download:
+//!
+//! ```text
+//!  1.     org.gnome.Platform   51      i  flathub  < 432.2 MB
+//!  2.     org.gnome.Calculator stable  i  flathub  < 1.9 MB
+//! ```
+//!
+//! A `Job` reads that table so each step counts for its size. Otherwise a
+//! 432 MB runtime and a 2 MB app would get half the ring each, and the ring
+//! would sit still for most of the wait.
 
 use crate::toolkit::t;
 use std::time::{Duration, Instant};
 
+/// The last "45%" on the line, if there is one.
 fn percent(line: &str) -> Option<f64> {
     let b = line.as_bytes();
     let mut found = None;
@@ -21,6 +51,7 @@ fn percent(line: &str) -> Option<f64> {
     found
 }
 
+/// 0 to 1 over the whole job, or nothing if the line is not about progress.
 pub fn how_far(line: &str) -> Option<f64> {
     let line = line.trim();
     let (verb, rest) = line.split_once(' ')?;
@@ -37,6 +68,7 @@ pub fn how_far(line: &str) -> Option<f64> {
     Some((((step - 1.0) + within) / total).clamp(0.0, 1.0))
 }
 
+/// The most one row of the table could download, in bytes.
 fn row_size(line: &str) -> Option<f64> {
     let line = line.trim();
     let (n, _) = line.split_once('.')?;
@@ -56,12 +88,17 @@ fn row_size(line: &str) -> Option<f64> {
     Some(figure * unit)
 }
 
+/// Where a whole install has got to.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Where {
+    /// 0 to 1 over the whole job.
     pub share: f64,
+    /// Bytes fetched so far and the most there are to fetch, when the table
+    /// said.
     pub bytes: Option<(f64, f64)>,
 }
 
+/// One run of Flatpak, read line by line.
 #[derive(Default)]
 pub struct Job {
     sizes: Vec<f64>,
@@ -69,6 +106,7 @@ pub struct Job {
 }
 
 impl Job {
+    /// What this line says about how far it has got, if anything.
     pub fn heard(&mut self, line: &str) -> Option<Where> {
         if let Some(size) = row_size(line) {
             self.sizes.push(size);
@@ -90,12 +128,15 @@ impl Job {
         Where { share: (done / whole).clamp(0.0, 1.0), bytes: Some((done, whole)) }
     }
 
+    /// How long the rest should take at the speed so far, once there has
+    /// been long enough to tell.
     pub fn left(&self, at: Where) -> Option<Duration> {
         let (done, whole) = at.bytes?;
         time_left(self.began?.elapsed(), done, whole)
     }
 }
 
+/// "2/7" in "Installing 2/7...".
 fn step_of(line: &str) -> Option<(usize, usize)> {
     let (_, rest) = line.trim().split_once(' ')?;
     let (step, rest) = rest.split_once('/')?;
@@ -111,6 +152,7 @@ fn time_left(spent: Duration, done: f64, whole: f64) -> Option<Duration> {
     Some(Duration::from_secs_f64(spent.as_secs_f64() * (whole - done).max(0.0) / done))
 }
 
+/// "about 25 minutes left", in words.
 pub fn left_in_words(left: Duration) -> String {
     let mins = (left.as_secs_f64() / 60.0).round() as u64;
     match mins {

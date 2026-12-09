@@ -576,6 +576,9 @@ welcome-level-shows = Trindle'a özgü bölümleri gösterir:
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = Welcome'u Tüm uygulamalar bölümünden yeniden açın.
+welcome-beta-heading = Trindle beta
+welcome-beta-line = Geri bildirimlerinizi bekleriz.
+welcome-beta-send = Geri bildirim gönder
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Uygulamalar, İzinler. Bir program ağı kullandığında ya da dosyaları açtığında bildiren anahtarlar.

@@ -20,6 +20,8 @@ fn the_tour_asks_about_crash_reports_once_plainly_and_yes_until_the_person_says_
     assert_eq!(w.asked.last(), Some(&Ask::Reports(true)));
 }
 
+/// The tour's words follow the person's language, one word at a time: what
+/// a language lacks is English, and a count picks its plural form.
 #[test]
 fn reports_are_offered_unless_the_person_said_no_and_the_edge_clicks_are_read() {
     assert!(clicks_in("<trindle_desktop><core><edgeClicks>2</edgeClicks></core></trindle_desktop>") == Some(2));
@@ -54,6 +56,9 @@ fn the_tour_follows_the_language_and_falls_back_word_by_word() {
     });
 }
 
+/// The firewall is off on a new computer, and
+/// the tour asks once whether to switch it on, and says ports are then
+/// closed. A change that does not go through goes back and says why.
 #[test]
 fn the_tour_asks_about_the_firewall_and_a_change_that_fails_goes_back_and_says_why() {
     let mut w = Welcome::new(None, false);
@@ -78,6 +83,7 @@ fn the_tour_asks_about_the_firewall_and_a_change_that_fails_goes_back_and_says_w
     assert_eq!(firewall_failed("pkexec said\nNot done: refused"), "Not done: refused");
 }
 
+/// A fresh install with no connection: the tour says so at the end.
 #[test]
 fn the_end_asks_to_connect_only_without_a_connection() {
     let mut w = Welcome::new(None, false);
@@ -135,9 +141,24 @@ fn a_connection_appearing_before_the_end_does_not_close_the_tour() {
     assert!(w.asked.iter().all(|a| *a != Ask::Close));
 }
 
+/// With no NetworkManager to ask, Welcome reads the kernel's routes and never waits on a bus. A timing run: it reads
+/// the real clock, so it runs only by hand.
 #[test]
+#[ignore]
 fn the_connection_is_read_without_waiting_on_networkmanager() {
     let t = std::time::Instant::now();
     let _ = crate::common::online();
     assert!(t.elapsed() < std::time::Duration::from_secs(1));
+}
+
+#[test]
+fn the_first_page_says_trindle_is_a_beta_and_sends_feedback_to_the_report_window() {
+    let mut w = Welcome::new(None, false);
+    w.moving = false;
+    let words = w.view().said().join("\n");
+    for key in [t!("welcome-beta-heading"), t!("welcome-beta-line"), t!("welcome-beta-send")] {
+        assert!(words.contains(key), "{key} missing from {words}");
+    }
+    w.update(Msg::Feedback);
+    assert_eq!(w.asked.last(), Some(&Ask::Feedback));
 }

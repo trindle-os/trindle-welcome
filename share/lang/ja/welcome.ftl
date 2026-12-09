@@ -425,6 +425,9 @@ welcome-level-adds = 基本を追加:
 welcome-level-shows = Trindle 独自の部分を表示:
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = 「ようこそ」は「すべてのアプリ」からまた開けます。
+welcome-beta-heading = Trindle ベータ版
+welcome-beta-line = フィードバックを大歓迎します。
+welcome-beta-send = フィードバックを送信
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = 「アプリ」の「権限」。プログラムがネットワークを使ったりファイルを開いたりしたときに知らせるスイッチ。
 # What the screen reader says for the picture on the Good to know card about updates.

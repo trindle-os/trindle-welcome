@@ -571,6 +571,9 @@ welcome-level-shows = 展示 Trindle 特有的部分：
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = 在“所有应用”中再次打开“欢迎”。
+welcome-beta-heading = Trindle 测试版
+welcome-beta-line = 非常欢迎提出反馈。
+welcome-beta-send = 发送反馈
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = “应用”中的“权限”。显示程序何时使用网络或打开文件的开关。

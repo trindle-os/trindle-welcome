@@ -425,6 +425,9 @@ welcome-level-adds = 기본을 추가해요:
 welcome-level-shows = Trindle만의 부분을 보여 줘요:
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = 모든 앱에서 환영을 다시 열 수 있어요.
+welcome-beta-heading = Trindle 베타
+welcome-beta-line = 의견을 보내 주시면 큰 도움이 됩니다.
+welcome-beta-send = 의견 보내기
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = 앱, 권한이에요. 프로그램이 네트워크를 쓰거나 파일을 열 때 알려 주는 스위치예요.
 # What the screen reader says for the picture on the Good to know card about updates.

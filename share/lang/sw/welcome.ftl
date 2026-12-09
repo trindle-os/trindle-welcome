@@ -573,6 +573,9 @@ welcome-level-shows = Huonyesha sehemu za Trindle yenyewe:
 
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = Fungua Karibu tena kutoka Programu zote.
+welcome-beta-heading = Trindle beta
+welcome-beta-line = Maoni yako yanakaribishwa sana.
+welcome-beta-send = Tuma maoni
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Programu, Ruhusa. Swichi zinazoonyesha programu inapotumia mtandao au kufungua faili.

@@ -1,4 +1,8 @@
-//! trindle-welcome.
+//! trindle-welcome: the tour at the first login. It asks how much the person
+//! knows, then steps through the pages that fit: the basics of any Linux
+//! desktop and what is Trindle's own (the ring, choosing apps, plugins, the
+//! dots, snapshots, their own words). It opens by itself once; "Welcome" in
+//! All apps opens it again.
 
 mod pages;
 mod view;
@@ -24,7 +28,7 @@ use crate::toolkit::{t, theme};
 use crate::toolkit::event::{Flow, Loop, Post};
 use crate::toolkit::input::{Input, Keysym};
 use crate::toolkit::ui::{App, Keyboard, Shown};
-use crate::toolkit::widget::{column, headline, Length, Node, note, page_title, row};
+use crate::toolkit::widget::{column, headline, quiet_action, Length, Node, note, page_title, row};
 use crate::toolkit::window::{Display, Kind};
 
 pub(crate) mod pictures;
@@ -35,6 +39,8 @@ const PATH: &str = "/org/trindle/Welcome";
 
 const XML: &str = r#"<interface name="org.trindle.Welcome"><method name="Show"/></interface>"#;
 
+/// The mark that the Welcome has opened by itself once, in Trindle's
+/// settings folder (`~/.config/trindle/welcome-done`).
 const DONE: &str = "welcome-done";
 
 pub fn mark_done() {
@@ -48,35 +54,57 @@ fn mark_done_at(f: &std::path::Path) {
     let _ = std::fs::write(f, format!("{}\n", t!("welcome-done-file-note")));
 }
 
+/// How the install of the picked apps is going.
 #[derive(Clone, Debug, PartialEq)]
 enum Install {
     Idle,
+    /// Under way: these apps, how far, out of one, and how long is left
+    /// once that can be told.
     Running(Vec<String>, f32, Option<String>),
+    /// They are in: their tiles glow.
     Done(Vec<String>),
+    /// These apps could not go in; what Flatpak said last.
     Failed(Vec<String>, String),
 }
 
+/// What the page's main pill does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum MainAct {
     Install,
     Start,
     Next,
+    /// Leave the step that asks to connect.
     Skip,
 }
 
+/// What the Welcome asks of the world outside its window.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Ask {
+    /// Install these Flathub apps.
     Install(Vec<String>),
+    /// The window is done with.
     Close,
+    /// Apps' Plugins page.
     Plugins,
+    /// Whether to be asked to send a report after a crash.
     Reports(bool),
+    /// Switch the firewall on or off.
     Firewall(bool),
+    /// Words for the screen reader.
     Say(String),
+    /// The person has used Trindle before: the tour is not shown again.
     Seen,
+    /// Settings' Region and language page, where the word sheet is.
     Words,
+    /// The report window, opened to send feedback.
+    Feedback,
+    /// Settings' network page.
     Network,
+    /// Read Wi-Fi, looking afresh first when true.
     WifiLook(bool),
+    /// Join this network, with its password when one was typed.
     WifiJoin(String, Option<Password>),
+    /// Switch Wi-Fi on.
     WifiOn,
 }
 
@@ -84,20 +112,33 @@ pub enum Ask {
 pub enum Msg {
     Next,
     Back,
+    /// The page's one main action: next, install, or start using Trindle.
     Main,
     Close,
     Pick(String),
     Plugins,
+    /// The answer to the question about crash reports.
     Reports(bool),
+    /// The answer to the question about the firewall.
     Firewall(bool),
+    /// How switching the firewall went: whether it is on now, and why not if it failed.
     FirewallDone(bool, Option<String>),
+    /// Install again the apps that could not go in.
     Retry,
+    /// How much the person knows.
     Level(Level),
+    /// Settings' Region and language page.
     Words,
+    /// Feedback: the report window.
+    Feedback,
+    /// Settings' network page, from the step that asks to connect.
     Network,
+    /// The Wi-Fi networks on the step that asks to connect.
     Wifi(WifiMsg),
 }
 
+/// A plugin on offer, as its page shows it: its fetched icon, its name and
+/// the catalogue's one line about it.
 #[derive(Clone, Debug, PartialEq)]
 struct Offered {
     icon: Option<PathBuf>,
@@ -107,29 +148,52 @@ struct Offered {
 
 pub struct Welcome {
     page: usize,
+    /// How much the person said they know; the pages shown follow it.
     level: Level,
     picked: BTreeSet<String>,
     installed: HashSet<String>,
+    /// The apps in Flathub's catalogue, once read, and their icons.
     known: Option<HashSet<String>>,
     icons: HashMap<String, PathBuf>,
+    /// Whether the catalogue is being read now, so a second read never
+    /// starts beside it.
     reading: bool,
+    /// The plugins on offer, read from the catalogue; none until it is
+    /// read, or when it cannot be reached.
     plugins: Vec<Offered>,
     install: Install,
+    /// Whether a report is offered after a crash: Trindle's own setting,
+    /// which is on until the person says no.
     reports: bool,
+    /// Whether the firewall is on, and why the last change did not go through.
     firewall: bool,
     firewall_said: Option<String>,
+    /// How many clicks at the very edge open the ring, as the compositor
+    /// is set: 1 or 2.
     clicks: u8,
+    /// Whether the desktop has the bottom bar, not the ring; read once at the start.
     bar: bool,
+    /// Moves on each time apps go in, so their tiles glow.
     glow: u32,
     online: bool,
+    /// Whether the closing step that asks to connect is showing; it is
+    /// offered once, when the tour ends with no connection.
     connect: bool,
+    /// The apps page the step asking to connect stands before, when it
+    /// shows there and not at the end.
     connect_then: Option<usize>,
+    /// Whether the step was shown before the apps, so going back and on
+    /// again does not ask twice.
     connect_asked: bool,
     wifi: WifiStep,
+    /// When the page's picture began its run.
     began: Instant,
+    /// Holds the moving pictures at this many seconds into their run.
     held: Option<f32>,
     moving: bool,
+    /// The window's size, in points.
     size: (f32, f32),
+    /// Where its asks go; kept here instead while testing.
     post: Option<Post<Ask>>,
     asked: Vec<Ask>,
 }
@@ -167,6 +231,7 @@ impl Welcome {
         }
     }
 
+    /// What the desktop has, which decides every word and picture that names the ring or the bar.
     fn desk(&self) -> Desk {
         if self.bar { Desk::Bar } else { Desk::Ring(self.clicks) }
     }
@@ -180,6 +245,8 @@ impl Welcome {
         }
     }
 
+    /// The pages this person is shown: all for someone new to Linux, only
+    /// Trindle's own for someone who has used it.
     fn pages(&self) -> Vec<Page> {
         PAGES.into_iter().filter(|p| self.level == Level::New || p.mark() == Mark::Trindle).collect()
     }
@@ -188,6 +255,8 @@ impl Welcome {
         self.pages()[self.page]
     }
 
+    /// The answer to the first page's question. Someone who has used
+    /// Trindle has no use for the tour, so it closes and stays shut.
     fn know(&mut self, level: Level) {
         self.level = level;
         if level == Level::Trindle {
@@ -198,10 +267,16 @@ impl Welcome {
         }
     }
 
+    /// Whether the catalogue should be read again: the internet has just
+    /// come, and the read at the start found none, so the apps would keep
+    /// their letters instead of their icons.
     fn wants_catalogue(&self, online: bool) -> bool {
         online && !self.online && self.known.is_none() && !self.reading
     }
 
+    /// The computer's connection as last seen. While the step asking to
+    /// connect shows, a connection leaves it; it is decided only here, so a
+    /// connection that comes and goes cannot make the step flicker.
     fn set_online(&mut self, online: bool) {
         self.online = online;
         if self.connect && online {
@@ -209,6 +284,8 @@ impl Welcome {
         }
     }
 
+    /// Past the step asking to connect: on to the apps it stood before, or,
+    /// at the end of the tour, closed.
     fn leave_connect(&mut self) {
         self.wifi = WifiStep::default();
         match self.connect_then.take() {
@@ -220,6 +297,8 @@ impl Welcome {
         }
     }
 
+    /// The end of the tour: with no connection the step asking to connect
+    /// comes first, once; otherwise the tour is done.
     fn finish(&mut self) {
         if self.online || self.connect || self.connect_asked {
             self.ask(Ask::Close);
@@ -249,10 +328,13 @@ impl Welcome {
         self.ask(Ask::Say(self.here().spoken(page + 1, total, self.desk())));
     }
 
+    /// The apps offered, on a page, that the catalogue has, or all of
+    /// them before it is read.
     fn offered(&self, apps: &'static [(&'static str, &'static str)]) -> Vec<(&'static str, &'static str)> {
         apps.iter().copied().filter(|(id, _)| self.known.as_ref().is_none_or(|k| k.contains(*id))).collect()
     }
 
+    /// What pressing the main pill does now, and its words.
     fn main_words(&self) -> &'static str {
         match self.main_act() {
             MainAct::Install => t!("welcome-install"),
@@ -262,6 +344,7 @@ impl Welcome {
         }
     }
 
+    /// What the main pill does now.
     fn main_act(&self) -> MainAct {
         match self.here() {
             Page::MoreApps if !self.picked.is_empty() && !self.installing() => MainAct::Install,
@@ -307,6 +390,7 @@ impl App for Welcome {
             Msg::Plugins => self.ask(Ask::Plugins),
             Msg::Level(l) => self.know(l),
             Msg::Words => self.ask(Ask::Words),
+            Msg::Feedback => self.ask(Ask::Feedback),
             Msg::Network => self.ask(Ask::Network),
             Msg::Wifi(m) => self.wifi_update(m),
             Msg::Reports(yes) => {
@@ -332,10 +416,18 @@ impl App for Welcome {
         }
         let page = self.here();
         let step = t!("welcome-step", n = self.page + 1, total = self.pages().len());
-        let head = column(vec![
-            row(vec![page_title(page.title(self.desk())).width(Length::Fill), note(step)]).gap(theme::sheet().gap),
-            headline(page.sentence(self.desk())).width(Length::Fill),
-        ]).gap(4.0);
+        let head = if page == Page::Level {
+            column(vec![
+                row(vec![page_title(t!("welcome-beta-heading")).width(Length::Fill),
+                         quiet_action("mail-send-symbolic", t!("welcome-beta-send")).on_press(Msg::Feedback), note(step)]).gap(theme::sheet().gap),
+                headline(t!("welcome-beta-line")).width(Length::Fill),
+            ]).gap(4.0)
+        } else {
+            column(vec![
+                row(vec![page_title(page.title(self.desk())).width(Length::Fill), note(step)]).gap(theme::sheet().gap),
+                headline(page.sentence(self.desk())).width(Length::Fill),
+            ]).gap(4.0)
+        };
         column(vec![head, self.view_page().height(Length::Fill), self.foot()])
             .gap(PART_GAP).padding(theme::sheet().page_padding)
     }
@@ -362,6 +454,9 @@ impl App for Welcome {
     }
 }
 
+/// The window's size in points on a screen `screen` points across and
+/// down: the house size when there is room, else as much as the screen
+/// leaves round the title bar.
 pub fn window_size(screen: (f32, f32)) -> (f32, f32) {
     let look = theme::welcome();
     let w = look.width.min(screen.0 - 48.0).max(look.least_width.min(screen.0));
@@ -401,27 +496,34 @@ fn start(events: &Loop, first: bool) -> Option<Rc<Shown<Welcome>>> {
     Some(shown)
 }
 
+/// What the screen reader says when the step asking to connect opens.
 fn connect_spoken(total: usize) -> String {
     t!("welcome-page-spoken", title = t!("welcome-connect-title"), n = total, total = total, sentence = t!("welcome-connect-line"))
 }
 
+/// Where Trindle keeps that the firewall is on (its common/firewall.rs ON).
 const FIREWALL_ON: &str = "/etc/trindle/firewall-on";
+/// Trindle's helper for steps behind the administrator's password.
 const ADMIN: &str = "/usr/lib/trindle/libexec/trindle-admin";
 
 fn firewall_on() -> bool {
     std::path::Path::new(FIREWALL_ON).exists()
 }
 
+/// Why a firewall change did not go through, from pkexec's last words.
 fn firewall_failed(err: &str) -> String {
     let e = err.trim();
     if e.is_empty() { t!("welcome-firewall-not-changed").to_string() } else { e.lines().last().unwrap_or(e).to_string() }
 }
 
+/// Whether a report is offered after a crash. Trindle offers one unless the
+/// person has said no, so an unset setting is a yes.
 fn reports_on() -> bool {
     let conf = crate::common::files::read_env(&crate::common::files::trindle_conf());
     conf.get(crate::common::reports::OFFER_KEY).is_none_or(|v| v != "off")
 }
 
+/// Whether the desktop has the bottom bar: the person's own choice in Trindle's settings; anything but the bar's value is the ring.
 fn bar_chosen() -> bool {
     bar_in(&crate::common::files::read_env(&crate::common::files::trindle_conf()))
 }
@@ -430,10 +532,16 @@ fn bar_in(conf: &std::collections::BTreeMap<String, String>) -> bool {
     conf.get(crate::common::STYLE).is_some_and(|v| v == crate::common::BAR)
 }
 
+/// What closing the tour starts: at the first login the ring greets the person, as the session does at later
+/// logins. With the bar nothing is started, as `trindle-ring` would open the bar's menu, and the session
+/// keeps that shut.
 fn greeting(first: bool, bar: bool) -> Option<&'static [&'static str]> {
     (first && !bar).then_some(&["trindle-ring"])
 }
 
+/// How many clicks at the very edge open the ring: the person's own
+/// shortcuts.xml, else the one installed for everyone, else one, held to
+/// one or two as the compositor holds it.
 fn edge_clicks() -> u8 {
     let own = crate::common::files::trindle_config().join("shortcuts.xml");
     let everyone = std::path::PathBuf::from(SHORTCUTS);
@@ -441,6 +549,7 @@ fn edge_clicks() -> u8 {
     found.unwrap_or(1)
 }
 
+/// Shortcuts installed for everyone, where the compositor reads them.
 const SHORTCUTS: &str = "/usr/share/trindle/desktop/shortcuts.xml";
 
 fn clicks_in(xml: &str) -> Option<u8> {
@@ -449,6 +558,7 @@ fn clicks_in(xml: &str) -> Option<u8> {
     xml[from..to].trim().parse::<u8>().ok().map(|n| n.clamp(1, 2))
 }
 
+/// Does what the window asked for with a button: installing, opening Apps or Settings, saving a choice, closing.
 fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed: &std::cell::Cell<bool>) {
     match a {
         Ask::Install(ids) => install(shown, ids, events),
@@ -459,6 +569,9 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
             spawn(&["trindle-settings", "--panel", "network"]);
         }
         Ask::Seen => mark_done(),
+        Ask::Feedback => {
+            spawn(&["trindle-report"]);
+        }
         Ask::Words => {
             spawn(&["trindle-settings", "--panel", "region"]);
         }
@@ -503,6 +616,7 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
     }
 }
 
+/// Runs nmcli off the window's thread and hands what it found to the window.
 fn wifi_told(shown: &Rc<Shown<Welcome>>, work: impl FnOnce() -> WifiMsg + Send + 'static) {
     let w = Rc::downgrade(shown);
     run::on_thread(work, move |m| {
@@ -512,6 +626,9 @@ fn wifi_told(shown: &Rc<Shown<Welcome>>, work: impl FnOnce() -> WifiMsg + Send +
     });
 }
 
+/// What is installed already, and Flathub's catalogue for the icons and
+/// to leave out anything it does not have; and the plugins on offer, from
+/// the same catalogue Apps reads.
 fn read_what_is_there(shown: &Rc<Shown<Welcome>>) {
     let w = Rc::downgrade(shown);
     catalogue::installed(move |list| {
@@ -530,6 +647,8 @@ fn read_what_is_there(shown: &Rc<Shown<Welcome>>) {
         });
 }
 
+/// Flathub's catalogue, for the apps' icons and to leave out anything it
+/// does not have.
 fn read_catalogue(shown: &Rc<Shown<Welcome>>) {
     shown.change(|s| s.reading = true);
     let w = Rc::downgrade(shown);
@@ -545,6 +664,8 @@ fn read_catalogue(shown: &Rc<Shown<Welcome>>) {
     });
 }
 
+/// Whether it can reach the internet, every few seconds; and the moving
+/// pictures drawn again while they move.
 fn keep_looking(shown: &Rc<Shown<Welcome>>, events: &Loop) {
     let w = Rc::downgrade(shown);
     events.every(Duration::from_secs(3), move || match w.upgrade() {
@@ -575,6 +696,7 @@ fn keep_looking(shown: &Rc<Shown<Welcome>>, events: &Loop) {
     });
 }
 
+/// How often a moving picture is drawn again.
 const FRAME: Duration = Duration::from_millis(33);
 
 pub fn main(args: Vec<String>) -> i32 {
