@@ -536,7 +536,7 @@ welcome-picture-apps = Aplikasi, terbuka di Temukan. Ada kotak pencarian dan daf
 welcome-picture-plugins-shot = Aplikasi, terbuka di Plugin. Setiap plugin menampilkan apa yang diminta, dan memiliki tombol pasang.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Jendela Laporkan masalah. Ada kotak untuk menjelaskan masalah, dan satu baris yang menyebut isi laporan.
+welcome-picture-report = Jendela Laporkan masalah atau beri masukan. Ada kotak untuk menjelaskan masalah, dan satu baris yang menyebut isi laporan.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Pengaturan, Snapshot. Menampilkan daftar snapshot, masing-masing dengan tombol untuk kembali ke sana, dan tombol untuk membuat snapshot baru. Angka menandai setiap bagian.
@@ -575,7 +575,7 @@ welcome-level-shows = Menampilkan bagian khas Trindle:
 welcome-level-again = Buka Welcome lagi dari Semua aplikasi.
 welcome-beta-heading = Trindle beta
 welcome-beta-line = Masukan Anda sangat kami harapkan.
-welcome-beta-send = Kirim masukan
+welcome-beta-send = Laporkan masalah atau beri masukan
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Aplikasi, Izin. Sakelar yang menunjukkan saat sebuah program memakai jaringan atau membuka file.

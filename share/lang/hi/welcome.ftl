@@ -539,7 +539,7 @@ welcome-picture-apps = Apps, Discover पर खुला है। इसमे
 welcome-picture-plugins-shot = Apps, Plugins पर खुला है। हर प्लगइन में लिखा है कि वह क्या माँगता है, और इंस्टॉल बटन है।
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = समस्या बताएँ विंडो। इसमें समस्या का वर्णन करने का बॉक्स है, और एक पंक्ति जो बताती है कि रिपोर्ट में क्या है।
+welcome-picture-report = समस्या बताएँ या फ़ीडबैक दें विंडो। इसमें समस्या का वर्णन करने का बॉक्स है, और एक पंक्ति जो बताती है कि रिपोर्ट में क्या है।
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Settings, स्नैपशॉट। इसमें स्नैपशॉट की सूची है, हर एक के साथ उस पर वापस जाने का बटन है, और नया स्नैपशॉट लेने का बटन है। नंबर हर हिस्से को दिखाते हैं।
@@ -578,7 +578,7 @@ welcome-level-shows = Trindle के अपने हिस्से दिख�
 welcome-level-again = Welcome को All apps से दोबारा खोलें।
 welcome-beta-heading = Trindle बीटा
 welcome-beta-line = आपकी प्रतिक्रिया का बहुत स्वागत है।
-welcome-beta-send = प्रतिक्रिया भेजें
+welcome-beta-send = समस्या बताएँ या फ़ीडबैक दें
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Apps, Permissions। स्विच जो दिखाते हैं कि कोई प्रोग्राम कब नेटवर्क इस्तेमाल करता है या फ़ाइलें खोलता है।

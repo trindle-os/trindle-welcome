@@ -539,7 +539,7 @@ welcome-picture-apps = Apps, ouvert sur Découvrir. Il y a une zone de recherche
 welcome-picture-plugins-shot = Apps, ouvert sur Modules. Chaque module indique ce qu'il demande et a un bouton d'installation.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = La fenêtre Signaler un problème. Elle a une zone pour décrire le problème, et une ligne indiquant ce que contient le rapport.
+welcome-picture-report = La fenêtre Signaler un problème ou donner un avis. Elle a une zone pour décrire le problème, et une ligne indiquant ce que contient le rapport.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Réglages, Instantanés. On y voit la liste des instantanés, chacun avec un bouton pour y revenir, et un bouton pour en faire un nouveau. Des numéros marquent chaque partie.
@@ -578,7 +578,7 @@ welcome-level-shows = Montre les éléments propres à Trindle :
 welcome-level-again = Rouvrir Welcome depuis Toutes les applications.
 welcome-beta-heading = Trindle bêta
 welcome-beta-line = Vos retours sont les bienvenus.
-welcome-beta-send = Envoyer un retour
+welcome-beta-send = Signaler un problème ou donner un avis
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Apps, Autorisations. Des interrupteurs qui montrent quand un programme utilise le réseau ou ouvre des fichiers.

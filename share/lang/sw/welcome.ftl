@@ -536,7 +536,7 @@ welcome-picture-apps = Programu, zikiwa wazi kwenye Gundua. Kuna kisanduku cha k
 welcome-picture-plugins-shot = Programu, zikiwa wazi kwenye Programu jalizi. Kila programu jalizi inaonyesha inachoomba, na ina kitufe cha kusakinisha.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Dirisha la Ripoti tatizo. Lina kisanduku cha kueleza tatizo, na mstari unaosema ripoti ina nini.
+welcome-picture-report = Dirisha la Ripoti tatizo au toa maoni. Lina kisanduku cha kueleza tatizo, na mstari unaosema ripoti ina nini.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Mipangilio, Picha za mfumo. Inaonyesha orodha ya picha za mfumo, kila moja ikiwa na kitufe cha kurudi kwake, na kitufe cha kuchukua mpya. Nambari zinaonyesha kila sehemu.
@@ -575,7 +575,7 @@ welcome-level-shows = Huonyesha sehemu za Trindle yenyewe:
 welcome-level-again = Fungua Karibu tena kutoka Programu zote.
 welcome-beta-heading = Trindle beta
 welcome-beta-line = Maoni yako yanakaribishwa sana.
-welcome-beta-send = Tuma maoni
+welcome-beta-send = Ripoti tatizo au toa maoni
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Programu, Ruhusa. Swichi zinazoonyesha programu inapotumia mtandao au kufungua faili.

@@ -534,7 +534,7 @@ welcome-picture-apps = “应用”停在“发现”页，有一个搜索框和
 welcome-picture-plugins-shot = “应用”停在“插件”页：每个插件都写明它请求什么，并有一个安装按钮。
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = “报告问题”窗口：一个描述问题的框，以及一行说明报告包含什么的文字。
+welcome-picture-report = “报告问题或提供反馈”窗口：一个描述问题的框，以及一行说明报告包含什么的文字。
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = “设置”中的“快照”：快照列表，每个都有返回按钮，还有一个立即创建快照的按钮。数字标出每个部分。
@@ -573,7 +573,7 @@ welcome-level-shows = 展示 Trindle 特有的部分：
 welcome-level-again = 在“所有应用”中再次打开“欢迎”。
 welcome-beta-heading = Trindle 测试版
 welcome-beta-line = 非常欢迎提出反馈。
-welcome-beta-send = 发送反馈
+welcome-beta-send = 报告问题或提供反馈
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = “应用”中的“权限”。显示程序何时使用网络或打开文件的开关。

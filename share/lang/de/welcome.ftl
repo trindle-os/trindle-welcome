@@ -529,7 +529,7 @@ welcome-picture-apps = „Apps“, geöffnet bei „Entdecken“. Es gibt ein Su
 welcome-picture-plugins-shot = „Apps“, geöffnet bei „Plugins“. Jedes Plugin zeigt, was es verlangt, und hat eine Schaltfläche zum Installieren.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Das Fenster „Ein Problem melden“. Es hat ein Feld zur Beschreibung des Problems und eine Zeile, die angibt, was der Bericht enthält.
+welcome-picture-report = Das Fenster „Problem melden oder Feedback geben“. Es hat ein Feld zur Beschreibung des Problems und eine Zeile, die angibt, was der Bericht enthält.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = „Einstellungen“, „Snapshots“. Es zeigt die Liste der Snapshots, jeder mit einer Schaltfläche, um dorthin zurückzugehen, und eine Schaltfläche, um einen neuen zu erstellen. Zahlen markieren jeden Teil.
@@ -568,7 +568,7 @@ welcome-level-shows = Zeigt die eigenen Teile von Trindle:
 welcome-level-again = „Willkommen“ lässt sich unter „Alle Apps“ erneut öffnen.
 welcome-beta-heading = Trindle beta
 welcome-beta-line = Rückmeldungen sind herzlich willkommen.
-welcome-beta-send = Rückmeldung senden
+welcome-beta-send = Problem melden oder Feedback geben
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = „Apps“, „Berechtigungen“. Schalter, die anzeigen, wenn ein Programm das Netzwerk nutzt oder Dateien öffnet.

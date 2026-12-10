@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.19
+
+- The report window is called "Report a problem or give feedback" everywhere: the first page button and the picture note say so, in every language.
+
 ## 0.2.18
 
 - Builds on the final beta 5 toolkit and Help, with rustc 1.98.1 named in rust-toolchain.toml. Nothing on screen changed.

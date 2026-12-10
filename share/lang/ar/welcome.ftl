@@ -549,7 +549,7 @@ welcome-picture-apps = Apps مفتوح على صفحة الاكتشاف، فيه
 welcome-picture-plugins-shot = Apps مفتوح على الإضافات: كل إضافة مع ما تطلبه وزر تثبيت.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = نافذة الإبلاغ عن مشكلة: مربع لوصف المشكلة، وسطر يبيّن ما يحتويه التقرير.
+welcome-picture-report = نافذة الإبلاغ عن مشكلة أو إرسال ملاحظات: مربع لوصف المشكلة، وسطر يبيّن ما يحتويه التقرير.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = الإعدادات، اللقطات: قائمة اللقطات، لكل منها زر للرجوع إليها، وزر لأخذ لقطة الآن. تشير الأرقام إلى كل جزء.
@@ -588,7 +588,7 @@ welcome-level-shows = يعرض ما يخص Trindle وحده:
 welcome-level-again = يُفتح الترحيب مرة أخرى من كل التطبيقات.
 welcome-beta-heading = Trindle بيتا
 welcome-beta-line = ملاحظاتك موضع ترحيب كبير.
-welcome-beta-send = إرسال ملاحظات
+welcome-beta-send = الإبلاغ عن مشكلة أو إرسال ملاحظات
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Apps، الأذونات: مفاتيح تُظهر متى يستخدم برنامج الشبكة أو يفتح الملفات.

@@ -59,3 +59,14 @@ fn every_language_has_the_messages_english_has_and_no_others() {
     }
     assert!(whole >= LEAST, "{whole} languages");
 }
+
+#[test]
+fn the_feedback_button_and_the_report_picture_use_the_same_name_in_every_language() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("share/lang");
+    let value = |text: &str, key: &str| text.lines().find_map(|l| l.strip_prefix(&format!("{key} = "))).map(str::to_string);
+    for lang in fs::read_dir(&root).unwrap().flatten().map(|e| e.path()).filter(|p| p.file_name().is_some_and(|n| n != PARTIAL)) {
+        let text = fs::read_to_string(lang.join("welcome.ftl")).unwrap();
+        let (button, picture) = (value(&text, "welcome-beta-send").unwrap(), value(&text, "welcome-picture-report").unwrap());
+        assert!(picture.contains(&button), "{lang:?}: the picture note says {picture:?}, the button {button:?}");
+    }
+}

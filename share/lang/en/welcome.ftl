@@ -401,7 +401,7 @@ welcome-picture-apps = Apps, open at Discover. There is a search box and a list 
 # What the screen reader says for the screenshot of the Plugins page in Apps.
 welcome-picture-plugins-shot = Apps, open at Plugins. Each plugin shows what it asks for, and has an install button.
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = The Report a problem window. It has a box for describing the problem, and a line saying what the report contains.
+welcome-picture-report = The Report a problem or give feedback window. It has a box for describing the problem, and a line saying what the report contains.
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Settings, Snapshots. It shows a list of snapshots, each with a button to go back to it, and a button to take a new one. Numbers mark each part.
 # What the screen reader says for the picture of the password window.
@@ -428,7 +428,7 @@ welcome-level-shows = Shows Trindle's own parts:
 welcome-level-again = Open Welcome again from All apps.
 welcome-beta-heading = Trindle beta
 welcome-beta-line = Feedback is very welcome.
-welcome-beta-send = Send feedback
+welcome-beta-send = Report a problem or give feedback
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Apps, Permissions. Switches that show when a program uses the network or opens files.
 # What the screen reader says for the picture on the Good to know card about updates.

@@ -539,7 +539,7 @@ welcome-picture-apps = Keşfet sayfasında açık Uygulamalar. Bir arama kutusu 
 welcome-picture-plugins-shot = Eklentiler sayfasında açık Uygulamalar. Her eklenti neler istediğini gösterir ve bir kurma düğmesi vardır.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Sorun bildir penceresi. Sorunu anlatmak için bir kutu ve raporun neler içerdiğini söyleyen bir satır var.
+welcome-picture-report = Sorun bildir veya geri bildirim gönder penceresi. Sorunu anlatmak için bir kutu ve raporun neler içerdiğini söyleyen bir satır var.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Ayarlar, Anlık görüntüler. Anlık görüntülerin bir listesini gösterir; her birinde ona dönme düğmesi ve yeni bir tane alma düğmesi bulunur. Numaralar her bölümü gösterir.
@@ -578,7 +578,7 @@ welcome-level-shows = Trindle'a özgü bölümleri gösterir:
 welcome-level-again = Welcome'u Tüm uygulamalar bölümünden yeniden açın.
 welcome-beta-heading = Trindle beta
 welcome-beta-line = Geri bildirimlerinizi bekleriz.
-welcome-beta-send = Geri bildirim gönder
+welcome-beta-send = Sorun bildir veya geri bildirim gönder
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Uygulamalar, İzinler. Bir program ağı kullandığında ya da dosyaları açtığında bildiren anahtarlar.

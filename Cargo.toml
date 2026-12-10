@@ -1,6 +1,6 @@
 [package]
 name = "trindle-welcome"
-version = "0.2.18"
+version = "0.2.19"
 edition = "2021"
 rust-version = "1.89"
 license = "GPL-3.0-or-later"
@@ -21,7 +21,7 @@ zeroize = "1.9"
 trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "1df1f1e41009339db06265e295f7eb2b02689225" }
 
 [dev-dependencies]
-trindle-help = { git = "https://github.com/trindle-os/trindle-help", rev = "c6c7533cff589b1640fbf677310da3c230c4ed42" }
+trindle-help = { git = "https://github.com/trindle-os/trindle-help", rev = "8f82e011089a70a692e407424491cac7c97078bf" }
 trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "1df1f1e41009339db06265e295f7eb2b02689225", features = ["testing"] }
 
 [profile.release]

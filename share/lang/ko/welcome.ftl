@@ -400,7 +400,7 @@ welcome-picture-apps = 둘러보기가 열린 앱이에요. 검색 상자와 인
 # What the screen reader says for the screenshot of the Plugins page in Apps.
 welcome-picture-plugins-shot = 플러그인이 열린 앱이에요. 플러그인마다 필요한 것이 표시되고 설치 버튼이 있어요.
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = 문제 보고 창입니다. 문제를 설명하는 상자와 보고서에 포함되는 내용을 알려 주는 줄이 있습니다.
+welcome-picture-report = 문제 보고 또는 의견 보내기 창입니다. 문제를 설명하는 상자와 보고서에 포함되는 내용을 알려 주는 줄이 있습니다.
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = 설정의 스냅샷이에요. 스냅샷 목록이 있고, 각각에 되돌리기 버튼이 있으며, 새로 만드는 버튼도 있어요. 숫자가 각 부분을 가리켜요.
 # What the screen reader says for the picture of the password window.
@@ -427,7 +427,7 @@ welcome-level-shows = Trindle만의 부분을 보여 줘요:
 welcome-level-again = 모든 앱에서 환영을 다시 열 수 있어요.
 welcome-beta-heading = Trindle 베타
 welcome-beta-line = 의견을 보내 주시면 큰 도움이 됩니다.
-welcome-beta-send = 의견 보내기
+welcome-beta-send = 문제 보고 또는 의견 보내기
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = 앱, 권한이에요. 프로그램이 네트워크를 쓰거나 파일을 열 때 알려 주는 스위치예요.
 # What the screen reader says for the picture on the Good to know card about updates.

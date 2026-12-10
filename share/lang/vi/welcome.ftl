@@ -523,7 +523,7 @@ welcome-picture-apps = Ứng dụng, mở ở mục Khám phá. Có một ô tì
 welcome-picture-plugins-shot = Ứng dụng, mở ở mục Plugin. Mỗi plugin cho biết nó xin những gì, và có một nút cài đặt.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Cửa sổ Báo cáo sự cố. Có một ô để mô tả sự cố, và một dòng cho biết báo cáo chứa gì.
+welcome-picture-report = Cửa sổ Báo cáo sự cố hoặc gửi phản hồi. Có một ô để mô tả sự cố, và một dòng cho biết báo cáo chứa gì.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = Cài đặt, Bản chụp hệ thống. Có danh sách các bản chụp, mỗi bản có một nút để quay lại, và một nút để chụp bản mới. Các con số đánh dấu từng phần.
@@ -562,7 +562,7 @@ welcome-level-shows = Chỉ ra các phần riêng của Trindle:
 welcome-level-again = Mở lại Chào mừng từ Tất cả ứng dụng.
 welcome-beta-heading = Trindle beta
 welcome-beta-line = Rất mong nhận được phản hồi của bạn.
-welcome-beta-send = Gửi phản hồi
+welcome-beta-send = Báo cáo sự cố hoặc gửi phản hồi
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Ứng dụng, Quyền. Các công tắc cho biết khi một chương trình dùng mạng hoặc mở tệp.

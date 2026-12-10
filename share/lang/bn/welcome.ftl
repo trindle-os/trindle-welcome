@@ -535,7 +535,7 @@ welcome-picture-apps = অ্যাপস, আবিষ্কার পাতা
 welcome-picture-plugins-shot = অ্যাপস, প্লাগইন পাতায় খোলা: প্রতিটি প্লাগইন কী চায় তা সহ এবং একটি ইনস্টল বোতাম।
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = সমস্যা জানান উইন্ডো: সমস্যার বর্ণনার জন্য একটি বাক্স, আর রিপোর্টে কী থাকে তা বলা একটি লাইন।
+welcome-picture-report = সমস্যা জানান বা মতামত দিন উইন্ডো: সমস্যার বর্ণনার জন্য একটি বাক্স, আর রিপোর্টে কী থাকে তা বলা একটি লাইন।
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = সেটিংস, স্ন্যাপশট: স্ন্যাপশটের তালিকা, প্রতিটিতে ফিরে যাওয়ার বোতাম, এবং এখনই একটি নেওয়ার বোতাম। সংখ্যা দিয়ে প্রতিটি অংশ চিহ্নিত।
@@ -574,7 +574,7 @@ welcome-level-shows = যা Trindle-এর নিজস্ব তা দেখ�
 welcome-level-again = সব অ্যাপ থেকে স্বাগতম আবার খুলুন।
 welcome-beta-heading = Trindle বিটা
 welcome-beta-line = আপনার মতামত আমাদের কাছে খুবই গুরুত্বপূর্ণ।
-welcome-beta-send = মতামত পাঠান
+welcome-beta-send = সমস্যা জানান বা মতামত দিন
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = অ্যাপস, অনুমতি। কোনো প্রোগ্রাম নেটওয়ার্ক ব্যবহার করলে বা ফাইল খুললে জানানোর সুইচ।

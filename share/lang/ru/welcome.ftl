@@ -544,7 +544,7 @@ welcome-picture-apps = «Приложения», открытые на стра�
 welcome-picture-plugins-shot = «Приложения», открытые на странице «Плагины». У каждого плагина указано, что он просит, и есть кнопка установки.
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = Окно «Сообщить о проблеме». В нём есть поле для описания проблемы и строка о том, что содержит отчёт.
+welcome-picture-report = Окно «Сообщить о проблеме или оставить отзыв». В нём есть поле для описания проблемы и строка о том, что содержит отчёт.
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = «Настройки», «Снимки». Показан список снимков, у каждого кнопка возврата к нему, и кнопка создания нового снимка. Цифрами отмечена каждая часть.
@@ -583,7 +583,7 @@ welcome-level-shows = Показывает то, что относится к с
 welcome-level-again = «Приветствие» можно снова открыть среди всех приложений.
 welcome-beta-heading = Trindle бета
 welcome-beta-line = Мы будем очень рады вашим отзывам.
-welcome-beta-send = Отправить отзыв
+welcome-beta-send = Сообщить о проблеме или оставить отзыв
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = «Приложения», «Разрешения». Переключатели, которые сообщают, когда программа использует сеть или открывает файлы.

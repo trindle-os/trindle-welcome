@@ -400,7 +400,7 @@ welcome-picture-apps = 「見つける」を開いた「アプリ」。検索ボ
 # What the screen reader says for the screenshot of the Plugins page in Apps.
 welcome-picture-plugins-shot = 「プラグイン」を開いた「アプリ」。各プラグインは、必要なものを表示し、インストールボタンが付いています。
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = 「問題を報告」ウィンドウ。問題を説明するボックスと、レポートに含まれるものを説明する行があります。
+welcome-picture-report = 「問題の報告・フィードバック」ウィンドウ。問題を説明するボックスと、レポートに含まれるものを説明する行があります。
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = 「設定」の「スナップショット」。スナップショットの一覧があり、それぞれに戻るボタンが付いています。新しく作るボタンもあります。番号は各部分を示しています。
 # What the screen reader says for the picture of the password window.
@@ -427,7 +427,7 @@ welcome-level-shows = Trindle 独自の部分を表示:
 welcome-level-again = 「ようこそ」は「すべてのアプリ」からまた開けます。
 welcome-beta-heading = Trindle ベータ版
 welcome-beta-line = フィードバックを大歓迎します。
-welcome-beta-send = フィードバックを送信
+welcome-beta-send = 問題の報告・フィードバック
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = 「アプリ」の「権限」。プログラムがネットワークを使ったりファイルを開いたりしたときに知らせるスイッチ。
 # What the screen reader says for the picture on the Good to know card about updates.

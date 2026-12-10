@@ -536,7 +536,7 @@ welcome-picture-apps = ایپس، دریافت پر کھلی ہوئی۔ ایک �
 welcome-picture-plugins-shot = ایپس، پلگ انز پر کھلی ہوئی۔ ہر پلگ ان دکھاتا ہے کہ وہ کیا مانگتا ہے، اور اس پر انسٹال کا بٹن ہے۔
 
 # What the screen reader says for the screenshot of the report window.
-welcome-picture-report = مسئلے کی اطلاع دیں ونڈو۔ اس میں مسئلے کی وضاحت کے لیے ایک خانہ ہے، اور ایک سطر جو بتاتی ہے کہ رپورٹ میں کیا ہوتا ہے۔
+welcome-picture-report = مسئلے کی اطلاع دیں یا رائے دیں ونڈو۔ اس میں مسئلے کی وضاحت کے لیے ایک خانہ ہے، اور ایک سطر جو بتاتی ہے کہ رپورٹ میں کیا ہوتا ہے۔
 
 # What the screen reader says for the screenshot of Settings, Snapshots.
 welcome-picture-snapshots = سیٹنگز، سنیپ شاٹس۔ اس میں سنیپ شاٹس کی فہرست ہے، ہر ایک کے ساتھ واپس جانے کا بٹن، اور نیا سنیپ شاٹ لینے کا بٹن۔ نمبر ہر حصے کی نشاندہی کرتے ہیں۔
@@ -575,7 +575,7 @@ welcome-level-shows = Trindle کے اپنے حصے دکھاتا ہے:
 welcome-level-again = خوش آمدید کو تمام ایپس سے دوبارہ کھولیں۔
 welcome-beta-heading = Trindle بیٹا
 welcome-beta-line = آپ کی رائے کا بہت خیر مقدم ہے۔
-welcome-beta-send = رائے بھیجیں
+welcome-beta-send = مسئلے کی اطلاع دیں یا رائے دیں
 
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = ایپس، اجازتیں۔ ایسے سوئچ جو بتاتے ہیں جب کوئی پروگرام نیٹ ورک استعمال کرے یا فائلیں کھولے۔
