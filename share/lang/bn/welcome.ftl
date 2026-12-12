@@ -679,3 +679,19 @@ welcome-wifi-wrong-password = পাসওয়ার্ড ভুল। আব
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name }-এ যুক্ত হওয়া যায়নি।
+
+welcome-page-style = রিং বা বার
+welcome-sentence-style = একটি বেছে নিন; সেটিংসে পরে বদলানো যাবে।
+welcome-style-ring = রিং
+welcome-style-ring-line = অ্যাপ বৃত্তাকারে, পর্দার মাঝখানে।
+welcome-style-bar = বার
+welcome-style-bar-line = অ্যাপ পর্দার নিচে একটি বারে।
+welcome-connect-button = সংযোগ করুন
+welcome-offline-title = সংযুক্ত নয়
+welcome-offline-line = এখনও কোনো ব্রাউজার বা অন্য অ্যাপ নেই। ইন্টারনেটে সংযুক্ত হয়ে অ্যাপ থেকে সেগুলো ইনস্টল করুন।
+welcome-app-image-viewer = ইমেজ ভিউয়ার
+welcome-app-document-viewer = ডকুমেন্ট ভিউয়ার
+welcome-app-video-player = ভিডিও প্লেয়ার
+welcome-wifi-failed-timed-out = { $name }: সময় শেষ।
+welcome-wifi-failed-refused = { $name }: রাউটার প্রত্যাখ্যান করেছে।
+welcome-wifi-failed-weak = { $name }: সিগন্যাল দুর্বল।

@@ -694,3 +694,19 @@ welcome-wifi-wrong-password = كلمة المرور غير صحيحة. حاول 
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = تعذّر الانضمام إلى { $name }.
+
+welcome-page-style = حلقة أو شريط
+welcome-sentence-style = اختر واحدًا؛ يمكن تغييره لاحقًا من الإعدادات.
+welcome-style-ring = حلقة
+welcome-style-ring-line = التطبيقات في دائرة وسط الشاشة.
+welcome-style-bar = شريط
+welcome-style-bar-line = التطبيقات في شريط أسفل الشاشة.
+welcome-connect-button = اتصال
+welcome-offline-title = غير متصل
+welcome-offline-line = لا يوجد متصفح أو تطبيقات أخرى بعد. اتصل بالإنترنت ثم ثبّتها من التطبيقات.
+welcome-app-image-viewer = عارض الصور
+welcome-app-document-viewer = عارض المستندات
+welcome-app-video-player = مشغل الفيديو
+welcome-wifi-failed-timed-out = { $name }: انتهت المهلة.
+welcome-wifi-failed-refused = { $name }: رفض الموجّه.
+welcome-wifi-failed-weak = { $name }: الإشارة ضعيفة.

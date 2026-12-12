@@ -672,3 +672,19 @@ welcome-wifi-wrong-password = Mật khẩu không đúng. Hãy thử lại.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Không kết nối được với { $name }.
+
+welcome-page-style = Vòng tròn hoặc thanh
+welcome-sentence-style = Chọn một; Cài đặt có thể đổi sau.
+welcome-style-ring = Vòng tròn
+welcome-style-ring-line = Ứng dụng xếp thành vòng tròn ở giữa màn hình.
+welcome-style-bar = Thanh
+welcome-style-bar-line = Ứng dụng nằm trên thanh ở cuối màn hình.
+welcome-connect-button = Kết nối
+welcome-offline-title = Chưa kết nối
+welcome-offline-line = Chưa có trình duyệt hay ứng dụng nào khác. Kết nối internet rồi cài từ Ứng dụng.
+welcome-app-image-viewer = Trình xem ảnh
+welcome-app-document-viewer = Trình xem tài liệu
+welcome-app-video-player = Trình phát video
+welcome-wifi-failed-timed-out = { $name }: Hết thời gian.
+welcome-wifi-failed-refused = { $name }: Bộ định tuyến từ chối.
+welcome-wifi-failed-weak = { $name }: Tín hiệu quá yếu.

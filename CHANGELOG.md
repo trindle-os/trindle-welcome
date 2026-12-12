@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.21
+
+- Every window shows the Welcome's version in its bottom right corner, in every language.
+- A network that could not be joined says why in short words (Timed out, Router refused, Signal too weak), with its name.
+- A test walks every page with the bar chosen and fails if one names only the ring.
+
+## 0.2.20
+
+- A second page offers the ring or the bar and keeps the choice where Settings does.
+- With no connection, going on to the apps shows the connect page every time, and the apps pages have a Connect button.
+- Skipping the connection ends the tour, saying there is no browser or other apps yet.
+- Loupe, Papers and Celluloid are shown as Image viewer, Document viewer and Video player, in every language.
+
 ## 0.2.19
 
 - The report window is called "Report a problem or give feedback" everywhere: the first page button and the picture note say so, in every language.

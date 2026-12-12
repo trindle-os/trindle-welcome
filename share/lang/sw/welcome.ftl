@@ -680,3 +680,19 @@ welcome-wifi-wrong-password = Nenosiri si sahihi. Jaribu tena.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Haikuweza kuunganisha na { $name }.
+
+welcome-page-style = Pete au upau
+welcome-sentence-style = Chagua moja; Mipangilio inaweza kuibadilisha baadaye.
+welcome-style-ring = Pete
+welcome-style-ring-line = Programu katika duara, katikati ya skrini.
+welcome-style-bar = Upau
+welcome-style-bar-line = Programu kwenye upau chini ya skrini.
+welcome-connect-button = Unganisha
+welcome-offline-title = Haijaunganishwa
+welcome-offline-line = Bado hakuna kivinjari wala programu nyingine. Unganisha na intaneti, kisha uzisakinishe kutoka Programu.
+welcome-app-image-viewer = Kitazamaji picha
+welcome-app-document-viewer = Kitazamaji hati
+welcome-app-video-player = Kicheza video
+welcome-wifi-failed-timed-out = { $name }: Muda umeisha.
+welcome-wifi-failed-refused = { $name }: Kipanga njia kimekataa.
+welcome-wifi-failed-weak = { $name }: Mawimbi ni dhaifu sana.

@@ -119,6 +119,17 @@ fn a_wrong_password_is_said_in_red_and_asked_again() {
 }
 
 #[test]
+fn a_failed_join_says_why_in_the_rings_short_words_with_the_name() {
+    let mut w = on_the_step(NEAR);
+    for (err, said) in [("Error: Connection activation failed: (11) Connection activation failed: Timeout expired", t!("welcome-wifi-failed-timed-out", name = "Example library")),
+                        ("Error: No network with SSID 'Example library' found.", t!("welcome-wifi-failed-weak", name = "Example library"))] {
+        w.update(Msg::Wifi(WifiMsg::Joined("Example library".into(), Joined::Failed(err.into()))));
+        assert!(red(&w).contains(&said), "{err}: {:?}", red(&w));
+    }
+    assert!(t!("welcome-wifi-failed-timed-out", name = "Example library").ends_with("Timed out."));
+}
+
+#[test]
 fn joined_goes_on_to_the_apps_at_once() {
     let mut w = on_the_step(NEAR);
     let apps = PAGES.iter().position(|p| *p == Page::Apps).unwrap();

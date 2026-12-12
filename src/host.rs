@@ -61,6 +61,10 @@ impl Host for Welcome {
         include!(concat!(env!("OUT_DIR"), "/english.rs"))
     }
 
+    fn version(&self) -> Option<String> {
+        Some(crate::toolkit::t!("welcome-common-version", version = env!("CARGO_PKG_VERSION")).to_string())
+    }
+
     fn language(&self) -> Option<String> {
         Some(setting("language")).filter(|s| !s.trim().is_empty())
     }
@@ -74,6 +78,11 @@ pub extern "C" fn set() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_host_names_welcomes_own_version() {
+        assert_eq!(Welcome.version(), Some(format!("Version {}", env!("CARGO_PKG_VERSION"))));
+    }
 
     /// A rename once turned the file's name into one nothing writes, so the tour never knew the screen reader was on.
     #[test]

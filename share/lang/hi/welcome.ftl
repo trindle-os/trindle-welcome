@@ -684,3 +684,19 @@ welcome-wifi-wrong-password = पासवर्ड गलत है। फि�
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name } से नहीं जुड़ सका।
+
+welcome-page-style = रिंग या बार
+welcome-sentence-style = एक चुनें; Settings में बाद में बदला जा सकता है।
+welcome-style-ring = रिंग
+welcome-style-ring-line = ऐप गोल घेरे में, स्क्रीन के बीच में।
+welcome-style-bar = बार
+welcome-style-bar-line = ऐप स्क्रीन के नीचे एक बार में।
+welcome-connect-button = कनेक्ट करें
+welcome-offline-title = कनेक्ट नहीं
+welcome-offline-line = अभी कोई ब्राउज़र या दूसरे ऐप नहीं हैं। इंटरनेट से जुड़ें, फिर Apps से उन्हें इंस्टॉल करें।
+welcome-app-image-viewer = इमेज व्यूअर
+welcome-app-document-viewer = डॉक्युमेंट व्यूअर
+welcome-app-video-player = वीडियो प्लेयर
+welcome-wifi-failed-timed-out = { $name }: समय समाप्त।
+welcome-wifi-failed-refused = { $name }: राउटर ने मना किया।
+welcome-wifi-failed-weak = { $name }: सिग्नल कमज़ोर है।

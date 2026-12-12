@@ -689,3 +689,19 @@ welcome-wifi-wrong-password = Неверный пароль. Попробуйт�
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Не удалось подключиться к { $name }.
+
+welcome-page-style = Кольцо или панель
+welcome-sentence-style = Выберите одно; позже это можно изменить в «Настройках».
+welcome-style-ring = Кольцо
+welcome-style-ring-line = Приложения по кругу, в центре экрана.
+welcome-style-bar = Панель
+welcome-style-bar-line = Приложения на панели внизу экрана.
+welcome-connect-button = Подключить
+welcome-offline-title = Нет подключения
+welcome-offline-line = Браузера и других приложений пока нет. Подключитесь к интернету и установите их в «Приложениях».
+welcome-app-image-viewer = Просмотр изображений
+welcome-app-document-viewer = Просмотр документов
+welcome-app-video-player = Видеоплеер
+welcome-wifi-failed-timed-out = { $name }: Время вышло.
+welcome-wifi-failed-refused = { $name }: Роутер отклонил.
+welcome-wifi-failed-weak = { $name }: Слабый сигнал.

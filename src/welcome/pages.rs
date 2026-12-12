@@ -8,32 +8,32 @@ use super::Offered;
 /// The apps offered, by kind, as (kind, its icon, [(Flathub id, name)]).
 /// Nothing is picked to begin with; once Flathub's catalogue is read, an app
 /// not in it is left out. App names are names, not words.
-pub(super) type Kinds = Vec<(&'static str, &'static str, &'static [(&'static str, &'static str)])>;
+pub(super) type Kinds = Vec<(&'static str, &'static str, Vec<(&'static str, &'static str)>)>;
 
 pub(super) fn first_apps() -> Kinds {
     vec![
         (t!("welcome-kind-browser"), "web-browser-symbolic",
-         &[("com.brave.Browser", "Brave"), ("org.chromium.Chromium", "Chromium"), ("org.mozilla.firefox", "Firefox"),
+         vec![("com.brave.Browser", "Brave"), ("org.chromium.Chromium", "Chromium"), ("org.mozilla.firefox", "Firefox"),
            ("io.gitlab.librewolf-community", "LibreWolf"), ("app.zen_browser.zen", "Zen")]),
         (t!("welcome-kind-email"), "mail-send-symbolic",
-         &[("eu.betterbird.Betterbird", "Betterbird"), ("org.gnome.Geary", "Geary"), ("org.mozilla.thunderbird", "Thunderbird")]),
+         vec![("eu.betterbird.Betterbird", "Betterbird"), ("org.gnome.Geary", "Geary"), ("org.mozilla.thunderbird", "Thunderbird")]),
         (t!("welcome-kind-chat"), "system-users-symbolic",
-         &[("com.discordapp.Discord", "Discord"), ("org.signal.Signal", "Signal"), ("org.telegram.desktop", "Telegram")]),
+         vec![("com.discordapp.Discord", "Discord"), ("org.signal.Signal", "Signal"), ("org.telegram.desktop", "Telegram")]),
         (t!("welcome-kind-office"), "x-office-document-symbolic",
-         &[("org.libreoffice.LibreOffice", "LibreOffice"), ("org.onlyoffice.desktopeditors", "ONLYOFFICE")]),
+         vec![("org.libreoffice.LibreOffice", "LibreOffice"), ("org.onlyoffice.desktopeditors", "ONLYOFFICE")]),
     ]
 }
 
 pub(super) fn more_apps() -> Kinds {
     vec![
         (t!("welcome-kind-media"), "audio-x-generic-symbolic",
-         &[("io.github.celluloid_player.Celluloid", "Celluloid"), ("io.mpv.Mpv", "mpv"), ("com.spotify.Client", "Spotify"), ("org.videolan.VLC", "VLC")]),
+         vec![("io.github.celluloid_player.Celluloid", t!("welcome-app-video-player")), ("io.mpv.Mpv", "mpv"), ("com.spotify.Client", "Spotify"), ("org.videolan.VLC", "VLC")]),
         (t!("welcome-kind-pictures"), "image-x-generic-symbolic",
-         &[("org.gimp.GIMP", "GIMP"), ("org.inkscape.Inkscape", "Inkscape"), ("org.kde.krita", "Krita"), ("org.gnome.Loupe", "Loupe")]),
+         vec![("org.gimp.GIMP", "GIMP"), ("org.inkscape.Inkscape", "Inkscape"), ("org.kde.krita", "Krita"), ("org.gnome.Loupe", t!("welcome-app-image-viewer"))]),
         (t!("welcome-kind-notes"), "document-edit-symbolic",
-         &[("md.obsidian.Obsidian", "Obsidian"), ("org.keepassxc.KeePassXC", "KeePassXC")]),
+         vec![("md.obsidian.Obsidian", "Obsidian"), ("org.keepassxc.KeePassXC", "KeePassXC")]),
         (t!("welcome-kind-pdf"), "document-open-symbolic",
-         &[("org.gnome.Papers", "Papers"), ("com.github.xournalpp.xournalpp", "Xournal++")]),
+         vec![("org.gnome.Papers", t!("welcome-app-document-viewer")), ("com.github.xournalpp.xournalpp", "Xournal++")]),
     ]
 }
 
@@ -306,6 +306,7 @@ pub enum Mark {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Page {
     Level,
+    Style,
     Hello,
     Ring,
     Files,
@@ -322,8 +323,8 @@ pub enum Page {
     Know,
 }
 
-pub(super) const PAGES: [Page; 15] = [
-    Page::Level, Page::Hello, Page::Ring, Page::Files, Page::Software, Page::Admin, Page::Apps, Page::MoreApps, Page::Plugins,
+pub(super) const PAGES: [Page; 16] = [
+    Page::Level, Page::Style, Page::Hello, Page::Ring, Page::Files, Page::Software, Page::Admin, Page::Apps, Page::MoreApps, Page::Plugins,
     Page::Reports, Page::Firewall, Page::Marks, Page::Snapshots, Page::Words, Page::Know,
 ];
 
@@ -342,7 +343,7 @@ impl Page {
     pub fn mark(self) -> Mark {
         match self {
             Page::Files | Page::Software | Page::Admin => Mark::LinuxBasics,
-            Page::Level | Page::Hello | Page::Ring | Page::Apps | Page::MoreApps | Page::Plugins | Page::Reports | Page::Firewall | Page::Marks
+            Page::Level | Page::Style | Page::Hello | Page::Ring | Page::Apps | Page::MoreApps | Page::Plugins | Page::Reports | Page::Firewall | Page::Marks
             | Page::Snapshots | Page::Words | Page::Know => Mark::Trindle,
         }
     }
@@ -350,6 +351,7 @@ impl Page {
     pub(super) fn title(self, desk: Desk) -> &'static str {
         match self {
             Page::Level => t!("welcome-page-level"),
+            Page::Style => t!("welcome-page-style"),
             Page::Files => t!("welcome-page-files"),
             Page::Software => t!("welcome-page-software"),
             Page::Admin => t!("welcome-page-admin"),
@@ -373,6 +375,7 @@ impl Page {
             Page::Ring if desk.bar() => t!("welcome-sentence-ring-bar"),
             Page::Ring if matches!(desk, Desk::Ring(clicks) if clicks > 1) => t!("welcome-sentence-ring-two"),
             Page::Level => t!("welcome-sentence-level"),
+            Page::Style => t!("welcome-sentence-style"),
             Page::Files => t!("welcome-sentence-files"),
             Page::Software => t!("welcome-sentence-software"),
             Page::Admin => t!("welcome-sentence-admin"),
@@ -420,7 +423,7 @@ impl Page {
             (Page::Words, _) => words_points(),
             (Page::Reports, _) => report_points(),
             (Page::Firewall, _) => firewall_points(),
-            (Page::Level | Page::Apps | Page::MoreApps | Page::Plugins | Page::Know, _) => Vec::new(),
+            (Page::Level | Page::Style | Page::Apps | Page::MoreApps | Page::Plugins | Page::Know, _) => Vec::new(),
         }
     }
 
@@ -432,7 +435,7 @@ impl Page {
 
 /// Every app offered, as (id, name).
 pub(super) fn every_app() -> impl Iterator<Item = (&'static str, &'static str)> {
-    first_apps().into_iter().chain(more_apps()).flat_map(|(_, _, apps)| apps.iter().copied())
+    first_apps().into_iter().chain(more_apps()).flat_map(|(_, _, apps)| apps)
 }
 
 pub(super) fn name_of(id: &str) -> String {

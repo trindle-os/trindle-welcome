@@ -684,3 +684,19 @@ welcome-wifi-wrong-password = Parola yanlış. Yeniden deneyin.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name } ağına bağlanılamadı.
+
+welcome-page-style = Halka veya çubuk
+welcome-sentence-style = Birini seçin; Ayarlar sonra değiştirebilir.
+welcome-style-ring = Halka
+welcome-style-ring-line = Uygulamalar ekranın ortasında bir daire içinde.
+welcome-style-bar = Çubuk
+welcome-style-bar-line = Uygulamalar ekranın altındaki bir çubukta.
+welcome-connect-button = Bağlan
+welcome-offline-title = Bağlı değil
+welcome-offline-line = Henüz tarayıcı ya da başka uygulama yok. İnternete bağlanın, sonra Uygulamalar'dan kurun.
+welcome-app-image-viewer = Resim görüntüleyici
+welcome-app-document-viewer = Belge görüntüleyici
+welcome-app-video-player = Video oynatıcı
+welcome-wifi-failed-timed-out = { $name }: Zaman aşımı.
+welcome-wifi-failed-refused = { $name }: Yönlendirici reddetti.
+welcome-wifi-failed-weak = { $name }: Sinyal çok zayıf.

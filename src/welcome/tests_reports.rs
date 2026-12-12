@@ -129,7 +129,9 @@ fn the_connect_step_moves_on_when_a_connection_appears_and_can_be_skipped() {
     w.go_to(PAGES.len() - 1);
     w.update(Msg::Main);
     w.update(Msg::Main);
-    assert_eq!(w.asked.last(), Some(&Ask::Close), "Skip ends the tour");
+    assert!(!w.asked.contains(&Ask::Close), "Skip shows the end first");
+    w.update(Msg::Main);
+    assert_eq!(w.asked.last(), Some(&Ask::Close), "the end closes the tour");
 }
 
 #[test]

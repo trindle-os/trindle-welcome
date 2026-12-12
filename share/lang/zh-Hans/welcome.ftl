@@ -679,3 +679,19 @@ welcome-wifi-wrong-password = 密码不正确。请再试一次。
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = 无法加入 { $name }。
+
+welcome-page-style = 圆环或任务栏
+welcome-sentence-style = 选择一个；之后可在“设置”中更改。
+welcome-style-ring = 圆环
+welcome-style-ring-line = 应用排成圆形，位于屏幕中央。
+welcome-style-bar = 任务栏
+welcome-style-bar-line = 应用在屏幕底部的任务栏中。
+welcome-connect-button = 连接
+welcome-offline-title = 未连接
+welcome-offline-line = 还没有浏览器或其他应用。连接互联网，然后在“应用”中安装。
+welcome-app-image-viewer = 图片查看器
+welcome-app-document-viewer = 文档查看器
+welcome-app-video-player = 视频播放器
+welcome-wifi-failed-timed-out = { $name }：已超时。
+welcome-wifi-failed-refused = { $name }：路由器拒绝。
+welcome-wifi-failed-weak = { $name }：信号太弱。

@@ -527,3 +527,33 @@ welcome-wifi-wrong-password = Incorrect password. Try again.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Couldn't join { $name }.
+
+# Title of the second page, which asks whether the desktop has the ring or the bar.
+welcome-page-style = Ring or bar
+# Sentence under that title.
+welcome-sentence-style = Choose one; Settings can change it later.
+# Name of the first answer and what it is.
+welcome-style-ring = Ring
+welcome-style-ring-line = Apps in a circle, in the middle of the screen.
+# Name of the second answer and what it is.
+welcome-style-bar = Bar
+welcome-style-bar-line = Apps in a bar along the bottom of the screen.
+
+# Small button on the apps pages, with no connection, that opens the step asking to connect.
+welcome-connect-button = Connect
+
+# Title of the end shown when the connection was skipped.
+welcome-offline-title = Not connected
+# The one line under that title.
+welcome-offline-line = There is no browser or other apps yet. Connect to the internet, then install them from Apps.
+
+# Names of apps whose own names say nothing of what they do.
+welcome-app-image-viewer = Image viewer
+welcome-app-document-viewer = Document viewer
+welcome-app-video-player = Video player
+# Shown in red when a network could not be joined for this reason. $name is the network's name.
+welcome-wifi-failed-timed-out = { $name }: Timed out.
+# Shown in red when a network could not be joined for this reason. $name is the network's name.
+welcome-wifi-failed-refused = { $name }: Router refused.
+# Shown in red when a network could not be joined for this reason. $name is the network's name.
+welcome-wifi-failed-weak = { $name }: Signal too weak.

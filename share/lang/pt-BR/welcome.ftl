@@ -686,3 +686,19 @@ welcome-wifi-wrong-password = Senha incorreta. Tente novamente.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Não foi possível conectar a { $name }.
+
+welcome-page-style = Anel ou barra
+welcome-sentence-style = Escolha um; Configurações pode mudar depois.
+welcome-style-ring = Anel
+welcome-style-ring-line = Aplicativos em um círculo, no meio da tela.
+welcome-style-bar = Barra
+welcome-style-bar-line = Aplicativos em uma barra na parte de baixo da tela.
+welcome-connect-button = Conectar
+welcome-offline-title = Sem conexão
+welcome-offline-line = Ainda não há navegador nem outros aplicativos. Conecte-se à internet e instale-os em Aplicativos.
+welcome-app-image-viewer = Visualizador de imagens
+welcome-app-document-viewer = Visualizador de documentos
+welcome-app-video-player = Reprodutor de vídeo
+welcome-wifi-failed-timed-out = { $name }: Tempo esgotado.
+welcome-wifi-failed-refused = { $name }: Recusado pelo roteador.
+welcome-wifi-failed-weak = { $name }: Sinal muito fraco.

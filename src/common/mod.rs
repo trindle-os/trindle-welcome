@@ -11,6 +11,7 @@ pub mod ui;
 /// The setting that says whether the desktop has the ring or the bottom bar, and the value that means the bar.
 pub const STYLE: &str = "ring_style";
 pub const BAR: &str = "bar";
+pub const RING: &str = "ring";
 
 pub const DRAWING: &str = "TRINDLE_DRAWING";
 

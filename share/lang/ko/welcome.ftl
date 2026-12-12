@@ -526,3 +526,19 @@ welcome-wifi-wrong-password = 비밀번호가 올바르지 않습니다. 다시 
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name }에 연결할 수 없었어요.
+
+welcome-page-style = 링 또는 바
+welcome-sentence-style = 하나를 고르세요. 설정에서 나중에 바꿀 수 있어요.
+welcome-style-ring = 링
+welcome-style-ring-line = 앱이 화면 가운데 원형으로 놓여요.
+welcome-style-bar = 바
+welcome-style-bar-line = 앱이 화면 아래 바에 놓여요.
+welcome-connect-button = 연결
+welcome-offline-title = 연결 안 됨
+welcome-offline-line = 브라우저나 다른 앱이 아직 없어요. 인터넷에 연결한 뒤 앱에서 설치하세요.
+welcome-app-image-viewer = 이미지 뷰어
+welcome-app-document-viewer = 문서 뷰어
+welcome-app-video-player = 동영상 플레이어
+welcome-wifi-failed-timed-out = { $name }: 시간이 초과됐어요.
+welcome-wifi-failed-refused = { $name }: 공유기가 거부했어요.
+welcome-wifi-failed-weak = { $name }: 신호가 너무 약해요.

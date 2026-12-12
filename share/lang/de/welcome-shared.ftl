@@ -76,3 +76,4 @@ welcome-store-left-hours =
     }
 
 # Credit under a package's page for the list its site was checked against.
+welcome-common-version = Version { $version }

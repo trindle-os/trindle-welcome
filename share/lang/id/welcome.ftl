@@ -681,3 +681,19 @@ welcome-wifi-wrong-password = Kata sandi salah. Coba lagi.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Tidak dapat menyambung ke { $name }.
+
+welcome-page-style = Ring atau bilah
+welcome-sentence-style = Pilih satu; Pengaturan dapat mengubahnya nanti.
+welcome-style-ring = Ring
+welcome-style-ring-line = Aplikasi dalam lingkaran, di tengah layar.
+welcome-style-bar = Bilah
+welcome-style-bar-line = Aplikasi dalam bilah di bagian bawah layar.
+welcome-connect-button = Hubungkan
+welcome-offline-title = Tidak terhubung
+welcome-offline-line = Belum ada peramban atau aplikasi lain. Sambungkan ke internet, lalu pasang dari Aplikasi.
+welcome-app-image-viewer = Penampil gambar
+welcome-app-document-viewer = Penampil dokumen
+welcome-app-video-player = Pemutar video
+welcome-wifi-failed-timed-out = { $name }: Waktu habis.
+welcome-wifi-failed-refused = { $name }: Ditolak router.
+welcome-wifi-failed-weak = { $name }: Sinyal terlalu lemah.

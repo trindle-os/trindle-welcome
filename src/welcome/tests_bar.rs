@@ -35,7 +35,7 @@ fn everything(bar: bool) -> String {
     w.install = Install::Done(vec!["org.videolan.VLC".into()]);
     all.push(w.status().said().join("\n"));
     w.install = Install::Idle;
-    for (n, page) in PAGES.iter().enumerate() {
+    for (n, page) in PAGES.iter().enumerate().filter(|(_, p)| **p != Page::Style) {
         w.go_to(n);
         all.push(page.spoken(n + 1, PAGES.len(), desk));
         all.extend(page.points(desk).iter().map(line));
@@ -70,7 +70,7 @@ fn the_bar_has_its_own_pages_for_the_first_two_and_the_ring_keeps_its_words() {
             assert_eq!(page.points(bar), page.points(ring), "{page:?} has the same points on both");
         }
     }
-    let spoken = Page::Ring.spoken(3, 15, bar);
+    let spoken = Page::Ring.spoken(4, 16, bar);
     assert!(spoken.contains("Open the menu") && spoken.contains(Page::Ring.sentence(bar)), "{spoken}");
 }
 
@@ -172,4 +172,26 @@ fn closing_the_first_tour_greets_with_the_ring_and_with_the_bar_starts_nothing()
     assert_eq!(greeting(true, true), None, "the menu stays shut");
     assert_eq!(greeting(false, false), None, "a later tour opens nothing");
     assert_eq!(greeting(false, true), None);
+}
+
+/// Words that only the ring's pages use: the circle, the edge that opens it, the apps round it.
+const RING_ONLY: [&str; 5] = ["ring", "circle", "edge", "round", "middle"];
+
+/// With `ring_style = bar` in the settings, no page but the choice names or shows only the ring.
+#[test]
+fn with_ring_style_bar_in_the_settings_no_page_speaks_only_of_the_ring() {
+    let conf = BTreeMap::from([("ring_style".to_string(), "bar".to_string())]);
+    assert!(bar_in(&conf));
+    let all = everything(bar_in(&conf));
+    let text: String = all.lines().filter(|l| !l.contains("half circle") && !l.starts_with("Top middle")).collect::<Vec<_>>().join("\n");
+    for word in RING_ONLY {
+        assert!(!has_word(&text, word), "a page with the bar names the ring's {word:?}:\n{text}");
+    }
+    let mut w = with(bar_in(&conf));
+    for (n, page) in PAGES.iter().enumerate() {
+        w.go_to(n);
+        let shown = w.desk() == Desk::Bar;
+        assert!(shown, "{page:?} is shown for the ring");
+    }
+    assert_eq!(know_cards(w.desk())[2].0, Pic::BarEnd);
 }

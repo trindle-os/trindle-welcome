@@ -43,7 +43,7 @@ fn the_pages_step_forward_and_back_and_stop_at_the_ends() {
     assert_eq!(w.page, PAGES.len() - 1, "nothing after the last page");
     w.update(Msg::Back);
     assert_eq!(w.here(), Page::Words);
-    assert!(w.asked.iter().any(|a| matches!(a, Ask::Say(s) if s.starts_with("Welcome to Trindle. Step 2 of 15."))));
+    assert!(w.asked.iter().any(|a| matches!(a, Ask::Say(s) if s.starts_with("Ring or bar. Step 2 of 16."))));
 }
 
 #[test]
@@ -524,7 +524,7 @@ fn new_to_linux_sees_every_page() {
     let mut w = welcome();
     w.update(Msg::Level(Level::New));
     assert_eq!(w.pages(), PAGES.to_vec());
-    assert_eq!(w.here(), Page::Hello, "the answer moves on");
+    assert_eq!(w.here(), Page::Style, "the answer moves on");
 }
 
 #[test]
@@ -539,7 +539,7 @@ fn used_linux_skips_every_linux_basics_page_and_keeps_the_rest() {
     for own in [Page::Ring, Page::Marks, Page::Plugins, Page::Snapshots, Page::Words, Page::Know] {
         assert!(shown.contains(&own), "{own:?}");
     }
-    assert_eq!(w.here(), Page::Hello);
+    assert_eq!(w.here(), Page::Style);
     w.update(Msg::Next);
     assert!(said(&w).contains(&format!("Step 3 of {}", shown.len())), "the step count follows the pages shown");
     for _ in 0..shown.len() {
@@ -659,9 +659,8 @@ fn every_app_offered_carries_its_own_icon() {
     assert!(deb.contains(&format!("$stage{}", super::view::OWN_ICONS)), "the package does not install the icons");
 }
 
-/// Offline, going forward to the apps shows the way to connect first, once;
-/// Skip and a connection both go on to the apps, and the end of the tour
-/// does not ask again.
+/// Offline, going forward to the apps shows the way to connect first, every
+/// time; a connection goes on to the apps and Skip ends the tour.
 #[test]
 fn offline_the_way_to_connect_comes_before_the_apps() {
     let mut w = welcome();
@@ -672,10 +671,7 @@ fn offline_the_way_to_connect_comes_before_the_apps() {
     assert!(w.connect, "the apps came without the way to connect");
     assert_ne!(w.page, apps);
     w.update(Msg::Main);
-    assert!(!w.connect && w.page == apps, "Skip did not go on to the apps");
-    w.go_to(apps - 1);
-    w.go_to(apps);
-    assert!(!w.connect && w.page == apps, "it asked twice");
+    assert!(!w.connect && w.ended && w.page != apps, "Skip ends the tour: no apps without a connection");
 
     let mut w = welcome();
     w.online = false;

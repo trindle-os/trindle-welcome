@@ -526,3 +526,19 @@ welcome-wifi-wrong-password = パスワードが正しくありません。も�
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name } に接続できませんでした。
+
+welcome-page-style = リングかバー
+welcome-sentence-style = どちらかを選びます。設定であとから変更できます。
+welcome-style-ring = リング
+welcome-style-ring-line = アプリは画面の中央に円状に並びます。
+welcome-style-bar = バー
+welcome-style-bar-line = アプリは画面下部のバーに並びます。
+welcome-connect-button = 接続
+welcome-offline-title = 未接続
+welcome-offline-line = ブラウザなどのアプリはまだありません。インターネットに接続し、アプリからインストールします。
+welcome-app-image-viewer = 画像ビューアー
+welcome-app-document-viewer = ドキュメントビューアー
+welcome-app-video-player = 動画プレーヤー
+welcome-wifi-failed-timed-out = { $name }：タイムアウトしました。
+welcome-wifi-failed-refused = { $name }：ルーターに拒否されました。
+welcome-wifi-failed-weak = { $name }：電波が弱すぎます。

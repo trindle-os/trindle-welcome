@@ -5,7 +5,7 @@
 use crate::toolkit::picture::Drawn;
 use crate::toolkit::{t, theme};
 use crate::toolkit::tiles::{empty_state, standard_ring_with};
-use crate::toolkit::widget::{button, card, choice, column, drawing, form_label, label, lead, Length, main_action, Node, note, row, space, Tone};
+use crate::toolkit::widget::{button, card, choice, column, drawing, form_label, headline, label, lead, Length, main_action, Node, note, page_title, row, space, Tone};
 
 use super::{Install, MainAct, Msg, pictures, Welcome};
 use super::pages::{know_cards, Desk, Kinds, Level, level_topics, marks, name_of, named, Page, plugin_points, Point, reports_question, sheet_rows};
@@ -153,6 +153,7 @@ impl Welcome {
         let said = page.points(self.desk());
         match page {
             Page::Level => self.level_page(),
+            Page::Style => self.style_page(),
             Page::Hello => self.pair(self.hello_picture(&said), points(&said, Vec::new())),
             Page::Files => self.pair(shot(Photo::Folders, &said), points(&said, Vec::new())),
             Page::Software => self.pair(shot(Photo::Apps, &said), points(&said, Vec::new())),
@@ -205,6 +206,26 @@ impl Welcome {
             card(body).height(Length::Fill).current(self.level == l).on_press(Msg::Level(l))
         }).collect();
         row(cards).gap(theme::bento().gap).height(Length::Fill)
+    }
+
+    /// The ring or the bar, each a card with a picture of it, its name and what it is; the one the desktop has is lit.
+    fn style_page(&self) -> Node<Msg> {
+        let (ring, bar) = (Drawn::default(), Drawn::default());
+        let ring = drawing((240.0, 160.0), Photo::Ring.words(), move |c, p| pictures::shot(c, p, Photo::Ring, &[], &ring));
+        let bar = drawing((240.0, 160.0), pictures::bar_shot_words(), move |c, p| pictures::bar_shot(c, p, &[], &bar));
+        let cards = [(false, ring, t!("welcome-style-ring"), t!("welcome-style-ring-line")),
+                     (true, bar, t!("welcome-style-bar"), t!("welcome-style-bar-line"))].into_iter().map(|(is_bar, shown, name, line)| {
+            let body = column(vec![shown.width(Length::Fill).height(Length::Fill), lead(name), label(line).width(Length::Fill)])
+                .gap(theme::sheet().gap);
+            card(body).height(Length::Fill).current(self.bar == is_bar).on_press(Msg::Style(is_bar))
+        }).collect();
+        row(cards).gap(theme::bento().gap).height(Length::Fill)
+    }
+
+    /// The end shown when the connection was skipped: what is missing, and the foot to close or go back.
+    pub(super) fn view_offline(&self) -> Node<Msg> {
+        let head = column(vec![page_title(t!("welcome-offline-title")), headline(t!("welcome-offline-line")).width(Length::Fill)]).gap(4.0);
+        column(vec![head, space().height(Length::Fill), self.foot()]).gap(PART_GAP).padding(theme::sheet().page_padding)
     }
 
     /// How tall each answer's picture on the first page is: the page's room
@@ -382,7 +403,11 @@ impl Welcome {
         items.push(self.status().width(Length::Fill));
         let words = self.main_words();
         let installing = self.main_act() == MainAct::Install;
-        let icon = if installing { crate::common::ui::INSTALL_ICON } else { "go-next-symbolic" };
+        let icon = match self.main_act() {
+            MainAct::Install => crate::common::ui::INSTALL_ICON,
+            MainAct::Leave => "window-close-symbolic",
+            _ => "go-next-symbolic",
+        };
         let blocked = installing && !self.online;
         items.push(main_action(icon, words).on_press(Msg::Main).off(blocked).key("main").first());
         row(items).gap(theme::sheet().gap).height(Length::Fixed(FOOT))
@@ -411,7 +436,10 @@ impl Welcome {
                 label(t!("welcome-failed", why = why)).tone(Tone::Problem).cut().width(Length::Fill),
                 button("view-refresh-symbolic", t!("welcome-retry")).on_press(Msg::Retry).off(!self.online),
             ]).gap(theme::sheet().gap),
-            Install::Idle if !self.online && self.here().kinds().is_some() => label(t!("welcome-offline")),
+            Install::Idle if !self.online && self.here().kinds().is_some() => row(vec![
+                label(t!("welcome-offline")).cut().width(Length::Fill),
+                button("network-wireless-symbolic", t!("welcome-connect-button")).on_press(Msg::Connect),
+            ]).gap(theme::sheet().gap),
             Install::Idle if !self.picked.is_empty() && self.here().kinds().is_some() => {
                 let ids: Vec<String> = self.picked.iter().cloned().collect();
                 label(t!("welcome-chosen", names = names(&ids))).cut()

@@ -681,3 +681,19 @@ welcome-wifi-wrong-password = پاس ورڈ غلط ہے۔ دوبارہ کوشش 
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name } سے نہیں جڑ سکا۔
+
+welcome-page-style = حلقہ یا بار
+welcome-sentence-style = ایک چنیں؛ سیٹنگز میں بعد میں بدلا جا سکتا ہے۔
+welcome-style-ring = حلقہ
+welcome-style-ring-line = ایپس ایک دائرے میں، اسکرین کے بیچ۔
+welcome-style-bar = بار
+welcome-style-bar-line = ایپس اسکرین کے نیچے ایک بار میں۔
+welcome-connect-button = جڑیں
+welcome-offline-title = جڑا نہیں
+welcome-offline-line = ابھی کوئی براؤزر یا دوسری ایپس نہیں ہیں۔ انٹرنیٹ سے جڑیں، پھر ایپس سے انہیں انسٹال کریں۔
+welcome-app-image-viewer = تصویر ویور
+welcome-app-document-viewer = دستاویز ویور
+welcome-app-video-player = ویڈیو پلیئر
+welcome-wifi-failed-timed-out = { $name }: وقت ختم ہو گیا۔
+welcome-wifi-failed-refused = { $name }: راؤٹر نے انکار کیا۔
+welcome-wifi-failed-weak = { $name }: سگنل بہت کمزور ہے۔

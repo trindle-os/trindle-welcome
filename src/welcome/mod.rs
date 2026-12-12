@@ -73,8 +73,10 @@ enum MainAct {
     Install,
     Start,
     Next,
-    /// Leave the step that asks to connect.
+    /// Leave the step that asks to connect, for the end that says there are no apps.
     Skip,
+    /// Close the end shown when the connection was skipped.
+    Leave,
 }
 
 /// What the Welcome asks of the world outside its window.
@@ -106,6 +108,8 @@ pub enum Ask {
     WifiJoin(String, Option<Password>),
     /// Switch Wi-Fi on.
     WifiOn,
+    /// Keep the ring or the bar, the bar when true.
+    Style(bool),
 }
 
 #[derive(Clone, Debug)]
@@ -135,6 +139,10 @@ pub enum Msg {
     Network,
     /// The Wi-Fi networks on the step that asks to connect.
     Wifi(WifiMsg),
+    /// The ring or the bar, the bar when true.
+    Style(bool),
+    /// The step that asks to connect, from an apps page.
+    Connect,
 }
 
 /// A plugin on offer, as its page shows it: its fetched icon, its name and
@@ -179,12 +187,11 @@ pub struct Welcome {
     /// Whether the closing step that asks to connect is showing; it is
     /// offered once, when the tour ends with no connection.
     connect: bool,
-    /// The apps page the step asking to connect stands before, when it
-    /// shows there and not at the end.
+    /// The page the step asking to connect leads to, when it shows before
+    /// the apps or on them and not at the end.
     connect_then: Option<usize>,
-    /// Whether the step was shown before the apps, so going back and on
-    /// again does not ask twice.
-    connect_asked: bool,
+    /// Whether the connection was skipped: the tour ends there, saying there are no apps.
+    ended: bool,
     wifi: WifiStep,
     /// When the page's picture began its run.
     began: Instant,
@@ -220,7 +227,7 @@ impl Welcome {
             online: true,
             connect: false,
             connect_then: None,
-            connect_asked: false,
+            ended: false,
             wifi: WifiStep::default(),
             began: Instant::now(),
             held: None,
@@ -255,6 +262,13 @@ impl Welcome {
         self.pages()[self.page]
     }
 
+    /// The ring or the bar, chosen on the second page: kept in Trindle's settings, and the pages that follow speak of it.
+    fn choose_style(&mut self, bar: bool) {
+        self.bar = bar;
+        self.ask(Ask::Style(bar));
+        self.go_to(self.page + 1);
+    }
+
     /// The answer to the first page's question. Someone who has used
     /// Trindle has no use for the tour, so it closes and stays shut.
     fn know(&mut self, level: Level) {
@@ -284,8 +298,8 @@ impl Welcome {
         }
     }
 
-    /// Past the step asking to connect: on to the apps it stood before, or,
-    /// at the end of the tour, closed.
+    /// Past the step asking to connect, because a connection came: on to the
+    /// page it stood before, or, at the end of the tour, closed.
     fn leave_connect(&mut self) {
         self.wifi = WifiStep::default();
         match self.connect_then.take() {
@@ -297,16 +311,38 @@ impl Welcome {
         }
     }
 
+    /// Shows the step asking to connect, leading to `then`.
+    fn begin_connect(&mut self, then: Option<usize>) {
+        self.connect = true;
+        self.ended = false;
+        self.connect_then = then;
+        self.ask(Ask::Say(connect_spoken(self.pages().len())));
+        self.look_wifi(true);
+    }
+
+    /// Skipping the connection ends the tour: it says there are no apps until
+    /// the computer is connected and they are installed.
+    fn skip_connect(&mut self) {
+        self.wifi = WifiStep::default();
+        self.connect = false;
+        self.ended = true;
+        self.ask(Ask::Say(offline_spoken()));
+    }
+
+    /// Back from that end to the step asking to connect.
+    fn back_to_connect(&mut self) {
+        let then = self.connect_then;
+        self.begin_connect(then);
+    }
+
     /// The end of the tour: with no connection the step asking to connect
-    /// comes first, once; otherwise the tour is done.
+    /// comes first; otherwise the tour is done.
     fn finish(&mut self) {
-        if self.online || self.connect || self.connect_asked {
+        if self.online || self.connect || self.ended {
             self.ask(Ask::Close);
             return;
         }
-        self.connect = true;
-        self.ask(Ask::Say(connect_spoken(self.pages().len())));
-        self.look_wifi(true);
+        self.begin_connect(None);
     }
 
     fn go_to(&mut self, page: usize) {
@@ -315,12 +351,8 @@ impl Welcome {
         if page == self.page {
             return;
         }
-        if page > self.page && !self.online && !self.connect_asked && self.pages()[page] == Page::Apps {
-            self.connect_asked = true;
-            self.connect = true;
-            self.connect_then = Some(page);
-            self.ask(Ask::Say(connect_spoken(total)));
-            self.look_wifi(true);
+        if page > self.page && !self.online && !self.connect && self.pages()[page] == Page::Apps {
+            self.begin_connect(Some(page));
             return;
         }
         self.page = page;
@@ -330,7 +362,7 @@ impl Welcome {
 
     /// The apps offered, on a page, that the catalogue has, or all of
     /// them before it is read.
-    fn offered(&self, apps: &'static [(&'static str, &'static str)]) -> Vec<(&'static str, &'static str)> {
+    fn offered(&self, apps: &[(&'static str, &'static str)]) -> Vec<(&'static str, &'static str)> {
         apps.iter().copied().filter(|(id, _)| self.known.as_ref().is_none_or(|k| k.contains(*id))).collect()
     }
 
@@ -340,6 +372,7 @@ impl Welcome {
             MainAct::Install => t!("welcome-install"),
             MainAct::Start => t!("welcome-start"),
             MainAct::Skip => t!("welcome-connect-skip"),
+            MainAct::Leave => t!("welcome-close"),
             MainAct::Next => t!("welcome-next"),
         }
     }
@@ -347,8 +380,9 @@ impl Welcome {
     /// What the main pill does now.
     fn main_act(&self) -> MainAct {
         match self.here() {
-            Page::MoreApps if !self.picked.is_empty() && !self.installing() => MainAct::Install,
+            _ if self.ended => MainAct::Leave,
             _ if self.connect => MainAct::Skip,
+            Page::MoreApps if !self.picked.is_empty() && !self.installing() => MainAct::Install,
             Page::Know => MainAct::Start,
             _ => MainAct::Next,
         }
@@ -366,7 +400,8 @@ impl Welcome {
                 self.go_to(self.page + 1);
             }
             MainAct::Start => self.finish(),
-            MainAct::Skip => self.leave_connect(),
+            MainAct::Skip => self.skip_connect(),
+            MainAct::Leave => self.ask(Ask::Close),
             MainAct::Next => self.go_to(self.page + 1),
         }
     }
@@ -377,7 +412,9 @@ impl App for Welcome {
 
     fn update(&mut self, msg: Msg) {
         match msg {
+            Msg::Next if self.connect || self.ended => {}
             Msg::Next => self.go_to(self.page + 1),
+            Msg::Back if self.ended => self.back_to_connect(),
             Msg::Back if self.connect => {
                 self.connect = false;
                 self.connect_then = None;
@@ -393,6 +430,8 @@ impl App for Welcome {
             Msg::Feedback => self.ask(Ask::Feedback),
             Msg::Network => self.ask(Ask::Network),
             Msg::Wifi(m) => self.wifi_update(m),
+            Msg::Style(bar) => self.choose_style(bar),
+            Msg::Connect => self.begin_connect(Some(self.page)),
             Msg::Reports(yes) => {
                 self.reports = yes;
                 self.ask(Ask::Reports(yes));
@@ -413,6 +452,9 @@ impl App for Welcome {
     fn view(&self) -> Node<Msg> {
         if self.connect {
             return self.view_connect();
+        }
+        if self.ended {
+            return self.view_offline();
         }
         let page = self.here();
         let step = t!("welcome-step", n = self.page + 1, total = self.pages().len());
@@ -501,6 +543,11 @@ fn connect_spoken(total: usize) -> String {
     t!("welcome-page-spoken", title = t!("welcome-connect-title"), n = total, total = total, sentence = t!("welcome-connect-line"))
 }
 
+/// What the screen reader says when the connection was skipped.
+fn offline_spoken() -> String {
+    format!("{}. {}", t!("welcome-offline-title"), t!("welcome-offline-line"))
+}
+
 /// Where Trindle keeps that the firewall is on (its common/firewall.rs ON).
 const FIREWALL_ON: &str = "/etc/trindle/firewall-on";
 /// Trindle's helper for steps behind the administrator's password.
@@ -526,6 +573,11 @@ fn reports_on() -> bool {
 /// Whether the desktop has the bottom bar: the person's own choice in Trindle's settings; anything but the bar's value is the ring.
 fn bar_chosen() -> bool {
     bar_in(&crate::common::files::read_env(&crate::common::files::trindle_conf()))
+}
+
+/// What the setting holds for the bar and for the ring, as Settings keeps it.
+fn style_value(bar: bool) -> &'static str {
+    if bar { crate::common::BAR } else { crate::common::RING }
 }
 
 fn bar_in(conf: &std::collections::BTreeMap<String, String>) -> bool {
@@ -602,6 +654,11 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
             trindle_common::wifi::power(true);
             WifiMsg::Seen(trindle_common::wifi::look())
         }),
+        Ask::Style(bar) => {
+            if crate::common::set_setting(crate::common::STYLE, style_value(bar)).is_ok() && !first {
+                spawn(&["trindle-ring", "--restyle"]);
+            }
+        }
         Ask::Say(words) => shown.announce(&words),
         Ask::Close => {
             if closed.replace(true) {
@@ -749,3 +806,6 @@ mod tests_reports;
 
 #[cfg(test)]
 mod tests_wifi;
+
+#[cfg(test)]
+mod tests_flow;

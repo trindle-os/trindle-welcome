@@ -59,3 +59,4 @@ welcome-store-left-hours =
 ## Where a download came from (src/store/origin.rs)
 
 # Credit under a package's page for the list its site was checked against.
+welcome-common-version = バージョン { $version }

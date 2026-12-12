@@ -679,3 +679,19 @@ welcome-wifi-wrong-password = Falsches Passwort. Erneut versuchen.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Verbindung mit { $name } nicht möglich.
+
+welcome-page-style = Ring oder Leiste
+welcome-sentence-style = Eines wählen; die Einstellungen ändern es später.
+welcome-style-ring = Ring
+welcome-style-ring-line = Apps in einem Kreis in der Bildschirmmitte.
+welcome-style-bar = Leiste
+welcome-style-bar-line = Apps in einer Leiste am unteren Bildschirmrand.
+welcome-connect-button = Verbinden
+welcome-offline-title = Nicht verbunden
+welcome-offline-line = Es gibt noch keinen Browser und keine anderen Apps. Mit dem Internet verbinden, dann in Apps installieren.
+welcome-app-image-viewer = Bildbetrachter
+welcome-app-document-viewer = Dokumentbetrachter
+welcome-app-video-player = Videoplayer
+welcome-wifi-failed-timed-out = { $name }: Zeitüberschreitung.
+welcome-wifi-failed-refused = { $name }: Router lehnt ab.
+welcome-wifi-failed-weak = { $name }: Signal zu schwach.

@@ -1,6 +1,6 @@
 //! The step asking to connect: the Wi-Fi networks near by, joined right there.
 
-use trindle_common::wifi::{signal_level, Joined, Net, Seen};
+use trindle_common::wifi::{signal_level, why, Joined, Net, Seen, Why};
 use zeroize::Zeroizing;
 
 use crate::toolkit::{t, theme};
@@ -46,7 +46,7 @@ pub(super) struct WifiStep {
     pub typing: Option<(String, Zeroizing<String>, bool)>,
     pub joining: Option<String>,
     /// The network that could not be joined, for a reason other than its password.
-    pub failed: Option<String>,
+    pub failed: Option<(String, Why)>,
     /// Moves on each time the password box opens, so it takes the keys.
     pub turn: u32,
 }
@@ -126,10 +126,7 @@ impl Welcome {
         match how {
             Joined::Yes => self.set_online(true),
             Joined::WrongPassword => self.ask_password(ssid, true),
-            Joined::Failed(why) => {
-                eprintln!("trindle-welcome: could not join a network: {why}");
-                self.wifi.failed = Some(ssid);
-            }
+            Joined::Failed(err) => self.wifi.failed = Some((ssid, why(&err))),
         }
     }
 
@@ -160,8 +157,14 @@ impl Welcome {
             return looking();
         }
         let mut list = vec![column(banded_list(seen.near.iter().map(|n| self.net_row(n)).collect())).gap(0.0)];
-        if let Some(ssid) = &self.wifi.failed {
-            list.push(label(t!("welcome-wifi-failed", name = ssid)).tone(Tone::Problem).width(Length::Fill));
+        if let Some((ssid, cause)) = &self.wifi.failed {
+            let said = match cause {
+                Why::Time => t!("welcome-wifi-failed-timed-out", name = ssid),
+                Why::Refused => t!("welcome-wifi-failed-refused", name = ssid),
+                Why::Weak => t!("welcome-wifi-failed-weak", name = ssid),
+                _ => t!("welcome-wifi-failed", name = ssid),
+            };
+            list.push(label(said).tone(Tone::Problem).width(Length::Fill));
         }
         scroll("welcome:wifi", column(list).gap(theme::sheet().gap)).height(Length::Fixed(self.list_room()))
     }
