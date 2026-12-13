@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.22
+
+- The version lies over the page in the bottom right corner, so no window is bigger for it.
+
 ## 0.2.21
 
 - Every window shows the Welcome's version in its bottom right corner, in every language.
