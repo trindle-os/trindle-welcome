@@ -3,6 +3,7 @@
 ## 0.2.27
 
 - The Next button keeps clear space from the version under it, on every page.
+- Enter joins the network once its password is typed, also after leaving the step and coming back. It no longer skips the connection or installs apps unless that button is chosen.
 
 ## 0.2.26
 

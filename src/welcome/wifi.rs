@@ -51,6 +51,14 @@ pub(super) struct WifiStep {
     pub turn: u32,
 }
 
+impl WifiStep {
+    /// Forgets the step, but not `turn`: the window gives a box the keyboard only for a higher
+    /// number than the last, so from 0 again the box would show without it.
+    pub(super) fn leave(&mut self) {
+        *self = WifiStep { turn: self.turn, ..WifiStep::default() };
+    }
+}
+
 /// The networks already listed keep their places, so a row does not move
 /// under the pointer; new ones follow, strongest first.
 fn keep_order(old: &[Net], near: &mut [Net]) {

@@ -17,6 +17,9 @@ pub(super) const PART_GAP: f32 = 16.0;
 /// The foot's height: a button's.
 const FOOT: f32 = 34.0;
 
+pub(super) const SKIP_KEY: &str = "skip";
+pub(super) const INSTALL_KEY: &str = "install";
+
 /// What the foot stands above the page's edge room, so its buttons are clear of the version under them.
 const FOOT_LIFT: f32 = 6.0;
 
@@ -412,7 +415,13 @@ impl Welcome {
             _ => "go-next-symbolic",
         };
         let blocked = installing && !self.online;
-        items.push(main_action(icon, words).on_press(Msg::Main).off(blocked).key("main").first());
+        let main = main_action(icon, words).on_press(Msg::Main).off(blocked);
+        // Skip and Install have keys of their own, so the keyboard does not pass to them from Next and an Enter press them unasked.
+        items.push(match self.main_act() {
+            MainAct::Skip => main.key(SKIP_KEY),
+            MainAct::Install => main.key(INSTALL_KEY),
+            _ => main.key("main").first(),
+        });
         column(vec![row(items).gap(theme::sheet().gap).height(Length::Fixed(FOOT)), space().height(Length::Fixed(FOOT_LIFT))]).gap(0.0)
     }
 

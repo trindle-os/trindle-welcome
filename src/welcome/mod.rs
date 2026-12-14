@@ -301,7 +301,7 @@ impl Welcome {
     /// Past the step asking to connect, because a connection came: on to the
     /// page it stood before, or, at the end of the tour, closed.
     fn leave_connect(&mut self) {
-        self.wifi = WifiStep::default();
+        self.wifi.leave();
         match self.connect_then.take() {
             Some(page) => {
                 self.connect = false;
@@ -323,7 +323,7 @@ impl Welcome {
     /// Skipping the connection ends the tour: it says there are no apps until
     /// the computer is connected and they are installed.
     fn skip_connect(&mut self) {
-        self.wifi = WifiStep::default();
+        self.wifi.leave();
         self.connect = false;
         self.ended = true;
         self.ask(Ask::Say(offline_spoken()));
@@ -388,6 +388,16 @@ impl Welcome {
         }
     }
 
+    /// What Enter does while no control has the keyboard: it joins with the password typed, and never
+    /// skips the connection or installs, which are for their own button.
+    fn enter(&self) -> Option<Msg> {
+        match self.main_act() {
+            MainAct::Skip => self.wifi.typing.is_some().then_some(Msg::Wifi(WifiMsg::Join)),
+            MainAct::Install => None,
+            _ => Some(Msg::Main),
+        }
+    }
+
     fn main(&mut self) {
         match self.main_act() {
             MainAct::Install => {
@@ -418,7 +428,7 @@ impl App for Welcome {
             Msg::Back if self.connect => {
                 self.connect = false;
                 self.connect_then = None;
-                self.wifi = WifiStep::default();
+                self.wifi.leave();
             }
             Msg::Back => self.go_to(self.page.saturating_sub(1)),
             Msg::Main => self.main(),
@@ -484,7 +494,7 @@ impl App for Welcome {
             Keysym::Escape => Some(Msg::Close),
             Keysym::Right | Keysym::Page_Down if !at.arrows => Some(Msg::Next),
             Keysym::Left | Keysym::Page_Up if !at.arrows => Some(Msg::Back),
-            Keysym::Return | Keysym::KP_Enter if !at.keys => Some(Msg::Main),
+            Keysym::Return | Keysym::KP_Enter if !at.keys => self.enter(),
             _ => None,
         }
     }
@@ -812,3 +822,6 @@ mod tests_flow;
 
 #[cfg(test)]
 mod tests_version;
+
+#[cfg(test)]
+mod tests_enter;
