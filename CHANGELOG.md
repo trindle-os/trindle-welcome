@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.25
+
+- Skipping the connection says what it takes to install apps, and no longer says there are none: the tour can be opened again with apps installed.
+- The crash report question names the card in Settings where the answer is changed: Problem reports.
+- A Wi-Fi network that could not be joined never takes a saved network with it.
+
 ## 0.2.24
 
 - The icon set chosen in Settings is followed on a computer without Flatpak.

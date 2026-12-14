@@ -154,7 +154,7 @@ welcome-plugins-none = دستیاب پلگ انز ایپس میں ہیں۔
 welcome-reports-question = مسئلہ پیش آنے پر رپورٹ بھیجیں تاکہ Trindle کو ٹھیک کرنے میں مدد ملے؟ رپورٹ ہمیشہ پہلے دکھائی جاتی ہے۔
 
 # Second note under the question about crash reports.
-welcome-reports-settings = سیٹنگز میں، کریش رپورٹس کے تحت بدلی جا سکتی ہے۔
+welcome-reports-settings = سیٹنگز میں، مسئلوں کی رپورٹس کے تحت بدلی جا سکتی ہے۔
 
 # The answer that turns crash reports off.
 welcome-reports-no = نہیں
@@ -690,7 +690,7 @@ welcome-style-bar = بار
 welcome-style-bar-line = ایپس اسکرین کے نیچے ایک بار میں۔
 welcome-connect-button = جڑیں
 welcome-offline-title = جڑا نہیں
-welcome-offline-line = ابھی کوئی براؤزر یا دوسری ایپس نہیں ہیں۔ انٹرنیٹ سے جڑیں، پھر ایپس سے انہیں انسٹال کریں۔
+welcome-offline-line = ایپس انسٹال کرنے کے لیے انٹرنیٹ سے جڑیں۔
 welcome-app-image-viewer = تصویر ویور
 welcome-app-document-viewer = دستاویز ویور
 welcome-app-video-player = ویڈیو پلیئر

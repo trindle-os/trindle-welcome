@@ -154,7 +154,7 @@ welcome-plugins-none = Kullanılabilir eklentiler Uygulamalar'da.
 welcome-reports-question = Bir sorun oluştuğunda, Trindle'ın düzeltilmesine yardım etmek için rapor gönderilsin mi? Rapor her zaman önce gösterilir.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Ayarlar'da, Çökme raporları bölümünden değiştirilebilir.
+welcome-reports-settings = Ayarlar'da, Sorun raporları bölümünden değiştirilebilir.
 
 # The answer that turns crash reports off.
 # SAFETY: needs a human review before it ships
@@ -693,7 +693,7 @@ welcome-style-bar = Çubuk
 welcome-style-bar-line = Uygulamalar ekranın altındaki bir çubukta.
 welcome-connect-button = Bağlan
 welcome-offline-title = Bağlı değil
-welcome-offline-line = Henüz tarayıcı ya da başka uygulama yok. İnternete bağlanın, sonra Uygulamalar'dan kurun.
+welcome-offline-line = Uygulama kurmak için internete bağlanın.
 welcome-app-image-viewer = Resim görüntüleyici
 welcome-app-document-viewer = Belge görüntüleyici
 welcome-app-video-player = Video oynatıcı

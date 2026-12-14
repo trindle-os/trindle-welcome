@@ -127,7 +127,7 @@ welcome-plugins-none = 使えるプラグインは「アプリ」にあります
 # The one question about crash reports.
 welcome-reports-question = 問題が発生したときにレポートを送り、Trindle の改善に役立てますか。レポートは送信前に必ず表示されます。
 # Second note under the question about crash reports.
-welcome-reports-settings = 「設定」の「クラッシュレポート」で変更できます。
+welcome-reports-settings = 「設定」の「問題の報告」で変更できます。
 # The answer that turns crash reports off.
 welcome-reports-no = いいえ
 # The answer that turns crash reports on.
@@ -535,7 +535,7 @@ welcome-style-bar = バー
 welcome-style-bar-line = アプリは画面下部のバーに並びます。
 welcome-connect-button = 接続
 welcome-offline-title = 未接続
-welcome-offline-line = ブラウザなどのアプリはまだありません。インターネットに接続し、アプリからインストールします。
+welcome-offline-line = アプリをインストールするには、インターネットに接続します。
 welcome-app-image-viewer = 画像ビューアー
 welcome-app-document-viewer = ドキュメントビューアー
 welcome-app-video-player = 動画プレーヤー

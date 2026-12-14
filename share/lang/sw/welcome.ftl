@@ -154,7 +154,7 @@ welcome-plugins-none = Programu jalizi zilizopo ziko kwenye Programu.
 welcome-reports-question = Tuma ripoti tatizo linapotokea, ili kusaidia kurekebisha Trindle? Ripoti huonyeshwa kwanza kila mara.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Hubadilishwa kwenye Mipangilio, chini ya Ripoti za hitilafu.
+welcome-reports-settings = Hubadilishwa kwenye Mipangilio, chini ya Ripoti za matatizo.
 
 # The answer that turns crash reports off.
 welcome-reports-no = Hapana
@@ -689,7 +689,7 @@ welcome-style-bar = Upau
 welcome-style-bar-line = Programu kwenye upau chini ya skrini.
 welcome-connect-button = Unganisha
 welcome-offline-title = Haijaunganishwa
-welcome-offline-line = Bado hakuna kivinjari wala programu nyingine. Unganisha na intaneti, kisha uzisakinishe kutoka Programu.
+welcome-offline-line = Ili kusakinisha programu, unganisha na intaneti.
 welcome-app-image-viewer = Kitazamaji picha
 welcome-app-document-viewer = Kitazamaji hati
 welcome-app-video-player = Kicheza video

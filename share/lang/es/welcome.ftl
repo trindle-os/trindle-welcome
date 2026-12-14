@@ -154,7 +154,7 @@ welcome-plugins-none = Los complementos disponibles están en Aplicaciones.
 welcome-reports-question = ¿Enviar un informe cuando se produzca un problema, para ayudar a corregir Trindle? El informe se muestra siempre antes.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Se puede cambiar en Ajustes, en Informes de fallos.
+welcome-reports-settings = Se puede cambiar en Ajustes, en Informes de problemas.
 
 # The answer that turns crash reports off.
 # SAFETY: needs a human review before it ships
@@ -694,7 +694,7 @@ welcome-style-bar = Barra
 welcome-style-bar-line = Aplicaciones en una barra en la parte inferior de la pantalla.
 welcome-connect-button = Conectar
 welcome-offline-title = Sin conexión
-welcome-offline-line = Aún no hay navegador ni otras aplicaciones. Conéctate a internet e instálalas desde Aplicaciones.
+welcome-offline-line = Para instalar aplicaciones, conéctate a internet.
 welcome-app-image-viewer = Visor de imágenes
 welcome-app-document-viewer = Visor de documentos
 welcome-app-video-player = Reproductor de vídeo

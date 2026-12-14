@@ -154,7 +154,7 @@ welcome-plugins-none = उपलब्ध प्लगइन Apps में ह�
 welcome-reports-question = समस्या होने पर रिपोर्ट भेजें, ताकि Trindle को सुधारने में मदद मिले? रिपोर्ट हमेशा पहले दिखाई जाती है।
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Settings में, Crash reports के तहत बदला जा सकता है।
+welcome-reports-settings = Settings में, समस्या की रिपोर्ट के तहत बदला जा सकता है।
 
 # The answer that turns crash reports off.
 welcome-reports-no = नहीं
@@ -693,7 +693,7 @@ welcome-style-bar = बार
 welcome-style-bar-line = ऐप स्क्रीन के नीचे एक बार में।
 welcome-connect-button = कनेक्ट करें
 welcome-offline-title = कनेक्ट नहीं
-welcome-offline-line = अभी कोई ब्राउज़र या दूसरे ऐप नहीं हैं। इंटरनेट से जुड़ें, फिर Apps से उन्हें इंस्टॉल करें।
+welcome-offline-line = ऐप इंस्टॉल करने के लिए इंटरनेट से जुड़ें।
 welcome-app-image-viewer = इमेज व्यूअर
 welcome-app-document-viewer = डॉक्युमेंट व्यूअर
 welcome-app-video-player = वीडियो प्लेयर

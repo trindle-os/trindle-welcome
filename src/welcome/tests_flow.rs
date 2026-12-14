@@ -77,8 +77,9 @@ fn an_apps_page_with_no_connection_has_a_connect_button_that_opens_the_connect_p
 }
 
 #[test]
-fn skipping_the_connection_ends_the_welcome_and_says_there_is_no_browser() {
+fn skipping_the_connection_ends_the_welcome_and_says_nothing_of_which_apps_there_are() {
     let mut w = offline();
+    w.installed = ["org.mozilla.firefox".to_string()].into_iter().collect();
     let apps = at(Page::Apps);
     w.go_to(apps - 1);
     w.go_to(apps);
@@ -86,7 +87,8 @@ fn skipping_the_connection_ends_the_welcome_and_says_there_is_no_browser() {
     assert!(!w.connect && w.page != apps, "no apps are shown without a connection");
     assert!(!w.asked.contains(&Ask::Close), "the end is read before it closes");
     let words = said(&w);
-    assert!(words.contains("no browser"), "{words}");
+    assert!(words.contains("To install apps, connect to the internet"), "{words}");
+    assert!(!words.contains("There is no") && !words.contains("yet"), "the tour opened again has apps installed: {words}");
     assert_eq!(w.main_words(), "Close");
     w.update(Msg::Back);
     assert!(w.connect, "back is the connect page");

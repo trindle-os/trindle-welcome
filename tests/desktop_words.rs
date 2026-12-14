@@ -3,10 +3,10 @@
 use std::path::Path;
 
 /// Phrases that never belong in the English, found as whole words, whatever the case.
-const BANNED: [&str; 29] = [
+const BANNED: [&str; 30] = [
     "room for", "make room", "making room", "no room", "has room", "have room", "much work", "for good", "gave up", "gives up",
     "let go", "in a moment", "left it where", "stay where", "stays as it is", "where should they go",
-    "just now", "very welcome", "strangers", "wouldn't install", "wants to", "waits there", "router refused", "good to know", "done for now", "ask me", "the trash", "trash", "yes, ask",
+    "just now", "very welcome", "strangers", "wouldn't install", "wants to", "waits there", "router refused", "good to know", "done for now", "ask me", "the trash", "trash", "yes, ask", "under crash reports",
 ];
 
 /// Messages that may hold a banned phrase: (key, phrase, why). None yet.

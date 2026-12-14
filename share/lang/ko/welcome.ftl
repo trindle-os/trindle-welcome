@@ -127,7 +127,7 @@ welcome-plugins-none = 사용 가능한 플러그인은 앱에 있어요.
 # The one question about crash reports.
 welcome-reports-question = 문제가 발생하면 Trindle를 개선하는 데 도움이 되도록 보고서를 보낼까요? 보고서는 항상 먼저 표시됩니다.
 # Second note under the question about crash reports.
-welcome-reports-settings = 설정의 충돌 보고서에서 바꿀 수 있어요.
+welcome-reports-settings = 설정의 문제 보고서에서 바꿀 수 있어요.
 # The answer that turns crash reports off.
 welcome-reports-no = 아니요
 # The answer that turns crash reports on.
@@ -535,7 +535,7 @@ welcome-style-bar = 바
 welcome-style-bar-line = 앱이 화면 아래 바에 놓여요.
 welcome-connect-button = 연결
 welcome-offline-title = 연결 안 됨
-welcome-offline-line = 브라우저나 다른 앱이 아직 없어요. 인터넷에 연결한 뒤 앱에서 설치하세요.
+welcome-offline-line = 앱을 설치하려면 인터넷에 연결하세요.
 welcome-app-image-viewer = 이미지 뷰어
 welcome-app-document-viewer = 문서 뷰어
 welcome-app-video-player = 동영상 플레이어

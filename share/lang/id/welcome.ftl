@@ -152,7 +152,7 @@ welcome-plugins-none = Plugin yang tersedia ada di Aplikasi.
 welcome-reports-question = Kirim laporan saat terjadi masalah, untuk membantu memperbaiki Trindle? Laporan selalu ditampilkan lebih dahulu.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Dapat diubah di Pengaturan, di bawah Laporan kerusakan.
+welcome-reports-settings = Dapat diubah di Pengaturan, di bawah Laporan masalah.
 
 # The answer that turns crash reports off.
 # SAFETY: needs a human review before it ships
@@ -690,7 +690,7 @@ welcome-style-bar = Bilah
 welcome-style-bar-line = Aplikasi dalam bilah di bagian bawah layar.
 welcome-connect-button = Hubungkan
 welcome-offline-title = Tidak terhubung
-welcome-offline-line = Belum ada peramban atau aplikasi lain. Sambungkan ke internet, lalu pasang dari Aplikasi.
+welcome-offline-line = Untuk memasang aplikasi, sambungkan ke internet.
 welcome-app-image-viewer = Penampil gambar
 welcome-app-document-viewer = Penampil dokumen
 welcome-app-video-player = Pemutar video

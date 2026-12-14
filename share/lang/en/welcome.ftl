@@ -127,7 +127,7 @@ welcome-plugins-none = Available plugins are in Apps.
 # The one question about crash reports.
 welcome-reports-question = Send a report when a problem occurs, to help fix Trindle? The report is always shown first.
 # Second note under the question about crash reports.
-welcome-reports-settings = Changeable in Settings, under Crash reports.
+welcome-reports-settings = Changeable in Settings, under Problem reports.
 # The answer that turns crash reports off.
 welcome-reports-no = No
 # The answer that turns crash reports on.
@@ -545,7 +545,7 @@ welcome-connect-button = Connect
 # Title of the end shown when the connection was skipped.
 welcome-offline-title = Not connected
 # The one line under that title.
-welcome-offline-line = There is no browser or other apps yet. Connect to the internet, then install them from Apps.
+welcome-offline-line = To install apps, connect to the internet.
 
 # Names of apps whose own names say nothing of what they do.
 welcome-app-image-viewer = Image viewer

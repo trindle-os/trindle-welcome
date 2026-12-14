@@ -154,7 +154,7 @@ welcome-plugins-none = Les modules disponibles se trouvent dans Apps.
 welcome-reports-question = Envoyer un rapport quand un problème survient, pour aider à corriger Trindle ? Le rapport est toujours montré d'abord.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Modifiable dans Réglages, sous Rapports de plantage.
+welcome-reports-settings = Modifiable dans Réglages, sous Rapports de problème.
 
 # SAFETY: needs a human review before it ships
 # The answer that turns crash reports off.
@@ -693,7 +693,7 @@ welcome-style-bar = Barre
 welcome-style-bar-line = Les applis dans une barre en bas de l'écran.
 welcome-connect-button = Connecter
 welcome-offline-title = Non connecté
-welcome-offline-line = Il n'y a pas encore de navigateur ni d'autres applis. Connectez-vous à Internet, puis installez-les depuis Apps.
+welcome-offline-line = Pour installer des applis, connectez-vous à Internet.
 welcome-app-image-viewer = Visionneuse d'images
 welcome-app-document-viewer = Visionneuse de documents
 welcome-app-video-player = Lecteur vidéo

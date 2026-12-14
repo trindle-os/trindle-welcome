@@ -157,7 +157,7 @@ welcome-plugins-none = Доступные плагины есть в «Прил�
 welcome-reports-question = Отправлять отчёт при возникновении проблемы, чтобы помочь исправить Trindle? Отчёт всегда показывается первым.
 
 # Second note under the question about crash reports.
-welcome-reports-settings = Меняется в «Настройках», в разделе «Отчёты о сбоях».
+welcome-reports-settings = Меняется в «Настройках», в разделе «Отчёты о проблемах».
 
 # The answer that turns crash reports off.
 # SAFETY: needs a human review before it ships
@@ -698,7 +698,7 @@ welcome-style-bar = Панель
 welcome-style-bar-line = Приложения на панели внизу экрана.
 welcome-connect-button = Подключить
 welcome-offline-title = Нет подключения
-welcome-offline-line = Браузера и других приложений пока нет. Подключитесь к интернету и установите их в «Приложениях».
+welcome-offline-line = Чтобы установить приложения, подключитесь к интернету.
 welcome-app-image-viewer = Просмотр изображений
 welcome-app-document-viewer = Просмотр документов
 welcome-app-video-player = Видеоплеер

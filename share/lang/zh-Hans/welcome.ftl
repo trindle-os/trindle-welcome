@@ -152,7 +152,7 @@ welcome-plugins-none = 可用的插件在“应用”中。
 welcome-reports-question = 出现问题时发送报告，帮助改进 Trindle？报告内容总会先显示。
 
 # Second note under the question about crash reports.
-welcome-reports-settings = 可在“设置”的“崩溃报告”中更改。
+welcome-reports-settings = 可在“设置”的“问题报告”中更改。
 
 # The answer that turns crash reports off.
 welcome-reports-no = 否
@@ -688,7 +688,7 @@ welcome-style-bar = 任务栏
 welcome-style-bar-line = 应用在屏幕底部的任务栏中。
 welcome-connect-button = 连接
 welcome-offline-title = 未连接
-welcome-offline-line = 还没有浏览器或其他应用。连接互联网，然后在“应用”中安装。
+welcome-offline-line = 要安装应用，请连接互联网。
 welcome-app-image-viewer = 图片查看器
 welcome-app-document-viewer = 文档查看器
 welcome-app-video-player = 视频播放器
