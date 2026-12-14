@@ -21,7 +21,7 @@ zeroize = "1.9"
 trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "eb69081d8d793ce1c536d973d36374938325045a" }
 
 [dev-dependencies]
-trindle-help = { git = "https://github.com/trindle-os/trindle-help", rev = "fbb473629cc133fa3928177a5542501b902e80c4" }
+trindle-help = { git = "https://github.com/trindle-os/trindle-help", rev = "c14cc4fb7d08ef74c0286c8e9f3fa0cece99ed4f" }
 trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "eb69081d8d793ce1c536d973d36374938325045a", features = ["testing"] }
 
 [profile.release]

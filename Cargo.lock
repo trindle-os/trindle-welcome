@@ -1450,8 +1450,8 @@ dependencies = [
 
 [[package]]
 name = "trindle-help"
-version = "0.9.1-beta.5.2"
-source = "git+https://github.com/trindle-os/trindle-help?rev=fbb473629cc133fa3928177a5542501b902e80c4#fbb473629cc133fa3928177a5542501b902e80c4"
+version = "0.9.1-beta.5.3"
+source = "git+https://github.com/trindle-os/trindle-help?rev=c14cc4fb7d08ef74c0286c8e9f3fa0cece99ed4f#c14cc4fb7d08ef74c0286c8e9f3fa0cece99ed4f"
 dependencies = [
  "image",
  "libc",
