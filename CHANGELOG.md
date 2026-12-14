@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.24
+
+- The icon set chosen in Settings is followed on a computer without Flatpak.
+
 ## 0.2.23
 
 - The words on screen follow the usual desktop terms, in every language.
