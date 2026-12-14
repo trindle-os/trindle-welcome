@@ -264,6 +264,27 @@ fn a_failed_install_can_be_tried_again_with_the_same_apps() {
     assert!(w.installing());
 }
 
+/// No picture is one of those taken before beta 5, which had old names, an old look or a laptop's name in them.
+#[test]
+fn no_picture_is_from_before_beta_5() {
+    const OLD: [u64; 9] = [
+        0x658cd2324b76520c,
+        0x294bf05870988eb1,
+        0xfae66077ca9490b1,
+        0x06d345f403cb3ce5,
+        0x9f2836c774388910,
+        0xf6ffbc8b5a6ac5b3,
+        0x0347e6ecfa3a77c5,
+        0x4911a028836fa17a,
+        0xebb666b0aa15ff74,
+    ];
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("share/pictures");
+    for entry in std::fs::read_dir(dir).unwrap().flatten() {
+        let sum = std::fs::read(entry.path()).unwrap().iter().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(*b)).wrapping_mul(0x100_0000_01b3));
+        assert!(!OLD.contains(&sum), "{:?} is an old picture", entry.file_name());
+    }
+}
+
 /// Every big picture tells the screen reader what it shows.
 #[test]
 fn every_picture_has_words() {

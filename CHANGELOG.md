@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.26
+
+- The pictures show Folders, Apps, Settings and the report window as they look now.
+
 ## 0.2.25
 
 - Skipping the connection says what it takes to install apps, and no longer says there are none: the tour can be opened again with apps installed.

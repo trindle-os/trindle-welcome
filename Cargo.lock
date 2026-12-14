@@ -1450,8 +1450,8 @@ dependencies = [
 
 [[package]]
 name = "trindle-help"
-version = "0.9.1-beta.5.5"
-source = "git+https://github.com/trindle-os/trindle-help?rev=66247d732126e5f9c7b5b7cc12dc327ac15634ab#66247d732126e5f9c7b5b7cc12dc327ac15634ab"
+version = "0.9.1-beta.5.6"
+source = "git+https://github.com/trindle-os/trindle-help?rev=db15a413621927871092ed5ab6a44d65167f4e4b#db15a413621927871092ed5ab6a44d65167f4e4b"
 dependencies = [
  "image",
  "libc",
@@ -1496,7 +1496,7 @@ dependencies = [
 
 [[package]]
 name = "trindle-welcome"
-version = "0.2.25"
+version = "0.2.26"
 dependencies = [
  "flate2",
  "image",

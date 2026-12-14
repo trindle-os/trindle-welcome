@@ -146,19 +146,19 @@ fn open_points(clicks: u8) -> Vec<Point> {
 /// Files and folders, as any Linux desktop has them, marked on Folders.
 fn files_points() -> Vec<Point> {
     vec![
-        marked(0.48, 0.345, "go-home-symbolic", t!("welcome-files-home"), t!("welcome-files-home-line")),
-        marked(0.945, 0.145, "view-reveal-symbolic", t!("welcome-files-hidden"), t!("welcome-files-hidden-line")),
-        marked(0.21, 0.36, "drive-removable-media-symbolic", t!("welcome-files-drives"), t!("welcome-files-drives-line")),
-        marked(0.18, 0.435, "user-trash-symbolic", t!("welcome-files-trash"), t!("welcome-files-trash-line")),
+        marked(0.25, 0.079, "go-home-symbolic", t!("welcome-files-home"), t!("welcome-files-home-line")),
+        marked(0.90, 0.135, "view-reveal-symbolic", t!("welcome-files-hidden"), t!("welcome-files-hidden-line")),
+        marked(0.115, 0.634, "drive-removable-media-symbolic", t!("welcome-files-drives"), t!("welcome-files-drives-line")),
+        marked(0.085, 0.268, "user-trash-symbolic", t!("welcome-files-trash"), t!("welcome-files-trash-line")),
     ]
 }
 
 /// Where software comes from on Linux, marked on Apps.
 fn software_points() -> Vec<Point> {
     vec![
-        marked(0.56, 0.052, "system-search-symbolic", t!("welcome-software-search"), t!("welcome-software-search-line")),
-        marked(0.797, 0.482, "list-add-symbolic", t!("welcome-software-install"), t!("welcome-software-install-line")),
-        marked(0.197, 0.2125, "software-update-available-symbolic", t!("welcome-software-updates"), t!("welcome-software-updates-line")),
+        marked(0.56, 0.05, "system-search-symbolic", t!("welcome-software-search"), t!("welcome-software-search-line")),
+        marked(0.775, 0.521, "list-add-symbolic", t!("welcome-software-install"), t!("welcome-software-install-line")),
+        marked(0.175, 0.191, "software-update-available-symbolic", t!("welcome-software-updates"), t!("welcome-software-updates-line")),
         plain("package-x-generic-symbolic", t!("welcome-software-exe"), t!("welcome-software-exe-line")),
     ]
 }
@@ -219,9 +219,9 @@ fn marks_points() -> Vec<Point> {
 /// Snapshots, marked on Settings' Snapshots page.
 fn snapshot_points() -> Vec<Point> {
     vec![
-        marked(0.03, 0.30, "document-revert-symbolic", t!("welcome-snap-taken"), t!("welcome-snap-taken-line")),
-        marked(0.30, 0.40, "edit-undo-symbolic", t!("welcome-snap-back"), t!("welcome-snap-back-line")),
-        marked(0.905, 0.27, "camera-photo-symbolic", t!("welcome-snap-take"), t!("welcome-snap-take-line")),
+        marked(0.012, 0.319, "document-revert-symbolic", t!("welcome-snap-taken"), t!("welcome-snap-taken-line")),
+        marked(0.27, 0.339, "edit-undo-symbolic", t!("welcome-snap-back"), t!("welcome-snap-back-line")),
+        marked(0.325, 0.837, "camera-photo-symbolic", t!("welcome-snap-take"), t!("welcome-snap-take-line")),
         plain("system-reboot-symbolic", t!("welcome-snap-boot"), t!("welcome-snap-boot-line")),
     ]
 }
