@@ -809,3 +809,6 @@ mod tests_wifi;
 
 #[cfg(test)]
 mod tests_flow;
+
+#[cfg(test)]
+mod tests_version;

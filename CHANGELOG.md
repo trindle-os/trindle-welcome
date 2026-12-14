@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.27
+
+- The Next button keeps clear space from the version under it, on every page.
+
 ## 0.2.26
 
 - The pictures show Folders, Apps, Settings and the report window as they look now.

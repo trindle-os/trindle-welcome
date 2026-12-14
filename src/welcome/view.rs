@@ -17,6 +17,9 @@ pub(super) const PART_GAP: f32 = 16.0;
 /// The foot's height: a button's.
 const FOOT: f32 = 34.0;
 
+/// What the foot stands above the page's edge room, so its buttons are clear of the version under them.
+const FOOT_LIFT: f32 = 6.0;
+
 /// The room between the parts of an app's row, a round button's width, and
 /// the least room a name is given before its icon makes way.
 const ROW_GAP: f32 = 8.0;
@@ -125,7 +128,7 @@ impl Welcome {
     /// The room between the page's top words and its foot, in points; the
     /// top words are given the sheet's room though a sentence takes less.
     pub(super) fn body_height(&self) -> f32 {
-        self.size.1 - 2.0 * theme::sheet().page_padding - theme::welcome().header - 2.0 * PART_GAP - FOOT
+        self.size.1 - 2.0 * theme::sheet().page_padding - theme::welcome().header - 2.0 * PART_GAP - FOOT - FOOT_LIFT
     }
 
     /// How wide the card beside a page's picture is, in whole fours of points.
@@ -264,7 +267,7 @@ impl Welcome {
         key.extend(Kind::ALL.into_iter().map(|kind| {
             row(vec![drawing(SWATCH, "", move |c, p| pictures::swatch(c, p, kind)), label(kind.spoken(&[])).width(Length::Fill)]).gap(12.0)
         }));
-        self.pair(shown, points(said, vec![column(key).gap(8.0)]))
+        self.pair(shown, points(said, vec![column(key).gap(6.0)]))
     }
 
     /// Crash reports: the report window, what a report never holds, and the
@@ -410,7 +413,7 @@ impl Welcome {
         };
         let blocked = installing && !self.online;
         items.push(main_action(icon, words).on_press(Msg::Main).off(blocked).key("main").first());
-        row(items).gap(theme::sheet().gap).height(Length::Fixed(FOOT))
+        column(vec![row(items).gap(theme::sheet().gap).height(Length::Fixed(FOOT)), space().height(Length::Fixed(FOOT_LIFT))]).gap(0.0)
     }
 
     /// How the install is going, in the foot, where it shows on every page.
