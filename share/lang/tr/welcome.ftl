@@ -22,7 +22,7 @@ welcome-page-plugins = Eklentiler daha fazlasını ekler
 welcome-page-reports = Trindle'ın düzeltilmesine yardım edin
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Bilmeye değer
+welcome-page-know = Yararlı bilgiler
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Gereken her şey, halka denen tek bir dairede.
@@ -162,7 +162,7 @@ welcome-reports-no = Hayır
 
 # The answer that turns crash reports on.
 # SAFETY: needs a human review before it ships
-welcome-reports-yes = Evet, bana sor
+welcome-reports-yes = Evet, önce incele
 
 # Name the screen reader gives to the choice between the two answers.
 # SAFETY: needs a human review before it ships
@@ -439,7 +439,7 @@ welcome-ring-type-line-bar = Menü, eşleşen uygulamalara daralır. Enter ilkin
 welcome-files-trash = Çöp Kutusu
 
 # Line under it.
-welcome-files-trash-line = Silinen bir dosya, çöp kutusu boşaltılana kadar orada bekler.
+welcome-files-trash-line = Silinen bir dosya, çöp kutusu boşaltılana kadar orada tutulur.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Herhangi bir uygulamayı arayın
@@ -463,7 +463,7 @@ welcome-admin-care-line = Parolayı yalnızca bizzat istenen bir değişiklik i�
 welcome-admin-sample-title = Yönetici parolası
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Uygulamalar, bilgisayardaki herkes için bir program kurmak istiyor.
+welcome-admin-sample-message = Bilgisayardaki herkes için bir program kurmak üzere kimlik doğrulama gerekir.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = İzin vermek için parolayı yazın.
@@ -517,7 +517,7 @@ welcome-words-sheet-start = Başla
 welcome-words-sheet-install = Hepsini al
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = Şimdilik bu kadar
+welcome-words-sheet-close = Bitir
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Açık halka. Uygulamalar çevrede, hızlı anahtarlar ve saat ortada, tüm uygulamalar düğmesi altta. Numaralar her bölümü gösterir.
@@ -601,7 +601,7 @@ welcome-page-firewall = Güvenlik duvarı
 welcome-sentence-firewall = Diğer bilgisayarların bağlanıp bağlanamayacağını seçin.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Yabancıları dışarıda tutar
+welcome-firewall-on = Gelen bağlantıları engeller
 
 # Line under it.
 welcome-firewall-on-line = Ağdaki diğer aygıtlar, bilgisayar önce onlara bağlanmadıkça ona ulaşamaz. Gezinme, güncellemeler ve yazıcılar yine çalışır.

@@ -7,6 +7,8 @@ pub mod in_use;
 pub mod reports;
 pub mod run;
 pub mod ui;
+#[cfg(test)]
+pub mod test_home;
 
 /// The setting that says whether the desktop has the ring or the bottom bar, and the value that means the bar.
 pub const STYLE: &str = "ring_style";

@@ -22,7 +22,7 @@ welcome-page-plugins = Programu jalizi huongeza zaidi
 welcome-page-reports = Saidia kurekebisha Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Vizuri kujua
+welcome-page-know = Taarifa muhimu
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Kila kitu kinachohitajika kiko katika mduara mmoja, unaoitwa duara.
@@ -94,7 +94,7 @@ welcome-installed-bar =
 welcome-failed = Trindle haikuweza kusakinisha programu. { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak haikukubali kuzisakinisha.
+welcome-flatpak-refused = Flatpak haikuzisakinisha.
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = Zilizochaguliwa: { $names }.
@@ -160,7 +160,7 @@ welcome-reports-settings = Hubadilishwa kwenye Mipangilio, chini ya Ripoti za hi
 welcome-reports-no = Hapana
 
 # The answer that turns crash reports on.
-welcome-reports-yes = Ndiyo, niulize
+welcome-reports-yes = Ndiyo, kagua kwanza
 
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = Tuma ripoti tatizo linapotokea
@@ -436,7 +436,7 @@ welcome-ring-type-line-bar = Menyu hupunguka hadi programu zinazolingana. Enter 
 welcome-files-trash = Tupio
 
 # Line under it.
-welcome-files-trash-line = Faili iliyofutwa husubiri hapo hadi pipa la taka lifutwe.
+welcome-files-trash-line = Faili iliyofutwa huhifadhiwa hapo hadi pipa la taka lifutwe.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Tafuta programu yoyote
@@ -460,7 +460,7 @@ welcome-admin-care-line = Liandike tu kwa mabadiliko yaliyoombwa binafsi, kamwe 
 welcome-admin-sample-title = Nenosiri la msimamizi
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Programu inataka kusakinisha programu kwa ajili ya kila mtu kwenye kompyuta.
+welcome-admin-sample-message = Uthibitishaji unahitajika ili kusakinisha programu kwa kila mtumiaji wa kompyuta.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Andika nenosiri ili kuruhusu.
@@ -514,7 +514,7 @@ welcome-words-sheet-start = Anza
 welcome-words-sheet-install = Zipate zote
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = Basi kwa sasa
+welcome-words-sheet-close = Maliza
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Duara likiwa wazi. Programu ziko kuzunguka nje, swichi za haraka na saa ziko katikati, na kitufe cha programu zote kiko chini. Nambari zinaonyesha kila sehemu.
@@ -598,7 +598,7 @@ welcome-page-firewall = Ngome ya moto
 welcome-sentence-firewall = Chagua kama kompyuta nyingine zinaweza kuunganishwa.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Huwazuia wageni
+welcome-firewall-on = Huzuia miunganisho inayoingia
 
 # Line under it.
 welcome-firewall-on-line = Vifaa vingine kwenye mtandao haviwezi kufikia kompyuta isipokuwa yenyewe iliwasiliana navyo kwanza. Kuvinjari, masasisho na vichapishi bado hufanya kazi.

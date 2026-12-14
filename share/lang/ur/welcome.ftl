@@ -22,7 +22,7 @@ welcome-page-plugins = پلگ انز مزید کام کرتے ہیں
 welcome-page-reports = Trindle ٹھیک کرنے میں مدد کریں
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = جاننے کی باتیں
+welcome-page-know = مفید معلومات
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = ضرورت کی ہر چیز ایک دائرے میں ہے، جسے حلقہ کہتے ہیں۔
@@ -160,7 +160,7 @@ welcome-reports-settings = سیٹنگز میں، کریش رپورٹس کے تح
 welcome-reports-no = نہیں
 
 # The answer that turns crash reports on.
-welcome-reports-yes = ہاں، مجھ سے پوچھیں
+welcome-reports-yes = ہاں، پہلے جائزہ لیں
 
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = مسئلہ پیش آنے پر رپورٹ بھیجیں
@@ -460,7 +460,7 @@ welcome-admin-care-line = اسے صرف ذاتی طور پر مانگی گئی �
 welcome-admin-sample-title = منتظم کا پاس ورڈ
 
 # What the made-up password window asks.
-welcome-admin-sample-message = ایپس اس کمپیوٹر کے سب لوگوں کے لیے ایک پروگرام انسٹال کرنا چاہتی ہے۔
+welcome-admin-sample-message = کمپیوٹر کے تمام صارفین کے لیے پروگرام انسٹال کرنے کے لیے تصدیق درکار ہے۔
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = اجازت دینے کے لیے پاس ورڈ لکھیں۔
@@ -514,7 +514,7 @@ welcome-words-sheet-start = شروع
 welcome-words-sheet-install = سب لے لیں
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = ابھی کے لیے ہو گیا
+welcome-words-sheet-close = ختم کریں
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = کھلا ہوا حلقہ۔ ایپس باہر کی طرف ہیں، فوری سوئچ اور وقت بیچ میں ہیں، اور ہر ایپ کا بٹن نیچے ہے۔ نمبر ہر حصے کی نشاندہی کرتے ہیں۔
@@ -598,7 +598,7 @@ welcome-page-firewall = فائر وال
 welcome-sentence-firewall = چنیں کہ دوسرے کمپیوٹر جڑ سکتے ہیں یا نہیں۔
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = اجنبیوں کو باہر رکھتا ہے
+welcome-firewall-on = آنے والے کنکشن روکتا ہے
 
 # Line under it.
 welcome-firewall-on-line = نیٹ ورک پر دوسرے آلات کمپیوٹر تک نہیں پہنچ سکتے، جب تک اس نے پہلے ان سے رابطہ نہ کیا ہو۔ براؤزنگ، اپ ڈیٹس اور پرنٹر پھر بھی چلتے ہیں۔

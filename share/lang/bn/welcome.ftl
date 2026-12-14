@@ -21,7 +21,7 @@ welcome-page-plugins = প্লাগইন আরও যোগ করে
 welcome-page-reports = Trindle ঠিক করতে সাহায্য করুন
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = জেনে রাখা ভালো
+welcome-page-know = দরকারি তথ্য
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = যা দরকার সব একটি বৃত্তে আছে, যার নাম রিং।
@@ -93,7 +93,7 @@ welcome-installed-bar =
 welcome-failed = Trindle অ্যাপ ইনস্টল করতে পারেনি। { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak সেগুলো ইনস্টল করতে চায়নি।
+welcome-flatpak-refused = Flatpak সেগুলো ইনস্টল করেনি।
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = বেছে নেওয়া: { $names }।
@@ -159,7 +159,7 @@ welcome-reports-settings = সেটিংসের ক্র্যাশ রি
 welcome-reports-no = না
 
 # The answer that turns crash reports on.
-welcome-reports-yes = হ্যাঁ, আমাকে জিজ্ঞেস করুন
+welcome-reports-yes = হ্যাঁ, আগে পর্যালোচনা
 
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = সমস্যা হলে রিপোর্ট পাঠান
@@ -459,7 +459,7 @@ welcome-admin-care-line = পরিবর্তনটি নিজে চাই�
 welcome-admin-sample-title = প্রশাসকের পাসওয়ার্ড
 
 # What the made-up password window asks.
-welcome-admin-sample-message = অ্যাপস এই কম্পিউটারের সবার জন্য একটি প্রোগ্রাম ইনস্টল করতে চায়।
+welcome-admin-sample-message = কম্পিউটারের সব ব্যবহারকারীর জন্য একটি প্রোগ্রাম ইনস্টল করতে প্রমাণীকরণ প্রয়োজন।
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = অনুমতি দিতে পাসওয়ার্ড লিখুন।
@@ -513,7 +513,7 @@ welcome-words-sheet-start = শুরু
 welcome-words-sheet-install = সব নিয়ে নিন
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = আপাতত শেষ
+welcome-words-sheet-close = সমাপ্ত
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = খোলা রিং। বাইরের দিকে অ্যাপ, মাঝখানে দ্রুত সুইচ ও সময়, আর নিচে সব অ্যাপের বোতাম। সংখ্যা দিয়ে প্রতিটি অংশ চিহ্নিত।
@@ -597,7 +597,7 @@ welcome-page-firewall = ফায়ারওয়াল
 welcome-sentence-firewall = অন্য কম্পিউটার যুক্ত হতে পারবে কিনা তা ঠিক করুন।
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = অচেনাদের বাইরে রাখে
+welcome-firewall-on = ইনকামিং সংযোগ বন্ধ করে
 
 # Line under it.
 welcome-firewall-on-line = কম্পিউটার আগে যোগাযোগ না করলে নেটওয়ার্কের অন্য ডিভাইস তাতে পৌঁছাতে পারে না। ব্রাউজ করা, আপডেট ও প্রিন্টার তবু চলে।

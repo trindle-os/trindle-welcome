@@ -22,7 +22,7 @@ welcome-page-plugins = الإضافات تضيف المزيد
 welcome-page-reports = ساعد في إصلاح Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = من الجيد أن تعرف
+welcome-page-know = معلومات مفيدة
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = كل ما يلزم موجود في دائرة واحدة تسمى الحلقة.
@@ -103,7 +103,7 @@ welcome-installed-bar =
 welcome-failed = تعذّر على Trindle تثبيت التطبيقات. { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = لم يقبل Flatpak تثبيتها.
+welcome-flatpak-refused = لم يثبّتها Flatpak.
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = المختار: { $names }.
@@ -171,7 +171,7 @@ welcome-reports-no = لا
 
 # SAFETY: needs a human review before it ships
 # The answer that turns crash reports on.
-welcome-reports-yes = نعم، اسألني
+welcome-reports-yes = نعم، المراجعة أولاً
 
 # SAFETY: needs a human review before it ships
 # Name the screen reader gives to the choice between the two answers.
@@ -473,7 +473,7 @@ welcome-admin-care-line = تُكتب فقط لتغيير طُلب شخصيًا،
 welcome-admin-sample-title = كلمة مرور المسؤول
 
 # What the made-up password window asks.
-welcome-admin-sample-message = يريد Apps تثبيت برنامج لكل من يستخدم الحاسوب.
+welcome-admin-sample-message = يلزم التحقق من الهوية لتثبيت برنامج لكل من يستخدم الحاسوب.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = اكتب كلمة المرور للسماح بذلك.
@@ -527,7 +527,7 @@ welcome-words-sheet-start = ابدأ
 welcome-words-sheet-install = ثبّتها كلها
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = تم الآن
+welcome-words-sheet-close = إنهاء
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = الحلقة مفتوحة: التطبيقات حولها من الخارج، والمفاتيح السريعة والوقت في الوسط، وزر كل التطبيقات في الأسفل. تشير الأرقام إلى كل جزء.
@@ -611,7 +611,7 @@ welcome-page-firewall = جدار الحماية
 welcome-sentence-firewall = اختر هل يمكن للحواسيب الأخرى الاتصال.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = يُبقي الغرباء خارجًا
+welcome-firewall-on = يحظر الاتصالات الواردة
 
 # Line under it.
 welcome-firewall-on-line = لا تصل الأجهزة الأخرى على الشبكة إلى الحاسوب ما لم يتصل بها أولًا. يبقى التصفح والتحديثات والطابعات تعمل.

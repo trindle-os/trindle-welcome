@@ -22,7 +22,7 @@ welcome-page-plugins = Les modules ajoutent plus
 welcome-page-reports = Aidez à corriger Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Bon à savoir
+welcome-page-know = Informations utiles
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Tout le nécessaire se trouve dans un cercle, appelé l'anneau.
@@ -162,7 +162,7 @@ welcome-reports-no = Non
 
 # SAFETY: needs a human review before it ships
 # The answer that turns crash reports on.
-welcome-reports-yes = Oui, me demander
+welcome-reports-yes = Oui, vérifier d'abord
 
 # SAFETY: needs a human review before it ships
 # Name the screen reader gives to the choice between the two answers.
@@ -463,7 +463,7 @@ welcome-admin-care-line = À taper uniquement pour un changement demandé en per
 welcome-admin-sample-title = Mot de passe administrateur
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Apps veut installer un programme pour tous les utilisateurs de l'ordinateur.
+welcome-admin-sample-message = Une authentification est requise pour installer un programme pour tous les utilisateurs de l'ordinateur.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Taper le mot de passe pour l'autoriser.
@@ -517,7 +517,7 @@ welcome-words-sheet-start = Démarrer
 welcome-words-sheet-install = Tout prendre
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = C'est assez pour l'instant
+welcome-words-sheet-close = Terminer
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = L'anneau ouvert. Les applications sont tout autour, les interrupteurs rapides et l'heure sont au milieu, et le bouton de toutes les applications est en bas. Des numéros marquent chaque partie.
@@ -601,7 +601,7 @@ welcome-page-firewall = Pare-feu
 welcome-sentence-firewall = Choisir si d'autres ordinateurs peuvent se connecter.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Tient les inconnus à l'écart
+welcome-firewall-on = Bloque les connexions entrantes
 
 # Line under it.
 welcome-firewall-on-line = Les autres appareils du réseau ne peuvent pas atteindre l'ordinateur, sauf s'il les a contactés en premier. La navigation, les mises à jour et les imprimantes fonctionnent toujours.

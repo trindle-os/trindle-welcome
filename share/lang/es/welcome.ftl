@@ -22,7 +22,7 @@ welcome-page-plugins = Los complementos añaden más
 welcome-page-reports = Ayuda a mejorar Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Conviene saber
+welcome-page-know = Información útil
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Todo lo necesario está en un círculo, el anillo.
@@ -94,7 +94,7 @@ welcome-installed-bar =
 welcome-failed = Trindle no pudo instalar las aplicaciones. { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak no quiso instalarlas.
+welcome-flatpak-refused = Flatpak no las instaló.
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = Elegidas: { $names }.
@@ -162,7 +162,7 @@ welcome-reports-no = No
 
 # The answer that turns crash reports on.
 # SAFETY: needs a human review before it ships
-welcome-reports-yes = Sí, pregúntame
+welcome-reports-yes = Sí, revisar antes
 
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = Enviar un informe cuando se produzca un problema
@@ -440,7 +440,7 @@ welcome-ring-type-line-bar = El menú se reduce a las aplicaciones que coinciden
 welcome-files-trash = La Papelera
 
 # Line under it.
-welcome-files-trash-line = Un archivo eliminado espera ahí hasta que se vacíe la papelera.
+welcome-files-trash-line = Un archivo eliminado se conserva ahí hasta que se vacíe la papelera.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Busca cualquier aplicación
@@ -464,7 +464,7 @@ welcome-admin-care-line = Escribirla solo para un cambio pedido en persona, nunc
 welcome-admin-sample-title = Contraseña de administrador
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Aplicaciones quiere instalar un programa para todos los usuarios del ordenador.
+welcome-admin-sample-message = Se requiere autenticación para instalar un programa para todos los usuarios del equipo.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Escribir la contraseña para permitirlo.
@@ -518,7 +518,7 @@ welcome-words-sheet-start = Empezar
 welcome-words-sheet-install = Consíguelas todas
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = Por ahora basta
+welcome-words-sheet-close = Finalizar
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = El anillo abierto. Las aplicaciones están por fuera, los interruptores rápidos y la hora en el centro, y el botón de todas las aplicaciones abajo. Unos números marcan cada parte.
@@ -602,7 +602,7 @@ welcome-page-firewall = Cortafuegos
 welcome-sentence-firewall = Elegir si otros ordenadores pueden conectarse.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Mantiene fuera a los desconocidos
+welcome-firewall-on = Bloquea las conexiones entrantes
 
 # Line under it.
 welcome-firewall-on-line = Otros dispositivos de la red no pueden llegar al ordenador salvo que este los haya contactado antes. Navegar, actualizar e imprimir siguen funcionando.

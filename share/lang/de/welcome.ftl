@@ -22,7 +22,7 @@ welcome-page-plugins = Plugins bringen mehr
 welcome-page-reports = Hilf, Trindle zu verbessern
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Gut zu wissen
+welcome-page-know = Nützliche Informationen
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Alles Nötige befindet sich in einem Kreis, dem Ring.
@@ -94,7 +94,7 @@ welcome-installed-bar =
 welcome-failed = Trindle konnte die Apps nicht installieren. { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak wollte sie nicht installieren.
+welcome-flatpak-refused = Flatpak hat sie nicht installiert.
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = Gewählt: { $names }.
@@ -453,7 +453,7 @@ welcome-admin-care-line = Nur für eine Änderung eingeben, die persönlich verl
 welcome-admin-sample-title = Administratorpasswort
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Apps möchte ein Programm für alle auf dem Computer installieren.
+welcome-admin-sample-message = Zum Installieren eines Programms für alle auf dem Computer ist eine Authentifizierung erforderlich.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Zum Erlauben das Passwort eingeben.
@@ -507,7 +507,7 @@ welcome-words-sheet-start = Start
 welcome-words-sheet-install = Alle holen
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = Vorerst fertig
+welcome-words-sheet-close = Beenden
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Der geöffnete Ring. Die Apps sind außen herum, die Schnellschalter und die Uhrzeit in der Mitte, und unten ist die Schaltfläche für alle Apps. Zahlen markieren jeden Teil.
@@ -591,7 +591,7 @@ welcome-page-firewall = Firewall
 welcome-sentence-firewall = Wählen, ob sich andere Computer verbinden dürfen.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Hält Fremde draußen
+welcome-firewall-on = Blockiert eingehende Verbindungen
 
 # Line under it.
 welcome-firewall-on-line = Andere Geräte im Netzwerk erreichen den Computer nicht, außer er hat sie zuerst kontaktiert. Surfen, Updates und Drucker funktionieren weiterhin.

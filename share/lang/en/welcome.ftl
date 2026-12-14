@@ -17,15 +17,15 @@ welcome-page-plugins = Plugins add more
 # Title of the sixth page, about crash reports.
 welcome-page-reports = Help fix Trindle
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Good to know
+welcome-page-know = Useful information
 # Sentence under the title of the first page.
 welcome-sentence-hello = Everything needed is in one circle, called the ring.
 # Shown when the desktop has the bar, in place of the sentence above.
 welcome-sentence-hello-bar = Everything needed is on the bar or in its menu.
 # Sentence under the title of the third page.
-welcome-sentence-apps = Almost nothing is installed yet, so pick some apps.
+welcome-sentence-apps = Almost nothing is installed yet, so choose some apps.
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Pick more, then install everything chosen with one click.
+welcome-sentence-more-apps = Choose more, then install everything chosen with one click.
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = Plugins are add-ons from Apps, and can only do what is allowed.
 # Sentence under the title of the last page.
@@ -72,7 +72,7 @@ welcome-installed-bar =
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle couldn't install the apps. { $why }
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak wouldn't install them.
+welcome-flatpak-refused = Flatpak did not install them.
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = Chosen: { $names }.
 # Names of apps when there are more than three: the first two, then how many others.
@@ -103,15 +103,15 @@ welcome-kind-notes = Notes and passwords
 # Head of a card of apps: PDF readers and games.
 welcome-kind-pdf = PDF and games
 # Shown in a card of apps when none of them is on Flathub.
-welcome-kind-empty = None are on Flathub just now.
+welcome-kind-empty = None are currently on Flathub.
 # Beside an app that has been installed.
 welcome-app-installed = Installed
 # Beside an app that is going in now.
 welcome-app-installing = Installing
 # Name of the round button on an app's row that picks it, once picked.
-welcome-app-picked = { $name }, picked
+welcome-app-picked = { $name }, chosen
 # Name of the round button on an app's row that picks it.
-welcome-app-pick = Pick { $name }
+welcome-app-pick = Choose { $name }
 
 ## Plugins page
 
@@ -131,7 +131,7 @@ welcome-reports-settings = Changeable in Settings, under Crash reports.
 # The answer that turns crash reports off.
 welcome-reports-no = No
 # The answer that turns crash reports on.
-welcome-reports-yes = Yes, ask me
+welcome-reports-yes = Yes, review first
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = Send a report when a problem occurs
 
@@ -166,7 +166,7 @@ welcome-know-help-line = Open the tour again from All apps, where it is called W
 # Title of the first page, which asks how much the person knows.
 welcome-page-level = Experience level
 # Sentence under that title.
-welcome-sentence-level = Pick the closest one, and the tour skips what is already known.
+welcome-sentence-level = Choose the closest one, and the tour skips what is already known.
 # Name of the answer for someone who has not used Linux.
 welcome-level-new = New to Linux
 # Line in that answer's card.
@@ -238,7 +238,7 @@ welcome-snap-taken-line = On a Btrfs system, Trindle takes a snapshot before and
 # Head of a card on the snapshots page.
 welcome-snap-boot = If it won't start
 # Line in that card.
-welcome-snap-boot-line = In the boot menu, choose Trindle snapshots, then pick a snapshot.
+welcome-snap-boot-line = In the boot menu, choose Trindle snapshots, then choose a snapshot.
 # Head of a card on the custom words page.
 welcome-words-change = Change a word
 # Line in that card.
@@ -331,9 +331,9 @@ welcome-ring-type-bar = Type to find an app
 # Line under it.
 welcome-ring-type-line-bar = The menu narrows to the apps that match. Enter opens the first.
 # Point on the files page, marked on the Trash.
-welcome-files-trash = The Trash
+welcome-files-trash = The Bin
 # Line under it.
-welcome-files-trash-line = A deleted file waits there until the trash is emptied.
+welcome-files-trash-line = A deleted file is kept there until the Bin is emptied.
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Search for any app
 # Line under it.
@@ -349,7 +349,7 @@ welcome-admin-care-line = Only type it for a change asked for personally, never 
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = Administrator password
 # What the made-up password window asks.
-welcome-admin-sample-message = Apps wants to install a program for everyone on the computer.
+welcome-admin-sample-message = Authentication is required to install a program for everyone on the computer.
 # The line under it in the made-up window.
 welcome-admin-sample-note = Type the password to allow it.
 # The main button of the made-up window.
@@ -385,7 +385,7 @@ welcome-words-sheet-start = Start
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = Get them all
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = Done for now
+welcome-words-sheet-close = Finish
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = The open ring. The apps are round the outside, the quick switches and the time are in the middle, and the button for every app is at the bottom. Numbers mark each part.
 # Shown when the desktop has the bar, in place of the message above.
@@ -427,7 +427,7 @@ welcome-level-shows = Shows Trindle's own parts:
 # In the card for someone who has used Trindle: where the tour is found again.
 welcome-level-again = Open Welcome again from All apps.
 welcome-beta-heading = Trindle beta
-welcome-beta-line = Feedback is very welcome.
+welcome-beta-line = Feedback is welcome.
 welcome-beta-send = Report a problem or give feedback
 # What the screen reader says for the picture on the Good to know card about boxes.
 welcome-picture-know-boxes = Apps, Permissions. Switches that show when a program uses the network or opens files.
@@ -447,7 +447,7 @@ welcome-page-firewall = Firewall
 welcome-sentence-firewall = Choose whether other computers can connect.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Keeps strangers out
+welcome-firewall-on = Blocks incoming connections
 
 # Line under it.
 welcome-firewall-on-line = Other devices on the network can't reach the computer unless it contacted them first. Browsing, updates and printers still work.
@@ -554,6 +554,6 @@ welcome-app-video-player = Video player
 # Shown in red when a network could not be joined for this reason. $name is the network's name.
 welcome-wifi-failed-timed-out = { $name }: Timed out.
 # Shown in red when a network could not be joined for this reason. $name is the network's name.
-welcome-wifi-failed-refused = { $name }: Router refused.
+welcome-wifi-failed-refused = { $name }: Rejected by the router.
 # Shown in red when a network could not be joined for this reason. $name is the network's name.
 welcome-wifi-failed-weak = { $name }: Signal too weak.

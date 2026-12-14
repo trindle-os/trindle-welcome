@@ -22,7 +22,7 @@ welcome-page-plugins = 插件带来更多功能
 welcome-page-reports = 帮助改进 Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = 值得了解
+welcome-page-know = 实用信息
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = 所需的一切都在一个圆圈里，也就是圆环。
@@ -158,7 +158,7 @@ welcome-reports-settings = 可在“设置”的“崩溃报告”中更改。
 welcome-reports-no = 否
 
 # The answer that turns crash reports on.
-welcome-reports-yes = 是，先询问我
+welcome-reports-yes = 是，先查看
 
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = 出现问题时发送报告
@@ -458,7 +458,7 @@ welcome-admin-care-line = 只有为亲自要求的更改才输入，绝不要因
 welcome-admin-sample-title = 管理员密码
 
 # What the made-up password window asks.
-welcome-admin-sample-message = “应用”想为这台电脑上的所有人安装一个程序。
+welcome-admin-sample-message = 为计算机上的所有用户安装程序需要身份验证。
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = 输入密码以允许。
@@ -512,7 +512,7 @@ welcome-words-sheet-start = 开始
 welcome-words-sheet-install = 全部装上
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = 先到这里
+welcome-words-sheet-close = 完成
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = 打开的圆环：应用排在外圈，快捷开关和时间在中间，底部是列出所有应用的按钮。数字标出每个部分。
@@ -596,7 +596,7 @@ welcome-page-firewall = 防火墙
 welcome-sentence-firewall = 选择其他电脑能否连接。
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = 把陌生人挡在外面
+welcome-firewall-on = 阻止传入连接
 
 # Line under it.
 welcome-firewall-on-line = 除非这台电脑先发出请求，否则网络上的其他设备无法连到它。浏览网页、更新和打印机仍然可用。

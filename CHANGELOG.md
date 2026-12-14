@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.23
+
+- The words on screen follow the usual desktop terms, in every language.
+- A network that fails because of this computer's own Wi-Fi security program no longer says the router refused it.
+- The tests keep to a scratch home folder, so none touches the settings of the person running them.
+
 ## 0.2.22
 
 - The version lies over the page in the bottom right corner, so no window is bigger for it.

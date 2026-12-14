@@ -19,7 +19,7 @@ welcome-page-plugins = プラグインで機能を追加
 # Title of the sixth page, about crash reports.
 welcome-page-reports = Trindle の改善にご協力ください
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = 知っておくと安心
+welcome-page-know = お役立ち情報
 # Sentence under the title of the first page.
 welcome-sentence-hello = 必要なものはすべて、リングと呼ぶ1つの円の中にあります。
 # Shown when the desktop has the bar, in place of the sentence above.
@@ -72,7 +72,7 @@ welcome-installed-bar =
 # Red line at the foot when the apps could not be installed, with what Flatpak said.
 welcome-failed = Trindle はアプリをインストールできませんでした。{ $why }
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak がインストールを拒否しました。
+welcome-flatpak-refused = Flatpak はインストールしませんでした。
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = 選んだアプリ: { $names }
 # Names of apps when there are more than three: the first two, then how many others.
@@ -332,7 +332,7 @@ welcome-ring-type-line-bar = メニューが、一致するアプリに絞り込
 # Point on the files page, marked on the Trash.
 welcome-files-trash = ごみ箱
 # Line under it.
-welcome-files-trash-line = 削除したファイルは、ごみ箱を空にするまでここで待ちます。
+welcome-files-trash-line = 削除したファイルは、ごみ箱を空にするまでここに保管されます。
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = アプリを検索
 # Line under it.
@@ -348,7 +348,7 @@ welcome-admin-care-line = 個人的に頼んだ変更のときだけ入力しま
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = 管理者パスワード
 # What the made-up password window asks.
-welcome-admin-sample-message = アプリが、コンピューターの全員向けにプログラムをインストールしようとしています。
+welcome-admin-sample-message = コンピューターの全員向けにプログラムをインストールするには認証が必要です。
 # The line under it in the made-up window.
 welcome-admin-sample-note = 許可するには、パスワードを入力してください。
 # The main button of the made-up window.
@@ -384,7 +384,7 @@ welcome-words-sheet-start = 開始
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = 全部入れる
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = ひとまず終わり
+welcome-words-sheet-close = 終了
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = 開いたリング。アプリは外側に並び、クイックスイッチと時刻は真ん中にあり、すべてのアプリのボタンは下にあります。番号は各部分を示しています。
 # Shown when the desktop has the bar, in place of the message above.
@@ -446,7 +446,7 @@ welcome-page-firewall = ファイアウォール
 welcome-sentence-firewall = ほかのコンピューターから接続できるかどうかを選びます。
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = 知らない相手を締め出す
+welcome-firewall-on = 着信接続をブロックする
 
 # Line under it.
 welcome-firewall-on-line = ネットワーク上のほかの機器は、コンピューターから先に接続していなければ届きません。閲覧、更新、プリンターは、これまでどおり使えます。

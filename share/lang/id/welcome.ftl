@@ -22,7 +22,7 @@ welcome-page-plugins = Plugin menambah fitur
 welcome-page-reports = Bantu perbaiki Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Perlu diketahui
+welcome-page-know = Informasi berguna
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Semua yang diperlukan ada dalam satu lingkaran, yang disebut ring.
@@ -92,7 +92,7 @@ welcome-installed-bar =
 welcome-failed = Trindle tidak dapat memasang aplikasi. { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak tidak mau memasangnya.
+welcome-flatpak-refused = Flatpak tidak memasangnya.
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = Dipilih: { $names }.
@@ -160,7 +160,7 @@ welcome-reports-no = Tidak
 
 # The answer that turns crash reports on.
 # SAFETY: needs a human review before it ships
-welcome-reports-yes = Ya, tanya saya
+welcome-reports-yes = Ya, tinjau dulu
 
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = Kirim laporan saat terjadi masalah
@@ -436,7 +436,7 @@ welcome-ring-type-line-bar = Menu menyempit ke aplikasi yang cocok. Enter membuk
 welcome-files-trash = Tempat Sampah
 
 # Line under it.
-welcome-files-trash-line = File yang dihapus menunggu di sana sampai tempat sampah dikosongkan.
+welcome-files-trash-line = File yang dihapus disimpan di sana sampai tempat sampah dikosongkan.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Cari aplikasi apa pun
@@ -460,7 +460,7 @@ welcome-admin-care-line = Ketik hanya untuk perubahan yang diminta sendiri, jang
 welcome-admin-sample-title = Kata sandi administrator
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Aplikasi ingin memasang program untuk semua orang di komputer ini.
+welcome-admin-sample-message = Autentikasi diperlukan untuk memasang program bagi semua pengguna komputer.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Ketik kata sandi untuk mengizinkannya.
@@ -514,7 +514,7 @@ welcome-words-sheet-start = Mulai
 welcome-words-sheet-install = Pasang semuanya
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = Cukup untuk sekarang
+welcome-words-sheet-close = Selesai
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Ring yang terbuka. Aplikasi ada di sekelilingnya, sakelar cepat dan waktu di tengah, dan tombol semua aplikasi di bagian bawah. Angka menandai setiap bagian.
@@ -598,7 +598,7 @@ welcome-page-firewall = Firewall
 welcome-sentence-firewall = Pilih apakah komputer lain boleh terhubung.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Menahan orang asing
+welcome-firewall-on = Memblokir koneksi masuk
 
 # Line under it.
 welcome-firewall-on-line = Perangkat lain di jaringan tidak dapat menjangkau komputer kecuali komputer menghubungi mereka lebih dahulu. Menjelajah, pembaruan, dan printer tetap berfungsi.

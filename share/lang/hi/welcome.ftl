@@ -22,7 +22,7 @@ welcome-page-plugins = प्लगइन और जोड़ते हैं
 welcome-page-reports = Trindle को सुधारने में मदद करें
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = जानने लायक बातें
+welcome-page-know = उपयोगी जानकारी
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = ज़रूरत की हर चीज़ एक ही घेरे में है, जिसे रिंग कहते हैं।
@@ -160,7 +160,7 @@ welcome-reports-settings = Settings में, Crash reports के तहत �
 welcome-reports-no = नहीं
 
 # The answer that turns crash reports on.
-welcome-reports-yes = हाँ, मुझसे पूछें
+welcome-reports-yes = हाँ, पहले जाँचें
 
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = समस्या होने पर रिपोर्ट भेजें
@@ -463,7 +463,7 @@ welcome-admin-care-line = इसे तभी टाइप करें जब �
 welcome-admin-sample-title = प्रशासक का पासवर्ड
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Apps इस कंप्यूटर पर सबके लिए एक प्रोग्राम इंस्टॉल करना चाहता है।
+welcome-admin-sample-message = कंप्यूटर के सभी उपयोगकर्ताओं के लिए एक प्रोग्राम इंस्टॉल करने के लिए प्रमाणीकरण आवश्यक है।
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = अनुमति देने के लिए पासवर्ड टाइप करें।
@@ -517,7 +517,7 @@ welcome-words-sheet-start = शुरू करें
 welcome-words-sheet-install = सब ले आओ
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = अभी के लिए बस
+welcome-words-sheet-close = समाप्त
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = खुली हुई रिंग। बाहर की ओर ऐप हैं, बीच में झटपट स्विच और समय हैं, और नीचे हर ऐप का बटन है। नंबर हर हिस्से को दिखाते हैं।
@@ -601,7 +601,7 @@ welcome-page-firewall = फ़ायरवॉल
 welcome-sentence-firewall = चुनें कि दूसरे कंप्यूटर जुड़ सकते हैं या नहीं।
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = अजनबियों को बाहर रखता है
+welcome-firewall-on = आने वाले कनेक्शन रोकता है
 
 # Line under it.
 welcome-firewall-on-line = नेटवर्क पर दूसरे डिवाइस कंप्यूटर तक नहीं पहुँच सकते, जब तक उसने खुद पहले उनसे संपर्क न किया हो। ब्राउज़िंग, अपडेट और प्रिंटर फिर भी काम करते हैं।

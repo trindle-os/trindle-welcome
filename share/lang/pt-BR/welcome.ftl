@@ -22,7 +22,7 @@ welcome-page-plugins = Plugins acrescentam mais
 welcome-page-reports = Ajude a corrigir o Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Bom saber
+welcome-page-know = Informações úteis
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Tudo o que é preciso está em um só círculo, chamado anel.
@@ -95,7 +95,7 @@ welcome-installed-bar =
 welcome-failed = O Trindle não conseguiu instalar os aplicativos. { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = O Flatpak não quis instalá-los.
+welcome-flatpak-refused = O Flatpak não os instalou.
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = Escolhidos: { $names }.
@@ -465,7 +465,7 @@ welcome-admin-care-line = Digite-a só para uma mudança pedida pessoalmente, nu
 welcome-admin-sample-title = Senha do administrador
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Aplicativos quer instalar um programa para todos no computador.
+welcome-admin-sample-message = É necessária autenticação para instalar um programa para todos os usuários do computador.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Digite a senha para permitir.
@@ -519,7 +519,7 @@ welcome-words-sheet-start = Começar
 welcome-words-sheet-install = Pegar todos
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = Por ora, chega
+welcome-words-sheet-close = Concluir
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = O anel aberto. Os aplicativos ficam em volta, os interruptores rápidos e a hora ficam no meio, e o botão de todos os aplicativos fica embaixo. Números marcam cada parte.
@@ -603,7 +603,7 @@ welcome-page-firewall = Firewall
 welcome-sentence-firewall = Escolha se outros computadores podem se conectar.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Mantém estranhos de fora
+welcome-firewall-on = Bloqueia conexões de entrada
 
 # Line under it.
 welcome-firewall-on-line = Outros dispositivos na rede não alcançam o computador, a menos que ele os tenha contatado antes. Navegar, atualizações e impressoras continuam funcionando.

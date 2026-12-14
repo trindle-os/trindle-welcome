@@ -22,7 +22,7 @@ welcome-page-plugins = Plugin thêm nhiều hơn
 welcome-page-reports = Giúp sửa lỗi Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Nên biết
+welcome-page-know = Thông tin hữu ích
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Mọi thứ cần thiết đều nằm trong một vòng tròn, gọi là vòng.
@@ -92,7 +92,7 @@ welcome-installed-bar =
 welcome-failed = Trindle không cài được các ứng dụng. { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak không chịu cài chúng.
+welcome-flatpak-refused = Flatpak đã không cài chúng.
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = Đã chọn: { $names }.
@@ -158,7 +158,7 @@ welcome-reports-settings = Đổi được trong Cài đặt, ở mục Báo cá
 welcome-reports-no = Không
 
 # The answer that turns crash reports on.
-welcome-reports-yes = Có, hãy hỏi tôi
+welcome-reports-yes = Có, xem lại trước
 
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = Gửi báo cáo khi xảy ra sự cố
@@ -423,7 +423,7 @@ welcome-ring-type-line-bar = Menu thu gọn còn các ứng dụng khớp. Phím
 welcome-files-trash = Thùng rác
 
 # Line under it.
-welcome-files-trash-line = Tệp đã xóa nằm đó cho đến khi thùng rác được dọn sạch.
+welcome-files-trash-line = Tệp đã xóa được giữ ở đó cho đến khi thùng rác được dọn sạch.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Tìm bất kỳ ứng dụng nào
@@ -447,7 +447,7 @@ welcome-admin-care-line = Chỉ nhập mật khẩu cho thay đổi được yê
 welcome-admin-sample-title = Mật khẩu quản trị viên
 
 # What the made-up password window asks.
-welcome-admin-sample-message = Ứng dụng muốn cài một chương trình cho mọi người dùng máy tính.
+welcome-admin-sample-message = Cần xác thực để cài đặt một chương trình cho mọi người dùng trên máy tính.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Nhập mật khẩu để cho phép.
@@ -501,7 +501,7 @@ welcome-words-sheet-start = Bắt đầu
 welcome-words-sheet-install = Lấy hết đi
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = Tạm xong rồi
+welcome-words-sheet-close = Hoàn tất
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Vòng tròn đang mở. Ứng dụng xếp quanh bên ngoài, công tắc nhanh và giờ ở giữa, và nút cho mọi ứng dụng ở phía dưới. Các con số đánh dấu từng phần.
@@ -585,7 +585,7 @@ welcome-page-firewall = Tường lửa
 welcome-sentence-firewall = Chọn xem máy tính khác có được kết nối hay không.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Giữ người lạ bên ngoài
+welcome-firewall-on = Chặn các kết nối đến
 
 # Line under it.
 welcome-firewall-on-line = Các thiết bị khác trên mạng không thể truy cập máy tính trừ khi máy tính liên hệ với chúng trước. Duyệt web, cập nhật và máy in vẫn hoạt động.

@@ -19,7 +19,7 @@ welcome-page-plugins = 플러그인으로 더 많이
 # Title of the sixth page, about crash reports.
 welcome-page-reports = Trindle 고치는 데 도움 주기
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = 알아 두면 좋은 것
+welcome-page-know = 유용한 정보
 # Sentence under the title of the first page.
 welcome-sentence-hello = 필요한 모든 것이 링이라는 원 하나에 있어요.
 # Shown when the desktop has the bar, in place of the sentence above.
@@ -131,7 +131,7 @@ welcome-reports-settings = 설정의 충돌 보고서에서 바꿀 수 있어요
 # The answer that turns crash reports off.
 welcome-reports-no = 아니요
 # The answer that turns crash reports on.
-welcome-reports-yes = 네, 물어봐 주세요
+welcome-reports-yes = 네, 먼저 확인
 # Name the screen reader gives to the choice between the two answers.
 welcome-reports-choice = 문제가 발생하면 보고서 보내기
 
@@ -332,7 +332,7 @@ welcome-ring-type-line-bar = 메뉴가 일치하는 앱으로 좁혀져요. Ente
 # Point on the files page, marked on the Trash.
 welcome-files-trash = 휴지통
 # Line under it.
-welcome-files-trash-line = 삭제한 파일은 휴지통을 비울 때까지 거기서 기다려요.
+welcome-files-trash-line = 삭제한 파일은 휴지통을 비울 때까지 거기에 보관돼요.
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = 앱 검색
 # Line under it.
@@ -348,7 +348,7 @@ welcome-admin-care-line = 직접 요청한 변경에만 입력하세요. 웹사�
 # Head of the made-up password window in the picture on that page.
 welcome-admin-sample-title = 관리자 비밀번호
 # What the made-up password window asks.
-welcome-admin-sample-message = 앱이 컴퓨터의 모든 사용자를 위해 프로그램을 설치하려고 해요.
+welcome-admin-sample-message = 컴퓨터의 모든 사용자를 위해 프로그램을 설치하려면 인증이 필요해요.
 # The line under it in the made-up window.
 welcome-admin-sample-note = 허용하려면 비밀번호를 입력하세요.
 # The main button of the made-up window.
@@ -384,7 +384,7 @@ welcome-words-sheet-start = 시작
 # Made-up own words in the sheet, in place of "Install the chosen apps".
 welcome-words-sheet-install = 전부 받기
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = 일단 끝
+welcome-words-sheet-close = 마침
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = 열린 링이에요. 앱은 바깥쪽에, 빠른 스위치와 시간은 가운데에, 모든 앱 버튼은 아래에 있어요. 숫자가 각 부분을 가리켜요.
 # Shown when the desktop has the bar, in place of the message above.
@@ -446,7 +446,7 @@ welcome-page-firewall = 방화벽
 welcome-sentence-firewall = 다른 컴퓨터가 연결할 수 있는지 고르세요.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = 낯선 사람을 막아요
+welcome-firewall-on = 들어오는 연결을 차단해요
 
 # Line under it.
 welcome-firewall-on-line = 네트워크의 다른 기기는 컴퓨터가 먼저 연락하지 않으면 접속할 수 없어요. 인터넷 검색, 업데이트, 프린터는 계속 작동해요.

@@ -160,8 +160,8 @@ fn apps_already_installed_show_as_installed_and_cannot_be_picked() {
     let words = said(&w);
     let firefox = words.iter().position(|s| s == "Firefox").expect("Firefox is offered");
     assert_eq!(words[firefox + 1], "Installed");
-    assert!(!words.contains(&"button: Pick Firefox".to_string()));
-    assert!(words.contains(&"button: Pick Brave".to_string()));
+    assert!(!words.contains(&"button: Choose Firefox".to_string()));
+    assert!(words.contains(&"button: Choose Brave".to_string()));
     w.update(Msg::Pick("org.mozilla.firefox".into()));
     assert!(w.picked.is_empty());
 }
@@ -219,7 +219,7 @@ fn a_picked_app_is_shown_by_its_button_alone() {
         }
     });
     assert_eq!(lit, 0, "no card has a lit edge");
-    assert_eq!(filled, ["Brave, picked"]);
+    assert_eq!(filled, ["Brave, chosen"]);
 }
 
 #[test]

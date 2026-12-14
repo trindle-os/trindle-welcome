@@ -21,7 +21,7 @@ welcome-page-plugins = Плагины добавляют возможности
 welcome-page-reports = Помогите улучшить Trindle
 
 # Title of the last page, with a few things worth knowing.
-welcome-page-know = Полезно знать
+welcome-page-know = Полезная информация
 
 # Sentence under the title of the first page.
 welcome-sentence-hello = Всё нужное находится в одном круге, который называется кольцом.
@@ -97,7 +97,7 @@ welcome-installed-bar =
 welcome-failed = Trindle не удалось установить приложения. { $why }
 
 # Said when Flatpak gave no reason for the apps not going in.
-welcome-flatpak-refused = Flatpak не стал их устанавливать.
+welcome-flatpak-refused = Flatpak не установил их.
 
 # Foot of the apps pages: the apps picked so far.
 welcome-chosen = Выбрано: { $names }.
@@ -165,7 +165,7 @@ welcome-reports-no = Нет
 
 # The answer that turns crash reports on.
 # SAFETY: needs a human review before it ships
-welcome-reports-yes = Да, спрашивать меня
+welcome-reports-yes = Да, сначала проверять
 
 # Name the screen reader gives to the choice between the two answers.
 # SAFETY: needs a human review before it ships
@@ -444,7 +444,7 @@ welcome-ring-type-line-bar = Меню сужается до подходящих
 welcome-files-trash = Корзина
 
 # Line under it.
-welcome-files-trash-line = Удалённый файл лежит там, пока корзина не будет очищена.
+welcome-files-trash-line = Удалённый файл хранится там, пока корзина не будет очищена.
 
 # Point on the software page, marked on the search box in the picture of Apps.
 welcome-software-search = Найдите любое приложение
@@ -468,7 +468,7 @@ welcome-admin-care-line = Вводить только для изменения,
 welcome-admin-sample-title = Пароль администратора
 
 # What the made-up password window asks.
-welcome-admin-sample-message = «Приложения» хотят установить программу для всех на компьютере.
+welcome-admin-sample-message = Для установки программы для всех пользователей компьютера требуется аутентификация.
 
 # The line under it in the made-up window.
 welcome-admin-sample-note = Введите пароль, чтобы разрешить.
@@ -522,7 +522,7 @@ welcome-words-sheet-start = Старт
 welcome-words-sheet-install = Взять все
 
 # Made-up own words in the sheet, in place of "Close".
-welcome-words-sheet-close = На сегодня всё
+welcome-words-sheet-close = Завершить
 
 # What the screen reader says for the screenshot of the ring.
 welcome-picture-ring-shot = Открытое кольцо. Приложения расположены по краю, быстрые переключатели и время посередине, а внизу кнопка всех приложений. Цифрами отмечена каждая часть.
@@ -606,7 +606,7 @@ welcome-page-firewall = Брандмауэр
 welcome-sentence-firewall = Выберите, могут ли другие компьютеры подключаться.
 
 # Heading of the first point on the firewall page.
-welcome-firewall-on = Не пускает посторонних
+welcome-firewall-on = Блокирует входящие подключения
 
 # Line under it.
 welcome-firewall-on-line = Другие устройства в сети не могут обратиться к компьютеру, если он сам не обратился к ним первым. Сайты, обновления и принтеры по-прежнему работают.
