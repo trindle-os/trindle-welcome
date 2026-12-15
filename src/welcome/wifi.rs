@@ -5,8 +5,8 @@ use zeroize::Zeroizing;
 
 use crate::toolkit::{t, theme};
 use crate::toolkit::tiles::empty_picture;
-use crate::toolkit::widget::{banded_list, button, card, column, entry, headline, icon_image, label, Length, Node, note,
-                             page_title, quiet_action, row, scroll, space, spinner, Tone};
+use crate::toolkit::widget::{banded_list, button, card, column, headline, icon_image, label, Length, Node, note,
+                             page_title, quiet_action, row, scroll, secret_entry, SecretText, space, spinner, Tone};
 
 use super::{Ask, Msg, Welcome};
 use super::view::PART_GAP;
@@ -29,7 +29,7 @@ impl std::fmt::Debug for Password {
 pub enum WifiMsg {
     Seen(Seen),
     Connect(String),
-    Typed(Password),
+    Typed(SecretText),
     Join,
     Cancel,
     Joined(String, Joined),
@@ -99,7 +99,7 @@ impl Welcome {
             }
             WifiMsg::Typed(text) => {
                 if let Some((_, typed, _)) = &mut self.wifi.typing {
-                    *typed = text.0;
+                    *typed = Zeroizing::new(text.to_string());
                 }
             }
             WifiMsg::Join => match self.wifi.typing.take() {
@@ -213,8 +213,8 @@ impl Welcome {
     /// The network's row with its password asked for right under it, as
     /// wide as the list, and the way to join or not.
     fn password_under(&self, line: Node<Msg>, text: &Zeroizing<String>, wrong: bool) -> Node<Msg> {
-        let typed = entry(text.as_str(), t!("welcome-wifi-password"), |t| Msg::Wifi(WifiMsg::Typed(Password(Zeroizing::new(t)))))
-            .key("welcome:wifi-password").secret().grab(self.wifi.turn).width(Length::Fill)
+        let typed = secret_entry(text, t!("welcome-wifi-password"), |t| Msg::Wifi(WifiMsg::Typed(t)))
+            .key("welcome:wifi-password").grab(self.wifi.turn).width(Length::Fill)
             .on_submit(Msg::Wifi(WifiMsg::Join));
         let mut items = vec![line, row(vec![
             typed,

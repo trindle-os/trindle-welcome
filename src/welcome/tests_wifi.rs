@@ -25,8 +25,9 @@ fn on_the_step(out: &str) -> Welcome {
     w
 }
 
-fn typed(words: &str) -> Password {
-    Password(words.to_string().into())
+/// What the password box hands over: a secret that is wiped when dropped.
+fn typed(words: &str) -> crate::toolkit::widget::SecretText {
+    crate::toolkit::widget::SecretText::new(words)
 }
 
 fn red(w: &Welcome) -> Vec<String> {
