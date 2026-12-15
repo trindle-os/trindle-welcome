@@ -8,10 +8,7 @@ pub use crate::toolkit::common::run::*;
 
 /// Fire and forget; false if it could not start. A program already open that is started again is handed a pass to come forward with.
 pub fn spawn(argv: &[&str]) -> bool {
-    let program = argv.first().and_then(|p| match p.contains('/') {
-        true => Some(std::path::PathBuf::from(p)).filter(|p| p.is_file()),
-        false => find(p),
-    });
+    let program = argv.first().and_then(|p| find(p));
     let Some(program) = program else {
         eprintln!("trindle-welcome: could not run {}: not found", argv.first().unwrap_or(&""));
         return false;
@@ -31,8 +28,15 @@ pub fn spawn(argv: &[&str]) -> bool {
     true
 }
 
-fn find(program: &str) -> Option<std::path::PathBuf> {
-    std::env::var_os("PATH").and_then(|paths| std::env::split_paths(&paths).map(|d| d.join(program)).find(|p| p.is_file()))
+/// Where the system's own programs are. PATH is not asked: it can name a folder of the person's first.
+const SYSTEM: [&str; 2] = ["/usr/bin", "/usr/sbin"];
+
+/// The program's full path: as given, or found in the system's folders.
+pub fn find(program: &str) -> Option<std::path::PathBuf> {
+    if program.contains('/') {
+        return Some(program.into()).filter(|p: &std::path::PathBuf| p.is_file());
+    }
+    SYSTEM.iter().map(|d| std::path::Path::new(d).join(program)).find(|p| p.is_file())
 }
 
 /// Flatpak and most programs write a line at a time only to a terminal; this makes them write each line as it comes.
@@ -85,7 +89,7 @@ pub fn stream(argv: &[&str], on_line: impl Fn(&str) + 'static, done: impl FnOnce
 fn merged(argv: &[&str]) -> Option<(std::process::Child, OwnedFd)> {
     let (read, write) = pipe()?;
     let also = write.try_clone().ok()?;
-    let child = Command::new(argv.first()?).args(&argv[1..]).stdin(Stdio::null()).stdout(Stdio::from(write)).stderr(Stdio::from(also)).spawn().ok()?;
+    let child = Command::new(find(argv.first()?)?).args(&argv[1..]).stdin(Stdio::null()).stdout(Stdio::from(write)).stderr(Stdio::from(also)).spawn().ok()?;
     Some((child, read))
 }
 
@@ -101,7 +105,7 @@ where
 
 fn captured(argv: &[String], stdin: Option<String>) -> (bool, String, String) {
     use std::io::Write;
-    let Some(program) = argv.first() else { return (false, String::new(), String::new()) };
+    let Some(program) = argv.first().and_then(|p| find(p)) else { return (false, String::new(), String::new()) };
     let child = Command::new(program).args(&argv[1..])
         .stdin(if stdin.is_some() { Stdio::piped() } else { Stdio::null() })
         .stdout(Stdio::piped()).stderr(Stdio::piped()).spawn();
@@ -117,5 +121,39 @@ fn captured(argv: &[String], stdin: Option<String>) -> (bool, String, String) {
     match child.wait_with_output() {
         Ok(o) => (o.status.success(), String::from_utf8_lossy(&o.stdout).into_owned(), String::from_utf8_lossy(&o.stderr).into_owned()),
         Err(e) => (false, String::new(), e.to_string()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn programs_come_from_the_systems_folders_only() {
+        assert_eq!(find("sh"), Some("/usr/bin/sh".into()));
+        assert_eq!(find("/usr/bin/env"), Some("/usr/bin/env".into()));
+        for none in ["no-such-program", "/no/such/program", "", "../bin/sh"] {
+            assert_eq!(find(none), None, "{none}");
+        }
+    }
+
+    /// Every program is started by way of `find`, never by a bare name.
+    #[test]
+    fn no_program_is_started_by_a_bare_name() {
+        fn walk(dir: &std::path::Path, bare: &mut Vec<String>) {
+            for entry in std::fs::read_dir(dir).unwrap().flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    walk(&path, bare);
+                } else if path.extension().is_some_and(|e| e == "rs") {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    let start = concat!("Command::new", "(\"");
+                    bare.extend(text.lines().filter(|l| l.split(start).nth(1).is_some_and(|p| !p.starts_with('/'))).map(|l| format!("{}: {l}", path.display())));
+                }
+            }
+        }
+        let mut bare = Vec::new();
+        walk(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut bare);
+        assert!(bare.is_empty(), "{bare:#?}");
     }
 }

@@ -24,7 +24,8 @@ fn read(text: &str) -> Vec<Offer> {
 
 /// What is on offer; nothing when it cannot be read. This waits on the network, so it is run off the window's thread.
 pub fn gather() -> Vec<Offer> {
-    let out = Command::new("trindle-plugin").arg("offers").stdin(Stdio::null()).stderr(Stdio::null()).output();
+    let Some(program) = crate::common::run::find("trindle-plugin") else { return Vec::new() };
+    let out = Command::new(program).arg("offers").stdin(Stdio::null()).stderr(Stdio::null()).output();
     out.ok().filter(|o| o.status.success()).map(|o| read(&String::from_utf8_lossy(&o.stdout))).unwrap_or_default()
 }
 

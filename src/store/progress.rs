@@ -149,7 +149,7 @@ fn time_left(spent: Duration, done: f64, whole: f64) -> Option<Duration> {
     if spent < Duration::from_secs(10) || done <= 0.0 {
         return None;
     }
-    Some(Duration::from_secs_f64(spent.as_secs_f64() * (whole - done).max(0.0) / done))
+    Duration::try_from_secs_f64(spent.as_secs_f64() * (whole - done).max(0.0) / done).ok()
 }
 
 /// "about 25 minutes left", in words.
@@ -223,5 +223,8 @@ mod tests {
     fn time_left_goes_by_the_speed_so_far() {
         assert_eq!(time_left(Duration::from_secs(5), 10.0, 100.0), None);
         assert_eq!(time_left(Duration::from_secs(60), 25.0, 100.0), Some(Duration::from_secs(180)));
+        for (done, whole) in [(25.0, f64::INFINITY), (f64::MIN_POSITIVE, 1e300), (f64::NAN, 100.0)] {
+            assert_eq!(time_left(Duration::from_secs(60), done, whole), None, "{done} of {whole}");
+        }
     }
 }

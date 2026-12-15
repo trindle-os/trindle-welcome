@@ -29,7 +29,7 @@ impl std::fmt::Debug for Password {
 pub enum WifiMsg {
     Seen(Seen),
     Connect(String),
-    Typed(String),
+    Typed(Password),
     Join,
     Cancel,
     Joined(String, Joined),
@@ -99,7 +99,7 @@ impl Welcome {
             }
             WifiMsg::Typed(text) => {
                 if let Some((_, typed, _)) = &mut self.wifi.typing {
-                    *typed = Zeroizing::new(text);
+                    *typed = text.0;
                 }
             }
             WifiMsg::Join => match self.wifi.typing.take() {
@@ -213,7 +213,7 @@ impl Welcome {
     /// The network's row with its password asked for right under it, as
     /// wide as the list, and the way to join or not.
     fn password_under(&self, line: Node<Msg>, text: &Zeroizing<String>, wrong: bool) -> Node<Msg> {
-        let typed = entry(text.as_str(), t!("welcome-wifi-password"), |t| Msg::Wifi(WifiMsg::Typed(t)))
+        let typed = entry(text.as_str(), t!("welcome-wifi-password"), |t| Msg::Wifi(WifiMsg::Typed(Password(Zeroizing::new(t)))))
             .key("welcome:wifi-password").secret().grab(self.wifi.turn).width(Length::Fill)
             .on_submit(Msg::Wifi(WifiMsg::Join));
         let mut items = vec![line, row(vec![

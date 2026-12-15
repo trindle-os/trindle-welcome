@@ -25,6 +25,10 @@ fn on_the_step(out: &str) -> Welcome {
     w
 }
 
+fn typed(words: &str) -> Password {
+    Password(words.to_string().into())
+}
+
 fn red(w: &Welcome) -> Vec<String> {
     fn find(n: &Node<Msg>, red: &mut Vec<String>) {
         if let What::Label { text, tone: Tone::Problem, .. } = &n.what {
@@ -88,10 +92,11 @@ fn open_and_saved_networks_join_without_a_password() {
 fn joining_shows_the_spinner_and_never_prints_the_password() {
     let mut w = on_the_step(NEAR);
     w.update(Msg::Wifi(WifiMsg::Connect("John Smith's Wi-Fi".into())));
-    w.update(Msg::Wifi(WifiMsg::Typed("hunter22".into())));
+    w.update(Msg::Wifi(WifiMsg::Typed(typed("hunter22"))));
     w.update(Msg::Wifi(WifiMsg::Join));
     assert!(matches!(w.asked.last(), Some(Ask::WifiJoin(n, Some(p))) if n == "John Smith's Wi-Fi" && p.0.as_str() == "hunter22"));
     assert!(!format!("{:?}", w.asked).contains("hunter22"));
+    assert!(!format!("{:?}", WifiMsg::Typed(typed("hunter22"))).contains("hunter22"));
     assert!(w.wifi.typing.is_none() && !w.wants_wifi(), "the list is left alone while joining");
     let said = w.view().said();
     assert!(place(&said, "John Smith's Wi-Fi") < place(&said, t!("welcome-wifi-joining")), "{said:?}");
@@ -108,7 +113,7 @@ fn joining_shows_the_spinner_and_never_prints_the_password() {
 fn a_wrong_password_is_said_in_red_and_asked_again() {
     let mut w = on_the_step(NEAR);
     w.update(Msg::Wifi(WifiMsg::Connect("John Smith's Wi-Fi".into())));
-    w.update(Msg::Wifi(WifiMsg::Typed("wrong".into())));
+    w.update(Msg::Wifi(WifiMsg::Typed(typed("wrong"))));
     w.update(Msg::Wifi(WifiMsg::Join));
     w.update(Msg::Wifi(WifiMsg::Joined("John Smith's Wi-Fi".into(), Joined::WrongPassword)));
     assert_eq!(red(&w), [t!("welcome-wifi-wrong-password")]);
@@ -201,7 +206,7 @@ fn pictures_of_the_wifi_step() {
         w.resized(ww, wh);
         shoot(&w, dark, "list");
         w.update(Msg::Wifi(WifiMsg::Connect("John Smith's Wi-Fi".into())));
-        w.update(Msg::Wifi(WifiMsg::Typed("secret".into())));
+        w.update(Msg::Wifi(WifiMsg::Typed(typed("secret"))));
         shoot(&w, dark, "password");
         w.update(Msg::Wifi(WifiMsg::Join));
         shoot(&w, dark, "joining");
