@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.28
+
+- Keys held down as the window opens no longer type into it.
+
 ## 0.2.27
 
 - The Wi-Fi password is held as a secret from the box to nmcli and wiped when done.
