@@ -1,9 +1,13 @@
 # Changelog
 
+## 0.2.30
+
+- The Help window it opens explains the new server card messages, an archive that unpacks to far more than its size should, the clicking aid after an update and the security chip's tighter checks.
+- Built with the toolkit release whose Bin and start-up check are safer.
+
 ## 0.2.29
 
 - The Next button is one page gap above the version, kept by the style sheet's sizes, at every scale and window size.
-- The Help window it opens explains the new server card messages and an archive that unpacks to far more than its size should.
 - Enter in the Wi-Fi password box joins the network after a wrong password and after leaving the step and coming back, and is tested through the window's keys.
 
 ## 0.2.28
