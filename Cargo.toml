@@ -7,22 +7,22 @@ license = "GPL-3.0-or-later"
 description = "The Welcome for Trindle: a short tour at the first login, and apps to choose"
 
 [dependencies]
-trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "1d209bcac692619113869c8be08b826eb10fe4b2" }
+trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "ae75b39d321130ad7ca6e70d3e5000ecde0093a6" }
 libc = "0.2"
 flate2 = "1"
 serde_json = "1"
 quick-xml = "0.41"
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
-trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "1d209bcac692619113869c8be08b826eb10fe4b2" }
+trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "ae75b39d321130ad7ca6e70d3e5000ecde0093a6" }
 zeroize = "1.9"
 
 [build-dependencies]
-trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "1d209bcac692619113869c8be08b826eb10fe4b2" }
+trindle-common = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "ae75b39d321130ad7ca6e70d3e5000ecde0093a6" }
 
 [dev-dependencies]
-trindle-help = { git = "https://github.com/trindle-os/trindle-help", rev = "d5a781fcfdccd0fdd07cb80717f7c2a53c4406d9" }
-trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "1d209bcac692619113869c8be08b826eb10fe4b2", features = ["testing"] }
+trindle-help = { git = "https://github.com/trindle-os/trindle-help", rev = "01ae7f64fb3c70bde24f926179aebfced7357e83" }
+trindle-toolkit = { git = "https://github.com/trindle-os/trindle-toolkit", rev = "ae75b39d321130ad7ca6e70d3e5000ecde0093a6", features = ["testing"] }
 
 [profile.release]
 opt-level = 3
