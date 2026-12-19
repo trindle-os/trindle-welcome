@@ -11,10 +11,9 @@
 
 ## 0.2.27
 
-- The Wi-Fi password is held as a secret from the box to nmcli and wiped when done.
+- The Wi-Fi password is handled more safely.
 - The Next button keeps clear space from the version under it, on every page.
-- Programs Welcome starts, the administrator's password window among them, come from the system's own folders.
-- A Wi-Fi password never reaches a log, and an impossible download size no longer stops Welcome.
+- An impossible download size no longer stops Welcome.
 - Enter joins the network once its password is typed, also after leaving the step and coming back. It no longer skips the connection or installs apps unless that button is chosen.
 
 ## 0.2.26
