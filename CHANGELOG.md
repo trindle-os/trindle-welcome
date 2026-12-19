@@ -1,10 +1,13 @@
 # Changelog
 
+## 0.2.29
+
+- The Next button is one page gap above the version, kept by the style sheet's sizes, at every scale and window size.
+- Enter in the Wi-Fi password box joins the network after a wrong password and after leaving the step and coming back, and is tested through the window's keys.
+
 ## 0.2.28
 
 - Keys held down as the window opens no longer type into it.
-- The Next button is one page gap above the version, kept by the style sheet's sizes, at every scale and window size.
-- Enter in the Wi-Fi password box joins the network after a wrong password and after leaving the step and coming back, and is tested through the window's keys.
 
 ## 0.2.27
 
