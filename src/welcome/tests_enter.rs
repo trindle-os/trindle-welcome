@@ -179,3 +179,26 @@ fn enter_installs_only_on_the_install_button() {
     w.enter();
     assert!(w.app.here() != Page::MoreApps && w.app.picked.is_empty(), "Install pressed from the keyboard");
 }
+
+/// After a wrong password, and after leaving and coming back with the box asked again, Enter joins and nothing else.
+#[test]
+fn enter_joins_after_a_failed_try() {
+    let mut w = Window::offline();
+    w.told(Msg::Wifi(WifiMsg::Connect(HOME.into())));
+    w.typed("wrong");
+    w.enter();
+    w.told(Msg::Wifi(WifiMsg::Joined(HOME.into(), Joined::WrongPassword)));
+    assert_eq!(w.ui.keyboard_on().as_deref(), Some(PASSWORD_BOX), "asked again, in the box");
+    w.typed("river");
+    w.enter();
+    assert_eq!(w.joins(), [format!("{HOME}: wrong"), format!("{HOME}: river")]);
+    w.told(Msg::Wifi(WifiMsg::Joined(HOME.into(), Joined::WrongPassword)));
+    w.told(Msg::Back);
+    w.go_to(Page::Apps);
+    w.near();
+    w.told(Msg::Wifi(WifiMsg::Connect(HOME.into())));
+    w.typed("lake");
+    w.enter();
+    assert_eq!(w.joins().last().map(String::as_str), Some("John Smith's Wi-Fi: lake"));
+    assert!(w.app.connect && !w.app.ended, "still on the step");
+}

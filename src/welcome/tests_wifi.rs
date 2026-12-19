@@ -258,6 +258,6 @@ fn each_answer_on_the_first_page_has_a_picture_of_one_size() {
         let names: Vec<&str> = super::pages::Level::ALL.iter().map(|l| l.card().1).collect();
         assert_eq!(sizes.iter().map(|(t, _)| t.as_str()).collect::<Vec<_>>(), names);
         assert!(sizes.iter().all(|(_, h)| *h == sizes[0].1), "{sizes:?}");
-        assert!(matches!(sizes[0].1, crate::toolkit::widget::Length::Fixed(h) if h >= 64.0), "{sizes:?}");
+        assert!(matches!(sizes[0].1, crate::toolkit::widget::Length::Fixed(h) if h >= view::LEVEL_PICTURE_LEAST), "{sizes:?}");
     }
 }

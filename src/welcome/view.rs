@@ -20,8 +20,15 @@ const FOOT: f32 = 34.0;
 pub(super) const SKIP_KEY: &str = "skip";
 pub(super) const INSTALL_KEY: &str = "install";
 
-/// What the foot stands above the page's edge room, so its buttons are clear of the version under them.
-const FOOT_LIFT: f32 = 6.0;
+/// A version line's height as a share of its text size, as the toolkit lays it out (rounded up).
+const VERSION_LINE: f32 = 4.0 / 3.0;
+
+/// What the foot stands above the page's edge room, so the version under its buttons is `PART_GAP` clear of
+/// them, whatever size the style sheet gives the version and the page's padding.
+fn foot_lift() -> f32 {
+    let version = (theme::sheet().corner_text * VERSION_LINE).ceil() + crate::toolkit::corner::EDGE;
+    (PART_GAP + version - theme::sheet().page_padding).max(0.0)
+}
 
 /// The room between the parts of an app's row, a round button's width, and
 /// the least room a name is given before its icon makes way.
@@ -47,7 +54,7 @@ const SIGN: f32 = 72.0;
 const LEVEL_WORDS: f32 = 254.0;
 
 /// The least height of an answer's picture.
-const LEVEL_PICTURE_LEAST: f32 = 64.0;
+pub(super) const LEVEL_PICTURE_LEAST: f32 = 62.0;
 
 /// How much of the width the card of points beside a picture takes.
 const BESIDE: f32 = 0.37;
@@ -131,7 +138,7 @@ impl Welcome {
     /// The room between the page's top words and its foot, in points; the
     /// top words are given the sheet's room though a sentence takes less.
     pub(super) fn body_height(&self) -> f32 {
-        self.size.1 - 2.0 * theme::sheet().page_padding - theme::welcome().header - 2.0 * PART_GAP - FOOT - FOOT_LIFT
+        self.size.1 - 2.0 * theme::sheet().page_padding - theme::welcome().header - 2.0 * PART_GAP - FOOT - foot_lift()
     }
 
     /// How wide the card beside a page's picture is, in whole fours of points.
@@ -422,7 +429,7 @@ impl Welcome {
             MainAct::Install => main.key(INSTALL_KEY),
             _ => main.key("main").first(),
         });
-        column(vec![row(items).gap(theme::sheet().gap).height(Length::Fixed(FOOT)), space().height(Length::Fixed(FOOT_LIFT))]).gap(0.0)
+        column(vec![row(items).gap(theme::sheet().gap).height(Length::Fixed(FOOT)), space().height(Length::Fixed(foot_lift()))]).gap(0.0)
     }
 
     /// How the install is going, in the foot, where it shows on every page.
