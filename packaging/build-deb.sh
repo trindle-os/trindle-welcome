@@ -26,7 +26,22 @@ rm -rf "$stage" "$stage.deb"
 install -d "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/share/applications" "$stage/usr/share/doc/trindle-welcome"
 install -m 0755 "$root/target/release/trindle-welcome" "$stage/usr/bin/trindle-welcome"
 install -m 0644 "$root/share/applications/trindle-welcome.desktop" "$stage/usr/share/applications/trindle-welcome.desktop"
-install -m 0644 "$root/LICENSE" "$stage/usr/share/doc/trindle-welcome/copyright"
+cat > "$stage/usr/share/doc/trindle-welcome/copyright" <<'COPYRIGHT'
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: trindle-welcome
+Source: https://github.com/trindle-os/trindle-welcome
+
+Files: *
+Copyright: 2026 Trindle
+License: GPL-3.0-or-later
+ On Debian systems the full text of the GNU General Public License version 3
+ is in /usr/share/common-licenses/GPL-3.
+COPYRIGHT
+chmod 0644 "$stage/usr/share/doc/trindle-welcome/copyright"
+gzip -9n < "$root/CHANGELOG.md" > "$stage/usr/share/doc/trindle-welcome/changelog.gz"
+chmod 0644 "$stage/usr/share/doc/trindle-welcome/changelog.gz"
+python3 -I "$here/notices.py" "$root" > "$stage/usr/share/doc/trindle-welcome/third-party-notices.txt"
+chmod 0644 "$stage/usr/share/doc/trindle-welcome/third-party-notices.txt"
 install -d "$stage/usr/share/trindle-welcome/app-icons"
 install -m 0644 "$root"/share/app-icons/*.png "$stage/usr/share/trindle-welcome/app-icons/"
 for lang in "$root"/share/lang/*; do
