@@ -36,6 +36,8 @@ Copyright: 2026 the Trindle project
 License: GPL-3.0-or-later
  On Debian systems the full text of the GNU General Public License version 3
  is in /usr/share/common-licenses/GPL-3.
+Comment: The licences of the libraries built in are in
+ /usr/share/licenses/trindle-welcome/third-party-notices.txt.
 COPYRIGHT
 chmod 0644 "$stage/usr/share/doc/trindle-welcome/copyright"
 # A Debian changelog naming this version; the project's own history beside it.
@@ -43,8 +45,10 @@ printf '%s (%s) unstable; urgency=medium\n\n  * Version %s. Every change is in c
     trindle-welcome "$version" "$version" "$(LC_ALL=C date -R -u -d "@$(stat -c %Y "$root/CHANGELOG.md")")" | gzip -9n > "$stage/usr/share/doc/trindle-welcome/changelog.gz"
 gzip -9n < "$root/CHANGELOG.md" > "$stage/usr/share/doc/trindle-welcome/changelog.md.gz"
 chmod 0644 "$stage/usr/share/doc/trindle-welcome/changelog.gz" "$stage/usr/share/doc/trindle-welcome/changelog.md.gz"
-python3 -I "$here/notices.py" "$root" > "$stage/usr/share/doc/trindle-welcome/third-party-notices.txt"
-chmod 0644 "$stage/usr/share/doc/trindle-welcome/third-party-notices.txt"
+# Outside /usr/share/doc, which a slimmed system leaves out: the licences must reach the person with the program.
+install -d "$stage/usr/share/licenses/trindle-welcome"
+python3 -I "$here/notices.py" "$root" > "$stage/usr/share/licenses/trindle-welcome/third-party-notices.txt"
+chmod 0644 "$stage/usr/share/licenses/trindle-welcome/third-party-notices.txt"
 install -d "$stage/usr/share/trindle-welcome/app-icons"
 install -m 0644 "$root"/share/app-icons/*.png "$stage/usr/share/trindle-welcome/app-icons/"
 for lang in "$root"/share/lang/*; do
