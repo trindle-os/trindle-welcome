@@ -32,14 +32,17 @@ Upstream-Name: trindle-welcome
 Source: https://github.com/trindle-os/trindle-welcome
 
 Files: *
-Copyright: 2026 Trindle
+Copyright: 2026 the Trindle project
 License: GPL-3.0-or-later
  On Debian systems the full text of the GNU General Public License version 3
  is in /usr/share/common-licenses/GPL-3.
 COPYRIGHT
 chmod 0644 "$stage/usr/share/doc/trindle-welcome/copyright"
-gzip -9n < "$root/CHANGELOG.md" > "$stage/usr/share/doc/trindle-welcome/changelog.gz"
-chmod 0644 "$stage/usr/share/doc/trindle-welcome/changelog.gz"
+# A Debian changelog naming this version; the project's own history beside it.
+printf '%s (%s) unstable; urgency=medium\n\n  * Version %s. Every change is in changelog.md.gz.\n\n -- Trindle <help@trindle.org>  %s\n' \
+    trindle-welcome "$version" "$version" "$(LC_ALL=C date -R -u -d "@$(stat -c %Y "$root/CHANGELOG.md")")" | gzip -9n > "$stage/usr/share/doc/trindle-welcome/changelog.gz"
+gzip -9n < "$root/CHANGELOG.md" > "$stage/usr/share/doc/trindle-welcome/changelog.md.gz"
+chmod 0644 "$stage/usr/share/doc/trindle-welcome/changelog.gz" "$stage/usr/share/doc/trindle-welcome/changelog.md.gz"
 python3 -I "$here/notices.py" "$root" > "$stage/usr/share/doc/trindle-welcome/third-party-notices.txt"
 chmod 0644 "$stage/usr/share/doc/trindle-welcome/third-party-notices.txt"
 install -d "$stage/usr/share/trindle-welcome/app-icons"
@@ -49,13 +52,15 @@ for lang in "$root"/share/lang/*; do
     install -m 0644 "$lang"/*.ftl "$stage/usr/share/trindle/lang/$(basename "$lang")/"
 done
 
+glibc=$(objdump -T "$root/target/release/trindle-welcome" | grep -o 'GLIBC_[0-9.]*' | cut -c7- | sort -uV | tail -n 1)
+[ -n "$glibc" ] || { echo "no glibc version found in trindle-welcome" >&2; exit 1; }
 cat > "$stage/DEBIAN/control" <<CONTROL
 Package: trindle-welcome
 Version: $version
 Section: misc
 Priority: optional
 Architecture: $arch
-Depends: libc6, libffi8, libxkbcommon0, libwayland-client0, trindle-toolkit-lang
+Depends: libc6 (>= $glibc), libffi8, libxkbcommon0, libwayland-client0, trindle-toolkit-lang
 Replaces: trindle (<< $main_without_welcome)
 Breaks: trindle (<< $main_without_welcome)
 Maintainer: Trindle <help@trindle.org>

@@ -31,6 +31,8 @@ for p in sorted((packages[i] for i in built), key=lambda p: (p["name"], p["versi
         with open(os.path.join(here, f), encoding="utf-8", errors="replace") as t:
             out.append(t.read().rstrip())
     if not found:
+        if p.get("authors"):
+            out.append("Copyright: " + ", ".join(p["authors"]))
         out.append("(the crate ships no licence file of its own; the text of the licence named above is given with other crates here)")
     out.append("")
 print("\n".join(out))
