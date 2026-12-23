@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.31
+
+- The package carries the licence notices of every library built in, a Debian changelog and a short copyright that points at the GPL on the system.
+
 ## 0.2.30
 
 - The Help window it opens explains the new server card messages, an archive that unpacks to far more than its size should, the clicking aid after an update and the security chip's tighter checks.
