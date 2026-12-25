@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.32
+
+- Built on the toolkit whose copies mask folders as files and add very large sizes without overflow.
+
 ## 0.2.31
 
 - The package carries the licence notices of every library built in, a Debian changelog and a short copyright that points at the GPL on the system.
