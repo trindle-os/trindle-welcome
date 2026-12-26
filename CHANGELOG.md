@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.37
+
+- Help 0.9.1-beta.5.20 is the one pinned.
+
 ## 0.2.36
 
 - Help 0.9.1-beta.5.19 is the one pinned.
