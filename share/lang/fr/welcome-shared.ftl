@@ -17,22 +17,22 @@ welcome-common-in-use-screen = Écran en cours d'enregistrement
 welcome-common-in-use-screen-by = Écran enregistré par { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Un autre programme utilise la souris et le clavier
+welcome-common-in-use-input = Souris, clavier occupés
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } utilise le clavier et la souris
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Un programme lit les fichiers copiés
+welcome-common-in-use-files = Les fichiers copiés sont en cours de lecture
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } lit les fichiers copiés
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
-welcome-common-in-use-home-network = Réseau domestique utilisé
+welcome-common-in-use-home-network = Réseau local utilisé
 
 # The same with the plugin's name.
-welcome-common-in-use-home-network-by = Réseau domestique utilisé par { $who }
+welcome-common-in-use-home-network-by = Réseau local utilisé par { $who }
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 welcome-common-in-use-usb = Scanners et appareils USB utilisés

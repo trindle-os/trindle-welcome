@@ -22,22 +22,22 @@ welcome-common-in-use-screen = Skrini inarekodiwa
 welcome-common-in-use-screen-by = Skrini inarekodiwa na { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Programu nyingine inatumia kipanya na kibodi
+welcome-common-in-use-input = Kipanya na kibodi vinatumika
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } inatumia kibodi na kipanya
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Programu inasoma faili zilizonakiliwa
+welcome-common-in-use-files = Faili zilizonakiliwa zinasomwa
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } inasoma faili zilizonakiliwa
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
-welcome-common-in-use-home-network = Mtandao wa nyumbani unatumika
+welcome-common-in-use-home-network = Mtandao wa ndani unatumika
 
 # The same with the plugin's name.
-welcome-common-in-use-home-network-by = Mtandao wa nyumbani unatumiwa na { $who }
+welcome-common-in-use-home-network-by = Mtandao wa ndani unatumiwa na { $who }
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 welcome-common-in-use-usb = Vichanganuzi na vifaa vya USB vinatumika

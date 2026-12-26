@@ -17,22 +17,22 @@ welcome-common-in-use-screen = الشاشة قيد التسجيل
 welcome-common-in-use-screen-by = الشاشة قيد التسجيل من { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = برنامج آخر يستخدم الفأرة ولوحة المفاتيح
+welcome-common-in-use-input = الفأرة ولوحة المفاتيح مشغولتان
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } يستخدم لوحة المفاتيح والفأرة
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = برنامج يقرأ الملفات المنسوخة
+welcome-common-in-use-files = الملفات المنسوخة قيد القراءة
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } يقرأ الملفات المنسوخة
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
-welcome-common-in-use-home-network = الشبكة المنزلية قيد الاستخدام
+welcome-common-in-use-home-network = الشبكة المحلية مستخدمة
 
 # The same with the plugin's name.
-welcome-common-in-use-home-network-by = الشبكة المنزلية قيد الاستخدام من { $who }
+welcome-common-in-use-home-network-by = الشبكة المحلية مستخدمة من { $who }
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 welcome-common-in-use-usb = الماسحات وأجهزة USB قيد الاستخدام

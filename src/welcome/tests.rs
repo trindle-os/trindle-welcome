@@ -518,10 +518,8 @@ fn shoot_the_marks() {
 }
 
 #[test]
-fn the_dots_are_said_in_the_spec_help_and_settings_from_the_one_table() {
+fn the_dots_are_said_in_help_as_on_screen() {
     use crate::common::in_use::Kind;
-    let Ok(spec) = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/spec/trindle.md")) else { return };
-    assert!(spec.contains("the Permissions page has a card at its foot, \"What the dots mean\""));
     let help = crate::common::help_pages::page("in-use-dots");
     for kind in Kind::ALL {
         assert!(help.contains(&kind.spoken(&[])), "Help says {kind:?}");

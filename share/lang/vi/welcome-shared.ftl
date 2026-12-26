@@ -17,22 +17,22 @@ welcome-common-in-use-screen = Màn hình đang được ghi
 welcome-common-in-use-screen-by = Màn hình đang được { $who } ghi
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Một chương trình khác đang dùng chuột và bàn phím
+welcome-common-in-use-input = Chuột, bàn phím đang bận
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } đang dùng bàn phím và chuột
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Một chương trình đang đọc các tệp đã sao chép
+welcome-common-in-use-files = Các tệp đã sao chép đang được đọc
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } đang đọc các tệp đã sao chép
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
-welcome-common-in-use-home-network = Mạng gia đình đang được dùng
+welcome-common-in-use-home-network = Đang dùng mạng cục bộ
 
 # The same with the plugin's name.
-welcome-common-in-use-home-network-by = Mạng gia đình đang được { $who } dùng
+welcome-common-in-use-home-network-by = { $who } đang dùng mạng cục bộ
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 welcome-common-in-use-usb = Máy quét và thiết bị USB đang được dùng

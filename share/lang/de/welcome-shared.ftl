@@ -22,24 +22,24 @@ welcome-common-in-use-screen = Bildschirm wird aufgenommen
 welcome-common-in-use-screen-by = Bildschirm wird aufgenommen von { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Ein anderes Programm nutzt Maus und Tastatur
+welcome-common-in-use-input = Maus und Tastatur belegt
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } nutzt Tastatur und Maus
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Ein Programm liest die kopierten Dateien
+welcome-common-in-use-files = Die kopierten Dateien werden gelesen
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } liest die kopierten Dateien
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
 # SAFETY: needs a human review before it ships
-welcome-common-in-use-home-network = Heimnetz in Benutzung
+welcome-common-in-use-home-network = Lokales Netzwerk genutzt
 
 # The same with the plugin's name.
 # SAFETY: needs a human review before it ships
-welcome-common-in-use-home-network-by = Heimnetz in Benutzung durch { $who }
+welcome-common-in-use-home-network-by = Lokales Netzwerk genutzt von { $who }
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 # SAFETY: needs a human review before it ships

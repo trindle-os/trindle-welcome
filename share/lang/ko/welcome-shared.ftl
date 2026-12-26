@@ -3,35 +3,35 @@
 # Words the Welcome needs that Trindle also has, kept under welcome- names so the two packages never share a key.
 welcome-common-in-use-microphone = 마이크 사용 중
 # Line on pointing at the dots, and its screen reader name, when programs use the microphone. { $who } is the programs' names.
-welcome-common-in-use-microphone-by = { $who }이(가) 마이크를 사용 중
+welcome-common-in-use-microphone-by = { $who }이(가) 마이크 사용 중
 # Screen reader name of the camera dot and its row, and the line shown on pointing at the dots, when no program is named.
 welcome-common-in-use-camera = 카메라 사용 중
 # Line on pointing at the dots, and its screen reader name, when programs use the camera. { $who } is the programs' names.
-welcome-common-in-use-camera-by = { $who }이(가) 카메라를 사용 중
+welcome-common-in-use-camera-by = { $who }이(가) 카메라 사용 중
 # Screen reader name of the screen dot and its row, and the line shown on pointing at the dots, when no program is named.
 welcome-common-in-use-screen = 화면 녹화 중
 # Line on pointing at the dots, and its screen reader name, when programs record the screen. { $who } is the programs' names.
-welcome-common-in-use-screen-by = { $who }이(가) 화면을 녹화 중
+welcome-common-in-use-screen-by = { $who }이(가) 화면 녹화 중
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = 다른 프로그램이 마우스와 키보드를 사용 중
+welcome-common-in-use-input = 마우스와 키보드 사용 중
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
-welcome-common-in-use-input-by = { $who }이(가) 키보드와 마우스를 사용 중
+welcome-common-in-use-input-by = { $who }이(가) 키보드와 마우스를 사용 중이에요
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = 프로그램이 복사한 파일을 읽고 있어요
+welcome-common-in-use-files = 복사한 파일을 읽고 있어요
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who }이(가) 복사한 파일을 읽고 있어요
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
-welcome-common-in-use-home-network = 집 네트워크 사용 중
+welcome-common-in-use-home-network = 로컬 네트워크 사용 중
 
 # The same with the plugin's name.
-welcome-common-in-use-home-network-by = { $who }이(가) 집 네트워크를 사용 중
+welcome-common-in-use-home-network-by = { $who }이(가) 로컬 네트워크 사용 중
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 welcome-common-in-use-usb = 스캐너와 USB 장치 사용 중
 
 # The same with the plugin's name.
-welcome-common-in-use-usb-by = { $who }이(가) 스캐너와 USB 장치를 사용 중
+welcome-common-in-use-usb-by = { $who }이(가) 스캐너와 USB 장치 사용 중
 # Line on pointing at the dots when the microphone is switched off and the program listening hears nothing.
 welcome-settings-common-and = { $rest } 및 { $last }
 # What goes between names in a list, before the last two.

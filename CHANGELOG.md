@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.33
+
+- The key to the dots uses the same words as Trindle, and a test holds them against Help.
+
 ## 0.2.32
 
 - Built on the toolkit whose copies mask folders as files and add very large sizes without overflow.

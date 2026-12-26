@@ -17,22 +17,22 @@ welcome-common-in-use-screen = سکرین ریکارڈ ہو رہی ہے
 welcome-common-in-use-screen-by = سکرین { $who } ریکارڈ کر رہا ہے
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = کوئی اور پروگرام ماؤس اور کی بورڈ استعمال کر رہا ہے
+welcome-common-in-use-input = ماؤس اور کی بورڈ مصروف ہیں
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } کی بورڈ اور ماؤس استعمال کر رہا ہے
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = کوئی پروگرام کاپی کی ہوئی فائلیں پڑھ رہا ہے
+welcome-common-in-use-files = نقل کی ہوئی فائلیں پڑھی جا رہی ہیں
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
-welcome-common-in-use-files-by = { $who } کاپی کی ہوئی فائلیں پڑھ رہا ہے
+welcome-common-in-use-files-by = { $who } نقل کی ہوئی فائلیں پڑھ رہا ہے
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
-welcome-common-in-use-home-network = گھر کا نیٹ ورک استعمال میں ہے
+welcome-common-in-use-home-network = مقامی نیٹ ورک استعمال میں
 
 # The same with the plugin's name.
-welcome-common-in-use-home-network-by = گھر کا نیٹ ورک { $who } کے استعمال میں ہے
+welcome-common-in-use-home-network-by = مقامی نیٹ ورک { $who } کے استعمال میں
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 welcome-common-in-use-usb = سکینرز اور USB آلات استعمال میں ہیں

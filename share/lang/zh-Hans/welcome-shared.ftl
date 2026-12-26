@@ -22,22 +22,22 @@ welcome-common-in-use-screen = 屏幕正在被录制
 welcome-common-in-use-screen-by = { $who } 正在录制屏幕
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = 另一个程序正在使用鼠标和键盘
+welcome-common-in-use-input = 鼠标键盘被占用
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
 welcome-common-in-use-input-by = { $who } 正在使用键盘和鼠标
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = 有程序正在读取复制的文件
+welcome-common-in-use-files = 复制的文件正在被读取
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } 正在读取复制的文件
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
-welcome-common-in-use-home-network = 家庭网络正在使用
+welcome-common-in-use-home-network = 本地网络使用中
 
 # The same with the plugin's name.
-welcome-common-in-use-home-network-by = { $who } 正在使用家庭网络
+welcome-common-in-use-home-network-by = { $who } 在用本地网络
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 welcome-common-in-use-usb = 扫描仪和 USB 设备正在使用

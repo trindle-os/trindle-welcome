@@ -17,22 +17,22 @@ welcome-common-in-use-screen = Layar sedang direkam
 welcome-common-in-use-screen-by = Layar sedang direkam oleh { $who }
 
 # Screen reader name of the input dot and its row, and the line shown on pointing at the dots, when no program is named: the mouse and keyboard are in another program's hands.
-welcome-common-in-use-input = Program lain sedang menggunakan mouse dan papan ketik
+welcome-common-in-use-input = Mouse dan papan ketik sibuk
 
 # Line on pointing at the dots, and its screen reader name, when programs have taken the mouse and keyboard. { $who } is the programs' names.
-welcome-common-in-use-input-by = { $who } sedang menggunakan papan ketik dan mouse
+welcome-common-in-use-input-by = { $who } sedang memakai papan ketik dan mouse
 
 # Screen reader name of the copied files dot and its row, and the line shown on pointing at the dots, when no program is named.
-welcome-common-in-use-files = Sebuah program sedang membaca file yang disalin
+welcome-common-in-use-files = File yang disalin sedang dibaca
 
 # Line on pointing at the dots, and its screen reader name, when programs read the files the person just copied. { $who } is the programs' names.
 welcome-common-in-use-files-by = { $who } sedang membaca file yang disalin
 
 # The ring's who-is-using-what row while a plugin reaches devices on the home network.
-welcome-common-in-use-home-network = Jaringan rumah sedang digunakan
+welcome-common-in-use-home-network = Jaringan lokal dipakai
 
 # The same with the plugin's name.
-welcome-common-in-use-home-network-by = Jaringan rumah sedang digunakan oleh { $who }
+welcome-common-in-use-home-network-by = Jaringan lokal dipakai oleh { $who }
 
 # The ring's who-is-using-what row while a plugin uses scanners and USB devices.
 welcome-common-in-use-usb = Pemindai dan perangkat USB sedang digunakan
