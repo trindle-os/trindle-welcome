@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.34
+
+- Help 0.9.1-beta.5.17 is the one pinned.
+
 ## 0.2.33
 
 - The key to the dots uses the same words as Trindle, and a test holds them against Help.
