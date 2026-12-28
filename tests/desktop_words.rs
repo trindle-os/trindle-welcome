@@ -1,18 +1,15 @@
-//! The English sheets use the words other desktops use (Trindle's spec/english-style.md, rule 15): space and maximum, not "room"; nothing that gives up, goes, stays, wants or lets go. Every message of the English sheets is read, comments skipped.
+//! The English sheets use the words other desktops use (Trindle's spec/english-style.md, rule 15).
 
 use std::path::Path;
 
-/// Phrases that never belong in the English, found as whole words, whatever the case.
 const BANNED: [&str; 30] = [
     "room for", "make room", "making room", "no room", "has room", "have room", "much work", "for good", "gave up", "gives up",
     "let go", "in a moment", "left it where", "stay where", "stays as it is", "where should they go",
     "just now", "very welcome", "strangers", "wouldn't install", "wants to", "waits there", "router refused", "good to know", "done for now", "ask me", "the trash", "trash", "yes, ask", "under crash reports",
 ];
 
-/// Messages that may hold a banned phrase: (key, phrase, why). None yet.
 const ALLOWED: &[(&str, &str, &str)] = &[];
 
-/// Whether `phrase` stands in `line` as whole words.
 fn found(line: &str, phrase: &str) -> bool {
     let lower = line.to_lowercase();
     lower.match_indices(phrase).any(|(at, _)| {
@@ -22,7 +19,6 @@ fn found(line: &str, phrase: &str) -> bool {
     })
 }
 
-/// The lines of the messages in a sheet, each with its key.
 fn lines_of(text: &str) -> Vec<(String, String)> {
     let mut key = String::new();
     let mut out = Vec::new();

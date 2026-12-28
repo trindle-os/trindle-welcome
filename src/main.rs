@@ -1,4 +1,4 @@
-//! Trindle Welcome: the tour at the first login, started as `trindle-welcome [--first]`.
+//! Trindle Welcome.
 
 mod common;
 mod host;

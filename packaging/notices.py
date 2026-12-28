@@ -1,4 +1,3 @@
-# Prints the licence notices of every crate built into the program, for the package's doc folder.
 import json, os, re, subprocess, sys
 
 root = sys.argv[1]

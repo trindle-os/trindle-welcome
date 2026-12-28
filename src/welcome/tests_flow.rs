@@ -107,8 +107,6 @@ fn each_app_with_a_code_name_is_shown_by_its_role() {
     assert!(!all.contains("Loupe") && !all.contains("Papers") && !all.contains("Celluloid"), "{all}");
 }
 
-/// Pictures of the new pages into the folder WELCOME_SHOTS names:
-/// `WELCOME_SHOTS=dir cargo test -- --ignored pictures_of_the_flow_pages`.
 #[test]
 #[ignore]
 fn pictures_of_the_flow_pages() {

@@ -13,7 +13,6 @@ fn scratch(tag: &str) -> PathBuf {
     dir
 }
 
-/// A whole install of `ids` in a Welcome opened afresh, as the window goes through it.
 fn install_in(dir: &Path, ids: &[&str], ok: bool) {
     let mut w = Welcome::new(None, false);
     w.settings = dir.to_path_buf();

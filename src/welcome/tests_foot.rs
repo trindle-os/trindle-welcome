@@ -1,4 +1,4 @@
-//! The window's foot: no version in its corner, and the page's own room beneath the buttons.
+//! The window's foot.
 
 use crate::toolkit::corner::KEY;
 use crate::toolkit::host::host;

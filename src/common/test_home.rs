@@ -1,13 +1,11 @@
-//! No test touches the person's real home: before any test runs, HOME and the XDG folders point into a scratch folder of this test process, so every path worked out from them (settings, reports waiting, the done mark, caches) is there too, whoever works it out.
+//! No test touches the person's real home.
 
 use std::path::PathBuf;
 
-/// The scratch home of this test process, under the target folder, which is never the person's own data.
 pub fn scratch_home() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/test-home").join(std::process::id().to_string())
 }
 
-/// Runs before `main`, while the process has one thread, so no test sees the real home. The real one is kept as REAL_HOME for the tests that read it on purpose.
 extern "C" fn isolate() {
     if let (Some(real), None) = (std::env::var_os("HOME"), std::env::var_os("REAL_HOME")) {
         std::env::set_var("REAL_HOME", real);
@@ -22,7 +20,6 @@ extern "C" fn isolate() {
     unsafe { libc::atexit(remove) };
 }
 
-/// The folder is named by process, so a child that ends removes only its own.
 extern "C" fn remove() {
     let _ = std::fs::remove_dir_all(scratch_home());
 }

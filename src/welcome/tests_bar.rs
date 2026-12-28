@@ -24,7 +24,6 @@ fn line(p: &Point) -> String {
     format!("{} {}", p.head, p.line)
 }
 
-/// Every word, spoken line and picture name a person meets with this desktop, page by page.
 fn everything(bar: bool) -> String {
     let mut w = with(bar);
     let desk = w.desk();
@@ -135,7 +134,6 @@ fn every_page_fits_its_window_and_every_picture_has_words_with_either_desktop() 
     }
 }
 
-/// The bar's pictures are drawn at every size and in both looks, with something on them.
 #[test]
 fn the_bars_pictures_are_drawn_at_every_size_in_both_looks() {
     let mut w = with(true);
@@ -164,8 +162,6 @@ fn the_desktop_is_the_bar_only_when_the_setting_says_bar() {
     assert_eq!(with(false).desk(), Desk::Ring(1));
 }
 
-/// With the bar the Welcome never starts `trindle-ring`: that opens the bar's menu, and the session keeps it
-/// shut at login (`greeting` in the main program's session/start.rs).
 #[test]
 fn closing_the_first_tour_greets_with_the_ring_and_with_the_bar_starts_nothing() {
     assert_eq!(greeting(true, false), Some(&["trindle-ring"][..]));
@@ -174,10 +170,8 @@ fn closing_the_first_tour_greets_with_the_ring_and_with_the_bar_starts_nothing()
     assert_eq!(greeting(false, true), None);
 }
 
-/// Words that only the ring's pages use: the circle, the edge that opens it, the apps round it.
 const RING_ONLY: [&str; 5] = ["ring", "circle", "edge", "round", "middle"];
 
-/// With `ring_style = bar` in the settings, no page but the choice names or shows only the ring.
 #[test]
 fn with_ring_style_bar_in_the_settings_no_page_speaks_only_of_the_ring() {
     let conf = BTreeMap::from([("ring_style".to_string(), "bar".to_string())]);
@@ -196,7 +190,6 @@ fn with_ring_style_bar_in_the_settings_no_page_speaks_only_of_the_ring() {
     assert_eq!(know_cards(w.desk())[2].0, Pic::BarEnd);
 }
 
-/// Whether a picture stands beside these words: one larger than a point's badge.
 fn pictured(n: &Node<Msg>, words: &str) -> bool {
     use crate::toolkit::widget::What;
     let large = |i: &Node<Msg>| matches!(i.what, What::Drawing { size, .. } if size.0 >= 64.0 && i.items().is_empty());

@@ -1,4 +1,4 @@
-//! Starting programs: one left to itself, and one whose output is read as it appears.
+//! Starting programs.
 
 use std::io::{BufRead, BufReader};
 use std::os::fd::OwnedFd;
@@ -6,7 +6,6 @@ use std::process::{Command, Stdio};
 
 pub use crate::toolkit::common::run::*;
 
-/// Fire and forget; false if it could not start. A program already open that is started again is handed a pass to come forward with.
 pub fn spawn(argv: &[&str]) -> bool {
     let program = argv.first().and_then(|p| find(p));
     let Some(program) = program else {
@@ -28,10 +27,8 @@ pub fn spawn(argv: &[&str]) -> bool {
     true
 }
 
-/// Where the system's own programs are. PATH is not asked: it can name a folder of the person's first.
 const SYSTEM: [&str; 2] = ["/usr/bin", "/usr/sbin"];
 
-/// The program's full path: as given, or found in the system's folders.
 pub fn find(program: &str) -> Option<std::path::PathBuf> {
     if program.contains('/') {
         return Some(program.into()).filter(|p: &std::path::PathBuf| p.is_file());
@@ -39,7 +36,6 @@ pub fn find(program: &str) -> Option<std::path::PathBuf> {
     SYSTEM.iter().map(|d| std::path::Path::new(d).join(program)).find(|p| p.is_file())
 }
 
-/// Flatpak and most programs write a line at a time only to a terminal; this makes them write each line as it comes.
 pub fn line_by_line<'a>(argv: &[&'a str]) -> Vec<&'a str> {
     let mut out = vec!["stdbuf", "-oL"];
     out.extend_from_slice(argv);
@@ -51,7 +47,6 @@ enum Heard {
     Ended(bool),
 }
 
-/// Runs it and reads its output line by line as it appears, what it prints and what it complains in the order written; `done` is told whether it succeeded.
 pub fn stream(argv: &[&str], on_line: impl Fn(&str) + 'static, done: impl FnOnce(bool) + 'static) {
     let mut done = Some(done);
     let id = wait_for(Box::new(move |v| match v.downcast::<Heard>().map(|h| *h) {
@@ -93,7 +88,6 @@ fn merged(argv: &[&str]) -> Option<(std::process::Child, OwnedFd)> {
     Some((child, read))
 }
 
-/// Runs it off the window's thread and calls `done(succeeded, printed, complained)` back on it.
 pub fn capture<F>(argv: &[&str], stdin: Option<&str>, done: F)
 where
     F: FnOnce(bool, String, String) + 'static,
@@ -137,7 +131,6 @@ mod tests {
         }
     }
 
-    /// Every program is started by way of `find`, never by a bare name.
     #[test]
     fn no_program_is_started_by_a_bare_name() {
         fn walk(dir: &std::path::Path, bare: &mut Vec<String>) {

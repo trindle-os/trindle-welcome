@@ -1,10 +1,4 @@
-//! The Welcome's pictures: real screenshots of Trindle with numbered marks
-//! that match the points beside them, the ring opening on a screen, the
-//! administrator password window, the in-use marks at the top of the
-//! screen and a sheet of changed words; with the bottom bar, the bar and its
-//! open menu drawn in place of the ring's screenshots. A picture that teaches a movement
-//! plays it once a run and then rests; with movement turned off it shows
-//! the finished moment, still.
+//! The Welcome's pictures.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,7 +15,6 @@ use crate::toolkit::theme::{self, Theme};
 use crate::toolkit::ui::{fill, rounded};
 use crate::toolkit::widget::{Pen, Rect};
 
-/// A screenshot the Welcome carries inside itself.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Photo {
     Ring,
@@ -38,7 +31,6 @@ pub enum Photo {
     KnowHelp,
 }
 
-/// What a Good to know card shows: a screenshot, or the right end of the bottom bar drawn.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Pic {
     Shot(Photo),
@@ -54,7 +46,6 @@ impl Pic {
     }
 }
 
-/// How many decoded screenshots are kept at once: the last page holds four.
 const KEPT: usize = 4;
 
 thread_local! {
@@ -79,8 +70,6 @@ impl Photo {
         }
     }
 
-    /// The screenshot, decoded the first time it is asked for; only the
-    /// last few are kept, so the pages already passed hold no memory.
     pub fn image(self) -> Option<Rc<DynamicImage>> {
         DECODED.with_borrow_mut(|kept| {
             if let Some(i) = kept.iter().position(|(p, _)| *p == self) {
@@ -98,7 +87,6 @@ impl Photo {
         })
     }
 
-    /// What the screen reader hears for it.
     pub fn words(self) -> &'static str {
         match self {
             Photo::Ring => t!("welcome-picture-ring-shot"),
@@ -153,8 +141,6 @@ fn words(canvas: &mut PixmapMut, pen: &Pen, text: &str, at: (f32, f32), size: f3
     pen.fonts.draw(canvas, &layout, (at.0 - layout.width / 2.0).round(), (at.1 - layout.height / 2.0).round(), ink);
 }
 
-/// Words from `at` as their top left, at `font` (size, weight), wrapped to
-/// `wide`; hands back how tall they came out.
 fn written(canvas: &mut PixmapMut, pen: &Pen, text: &str, at: (f32, f32), font: (f32, u16), wide: f32, ink: Colour) -> f32 {
     let (size, weight) = font;
     let style = Style { weight, ..Style::new(size) };
@@ -163,8 +149,6 @@ fn written(canvas: &mut PixmapMut, pen: &Pen, text: &str, at: (f32, f32), font: 
     layout.height
 }
 
-/// Words that start at `at.0` and are centred on `at.1`, at `font` (size,
-/// weight), made smaller if they would be wider than `room`.
 fn fitted(canvas: &mut PixmapMut, pen: &Pen, text: &str, at: (f32, f32), font: (f32, u16), room: f32, ink: Colour) {
     let (size, weight) = font;
     let wide = pen.fonts.layout(text, &Style { weight, ..Style::new(size) }, None).width;
@@ -174,7 +158,6 @@ fn fitted(canvas: &mut PixmapMut, pen: &Pen, text: &str, at: (f32, f32), font: (
     pen.fonts.draw(canvas, &layout, at.0.round(), (at.1 - layout.height / 2.0).round(), ink);
 }
 
-/// How far `t` seconds is through the stretch from `from` to `to`, eased.
 fn between(t: f32, from: f32, to: f32, ease: Ease) -> f32 {
     if to <= from {
         return if t >= to { 1.0 } else { 0.0 };
@@ -182,7 +165,6 @@ fn between(t: f32, from: f32, to: f32, ease: Ease) -> f32 {
     ease.at((t - from) / (to - from))
 }
 
-/// How open something is that opens over `open` and closes over `close`.
 fn opened(t: f32, open: (f32, f32), close: (f32, f32)) -> f32 {
     between(t, open.0, open.1, Ease::Out) * (1.0 - between(t, close.0, close.1, Ease::Cubic))
 }
@@ -191,8 +173,6 @@ fn lerp(a: (f32, f32), b: (f32, f32), k: f32) -> (f32, f32) {
     (a.0 + (b.0 - a.0) * k, a.1 + (b.1 - a.1) * k)
 }
 
-/// The largest rectangle of `aspect` (width over height) that fits `room`,
-/// centred in it.
 fn fit(room: Rect, aspect: f32) -> Rect {
     let (mut w, mut h) = (room.w, room.w / aspect);
     if h > room.h {
@@ -206,7 +186,6 @@ fn whole(canvas: &PixmapMut) -> Rect {
     Rect { x: 0.0, y: 0.0, w: canvas.width() as f32, h: canvas.height() as f32 }
 }
 
-/// Paints with everything kept inside `r`, its corners rounded by `round`.
 fn clipped(canvas: &mut PixmapMut, r: Rect, round: f32, draw: impl FnOnce(&mut PixmapMut)) {
     let (w, h) = (canvas.width(), canvas.height());
     let Some(mut mask) = tiny_skia::Mask::new(w, h) else { return draw(canvas) };
@@ -218,8 +197,6 @@ fn clipped(canvas: &mut PixmapMut, r: Rect, round: f32, draw: impl FnOnce(&mut P
     canvas.draw_pixmap(0, 0, layer.as_ref(), &tiny_skia::PixmapPaint::default(), Transform::identity(), Some(&mask));
 }
 
-/// A screenshot as large as `room` allows, its corners rounded and edged
-/// in the card's line. Hands back where it went.
 fn photo_in(canvas: &mut PixmapMut, pen: &Pen, photo: Photo, room: Rect, drawn: &Drawn) -> Option<Rect> {
     let img = photo.image()?;
     let at = fit(room, img.width() as f32 / img.height().max(1) as f32);
@@ -232,8 +209,6 @@ fn photo_in(canvas: &mut PixmapMut, pen: &Pen, photo: Photo, room: Rect, drawn: 
     Some(at)
 }
 
-/// A numbered mark: the number on a rounded square of the highlight,
-/// edged in the page's colour so it stands off any screenshot.
 pub fn number(canvas: &mut PixmapMut, pen: &Pen, n: usize, at: (f32, f32), r: f32) {
     let (t, s) = (pen.theme, pen.scale);
     let edge = 2.0 * s;
@@ -244,16 +219,12 @@ pub fn number(canvas: &mut PixmapMut, pen: &Pen, n: usize, at: (f32, f32), r: f3
     numeral(canvas, pen, n, at, r * 1.1, t.on_accent);
 }
 
-/// A number centred on `at`, `size` pixels high, in the heading's weight.
 pub fn numeral(canvas: &mut PixmapMut, pen: &Pen, n: usize, at: (f32, f32), size: f32, ink: Colour) {
     words(canvas, pen, &n.to_string(), at, size, theme::sheet().heading.1, ink);
 }
 
-/// The radius of a numbered mark.
 pub const MARK: f32 = 13.0;
 
-/// A screenshot with its numbered marks, each at a share of its width and
-/// height, so they land on the same spot at any size.
 pub fn shot(canvas: &mut PixmapMut, pen: &Pen, photo: Photo, marks: &[(f32, f32)], drawn: &Drawn) {
     let Some(at) = photo_in(canvas, pen, photo, whole(canvas), drawn) else { return };
     for (i, (x, y)) in marks.iter().enumerate() {
@@ -261,8 +232,6 @@ pub fn shot(canvas: &mut PixmapMut, pen: &Pen, photo: Photo, marks: &[(f32, f32)
     }
 }
 
-/// An answer's picture on the first page: its sign, large and in the
-/// highlight, on a panel of the page's colour filling the room.
 pub fn level(canvas: &mut PixmapMut, pen: &Pen, icon: &str) {
     let (t, r) = (pen.theme, whole(canvas));
     fill(canvas, r, theme::corner_px(theme::Part::Badge, r.w.min(r.h), pen.scale), t.bg);
@@ -273,10 +242,8 @@ pub fn level(canvas: &mut PixmapMut, pen: &Pen, icon: &str) {
                            side as u32, whole_scale as u32, t.accent);
 }
 
-/// How much of its panel's shorter side an answer's sign takes.
 const LEVEL_SIGN: f32 = 0.6;
 
-/// The pointer, its tip at `at`, `unit` pixels to a point of its drawing.
 fn pointer(canvas: &mut PixmapMut, t: &Theme, at: (f32, f32), unit: f32) {
     let shape = [(0.0, 0.0), (0.0, 17.0), (4.2, 13.2), (7.2, 19.6), (9.6, 18.6), (6.7, 12.2), (12.2, 12.2)];
     let mut pb = PathBuilder::new();
@@ -291,7 +258,6 @@ fn pointer(canvas: &mut PixmapMut, t: &Theme, at: (f32, f32), unit: f32) {
     canvas.stroke_path(&path, &paint(t.bg), &line, Transform::identity(), None);
 }
 
-/// A click spreading out from `at`, `k` of the way through.
 fn ripple(canvas: &mut PixmapMut, t: &Theme, at: (f32, f32), k: f32, unit: f32) {
     if k <= 0.0 || k >= 1.0 {
         return;
@@ -299,7 +265,6 @@ fn ripple(canvas: &mut PixmapMut, t: &Theme, at: (f32, f32), k: f32, unit: f32) 
     circle(canvas, at, unit * (4.0 + 18.0 * k), with_alpha(t.accent, 0.7 * (1.0 - k)));
 }
 
-/// A key with `label` on it, pressed `down` of the way.
 fn key(canvas: &mut PixmapMut, pen: &Pen, r: Rect, label: &str, down: f32) {
     let (t, s) = (pen.theme, pen.scale);
     fill(canvas, r, 8.0 * s, theme::mix(t.raised, t.accent, down));
@@ -307,10 +272,6 @@ fn key(canvas: &mut PixmapMut, pen: &Pen, r: Rect, label: &str, down: f32) {
     words(canvas, pen, label, (r.x + r.w / 2.0, r.y + r.h / 2.0), (r.h * 0.36).min(18.0 * s), theme::sheet().heading.1, ink);
 }
 
-/// The open-the-ring page's moment `t` seconds into its run, or its
-/// finished moment when `t` is None: how far the pointer has gone to the
-/// edge, how open the ring is, how far the click has spread, how far the
-/// Super key is pressed, and how many clicks have been made.
 fn ring_moment(t: Option<f32>, clicks: u8) -> (f32, f32, f32, f32) {
     match t {
         None => (1.0, 1.0, 0.0, 0.0),
@@ -327,10 +288,6 @@ fn ring_moment(t: Option<f32>, clicks: u8) -> (f32, f32, f32, f32) {
     }
 }
 
-/// The open-the-ring page: Trindle's own wallpaper on a screen; the pointer
-/// goes to the top edge and clicks (twice, when the edge is set to a double
-/// click), and the real ring opens in the middle; then the Super key, drawn
-/// under the screen, opens it again.
 pub fn open_ring(canvas: &mut PixmapMut, pen: &Pen, t: Option<f32>, clicks: u8, wall: &Drawn, ring: &Drawn) {
     let (th, s) = (pen.theme, pen.scale);
     let all = whole(canvas);
@@ -363,31 +320,25 @@ pub fn open_ring(canvas: &mut PixmapMut, pen: &Pen, t: Option<f32>, clicks: u8, 
     key(canvas, pen, Rect { x: all.x + (all.w - kw) / 2.0, y: all.y + all.h - key_h, w: kw, h: key_h }, "Super", press);
 }
 
-/// Where the bar picture's numbered marks sit, as shares of the screen it draws: the apps in the menu, its
-/// sliders and switches, the time at the right end of the bar, and the menu button at the left end.
 pub const BAR_APPS: (f32, f32) = (0.676, 0.44);
 pub const BAR_SWITCHES: (f32, f32) = (0.29, 0.45);
 pub const BAR_TIME: (f32, f32) = (BAR_CLOCK, 0.83);
 pub const BAR_MENU_BUTTON: (f32, f32) = (BAR_MENU_X, 0.83);
 
-/// The bar's top, the menu's left, right and top, the menu button's and the clock's places, as shares of the screen.
 const BAR_TOP: f32 = 0.90;
 const MENU: (f32, f32, f32) = (0.08, 0.85, 0.30);
 const BAR_MENU_X: f32 = 0.04;
 const BAR_CLOCK: f32 = 0.90;
 
-/// A rectangle of the screen `glass`, from shares of its width and height.
 fn part(glass: Rect, (x0, y0): (f32, f32), (x1, y1): (f32, f32)) -> Rect {
     Rect { x: glass.x + glass.w * x0, y: glass.y + glass.h * y0, w: glass.w * (x1 - x0), h: glass.h * (y1 - y0) }
 }
 
-/// An icon centred on `at`, `side` pixels across.
 fn sign(canvas: &mut PixmapMut, pen: &Pen, icon: &str, at: (f32, f32), side: f32, ink: Colour) {
     let px = side.round().max(1.0);
     let _ = pen.icons.draw(canvas, icon, (at.0 - px / 2.0).round() as i32, (at.1 - px / 2.0).round() as i32, px as u32, 1, ink);
 }
 
-/// The open menu's left column: two sliders, then three switches.
 fn bar_menu_controls(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
     let (t, s) = (pen.theme, pen.scale);
     for (y, share) in [(0.40, 0.7), (0.50, 0.4)] {
@@ -406,7 +357,6 @@ fn bar_menu_controls(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
     }
 }
 
-/// The open menu: its left column, a thin line, and the apps as a grid of tiles with names.
 fn bar_menu(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
     let (t, s) = (pen.theme, pen.scale);
     let menu = part(glass, (MENU.0, MENU.2), (MENU.1, BAR_TOP + 0.03));
@@ -425,7 +375,6 @@ fn bar_menu(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
     }
 }
 
-/// One button of the bar: its icon, on a backing when it is the one pressed.
 fn bar_button(c: &mut PixmapMut, pen: &Pen, at: (f32, f32), side: f32, icon: &str, pressed: bool) {
     if pressed {
         fill(c, Rect { x: at.0 - side / 2.0, y: at.1 - side / 2.0, w: side, h: side }, 8.0 * pen.scale, pen.theme.raised);
@@ -433,7 +382,6 @@ fn bar_button(c: &mut PixmapMut, pen: &Pen, at: (f32, f32), side: f32, icon: &st
     sign(c, pen, icon, at, side * 0.62, pen.theme.fg);
 }
 
-/// The bar along the foot: the menu button, favourites, one window's button, the tools, the clock and power.
 fn bar_strip(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
     let (t, s) = (pen.theme, pen.scale);
     let strip = part(glass, (0.0, BAR_TOP), (1.0, 1.0));
@@ -461,7 +409,6 @@ fn bar_strip(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
     bar_button(c, pen, (x(0.965), cy), side, "system-shutdown-symbolic", false);
 }
 
-/// The bar and its open menu on a screen, kept inside the screen's rounded corners.
 fn bar_screen(canvas: &mut PixmapMut, pen: &Pen, glass: Rect) {
     clipped(canvas, glass, 10.0 * pen.scale, |c| {
         bar_menu(c, pen, glass);
@@ -469,8 +416,6 @@ fn bar_screen(canvas: &mut PixmapMut, pen: &Pen, glass: Rect) {
     });
 }
 
-/// The first page with the bar: Trindle's wallpaper with the bar along its foot and its menu open, numbered
-/// marks at the shares of the screen the bar's parts are drawn at.
 pub fn bar_shot(canvas: &mut PixmapMut, pen: &Pen, marks: &[(f32, f32)], wall: &Drawn) {
     let Some(glass) = photo_in(canvas, pen, Photo::Wallpaper, whole(canvas), wall) else { return };
     bar_screen(canvas, pen, glass);
@@ -479,8 +424,6 @@ pub fn bar_shot(canvas: &mut PixmapMut, pen: &Pen, marks: &[(f32, f32)], wall: &
     }
 }
 
-/// The open-the-menu page: the screen as `bar_shot` draws it, the pointer on the menu button, and the Super
-/// key under the screen. Still, as the menu is shown open.
 pub fn open_bar(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
     let (th, s) = (pen.theme, pen.scale);
     let all = whole(canvas);
@@ -494,7 +437,6 @@ pub fn open_bar(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
     key(canvas, pen, Rect { x: all.x + (all.w - kw) / 2.0, y: all.y + all.h - key_h, w: kw, h: key_h }, "Super", 0.0);
 }
 
-/// The right end of the bar, close up: the tools, with Settings and Apps in the highlight, then the clock and power.
 pub fn bar_end(canvas: &mut PixmapMut, pen: &Pen) {
     let (t, s) = (pen.theme, pen.scale);
     let all = whole(canvas);
@@ -518,10 +460,8 @@ pub fn bar_end(canvas: &mut PixmapMut, pen: &Pen) {
     sign(canvas, pen, "system-shutdown-symbolic", (strip.x + step * 7.0, cy), side * 0.6, t.fg);
 }
 
-/// The letters of the typing example, and the one app of it that matches them: Apps is always installed.
 const TYPED: (&str, &str) = ("ap", "Apps");
 
-/// A square of the typing example: lit with the Apps icon and its name under it, or dimmed.
 fn found(canvas: &mut PixmapMut, pen: &Pen, at: (f32, f32), side: f32, lit: bool) {
     let t = pen.theme;
     let r = Rect { x: at.0 - side / 2.0, y: at.1 - side / 2.0, w: side, h: side };
@@ -537,7 +477,6 @@ fn found(canvas: &mut PixmapMut, pen: &Pen, at: (f32, f32), side: f32, lit: bool
     words(canvas, pen, TYPED.1, (at.0, r.y + side + size * 0.75), size, theme::sheet().heading.1, t.fg);
 }
 
-/// Typing with the ring open: the letters in its middle, the match lit and the other places dimmed.
 pub fn typed_ring(canvas: &mut PixmapMut, pen: &Pen) {
     let (t, all) = (pen.theme, whole(canvas));
     let (cx, cy, d) = (all.w / 2.0, all.h / 2.0, all.w.min(all.h));
@@ -549,7 +488,6 @@ pub fn typed_ring(canvas: &mut PixmapMut, pen: &Pen) {
     words(canvas, pen, TYPED.0, (cx, cy + d * 0.07), d * 0.25, theme::sheet().page_title.1, t.fg);
 }
 
-/// Typing with the bar's menu open: the letters where its left column was, the match lit and the rest dimmed.
 pub fn typed_menu(canvas: &mut PixmapMut, pen: &Pen) {
     let (t, all) = (pen.theme, whole(canvas));
     let d = all.w.min(all.h);
@@ -562,7 +500,6 @@ pub fn typed_menu(canvas: &mut PixmapMut, pen: &Pen) {
     }
 }
 
-/// A Good to know card's picture: a screenshot, or the bar's right end drawn.
 pub fn know(canvas: &mut PixmapMut, pen: &Pen, pic: Pic, drawn: &Drawn) {
     match pic {
         Pic::Shot(photo) => shot(canvas, pen, photo, &[], drawn),
@@ -570,8 +507,6 @@ pub fn know(canvas: &mut PixmapMut, pen: &Pen, pic: Pic, drawn: &Drawn) {
     }
 }
 
-/// One of the in-use marks: a half circle hung from `top`, its flat side
-/// on the screen's top edge, in its kind's colour.
 fn half_circle(canvas: &mut PixmapMut, (x, top): (f32, f32), r: f32, c: Colour) {
     let mut pb = PathBuilder::new();
     pb.move_to(x - r, top);
@@ -589,16 +524,12 @@ pub fn kind_colour(kind: crate::common::in_use::Kind, light: bool) -> Colour {
     Colour { r: r as f32, g: g as f32, b: b as f32, a: 1.0 }
 }
 
-/// A key's swatch: the kind's half circle, its flat side at the top.
 pub fn swatch(canvas: &mut PixmapMut, pen: &Pen, kind: crate::common::in_use::Kind) {
     let (w, h) = (canvas.width() as f32, canvas.height() as f32);
     let r = (w / 2.0).min(h);
     half_circle(canvas, (w / 2.0, (h - r) / 2.0), r, kind_colour(kind, pen.theme.light));
 }
 
-/// The marks page: the top of a screen, close up, with Trindle's
-/// wallpaper and a window under it, and three marks hung from the middle
-/// of the top edge.
 pub fn marks(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
     use crate::common::in_use::Kind;
     let (t, s) = (pen.theme, pen.scale);
@@ -621,8 +552,6 @@ pub fn marks(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
     });
 }
 
-/// The your-own-words page: a sheet with what Trindle says on the left and
-/// your words on the right, its first row being changed.
 pub fn sheet(canvas: &mut PixmapMut, pen: &Pen, rows: &[(&str, &str)]) {
     let (t, s) = (pen.theme, pen.scale);
     let all = whole(canvas);
@@ -656,9 +585,6 @@ pub fn sheet(canvas: &mut PixmapMut, pen: &Pen, rows: &[(&str, &str)]) {
     }
 }
 
-/// The administrator password window as Trindle draws it, over a dimmed
-/// screen: its head, what is asked for, the password box with dots, and
-/// Cancel and Allow.
 pub fn admin(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
     let (t, s) = (pen.theme, pen.scale);
     let Some(glass) = photo_in(canvas, pen, Photo::Wallpaper, whole(canvas), wall) else { return };
@@ -705,8 +631,6 @@ pub fn admin(canvas: &mut PixmapMut, pen: &Pen, wall: &Drawn) {
     let _ = pen.icons.draw(canvas, "window-close-symbolic", (cancel.0 - cross / 2.0).round() as i32, (cancel.1 - cross / 2.0).round() as i32, cross as u32, 1, t.fg);
 }
 
-/// An app's picture when it has no icon of its own: its first letter on a
-/// colour picked from its name, so it is always the same one.
 pub fn letter(canvas: &mut PixmapMut, pen: &Pen, name: &str) {
     let (w, h) = (canvas.width() as f32, canvas.height() as f32);
     let n = name.bytes().fold(0u32, |h, b| h.wrapping_mul(31).wrapping_add(b.into()));

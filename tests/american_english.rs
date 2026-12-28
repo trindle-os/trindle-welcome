@@ -4,7 +4,6 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use trindle_toolkit::lang::{folder_files, load, tags_of, Bundle, Catalogue};
 
-/// Beginnings of the British words the American folder replaces, and whole words that are British alone.
 const BRITISH_STARTS: [&str; 22] = ["colour", "licence", "grey", "favour", "centre", "aeroplane", "cancell", "catalogue", "dialogue", "behaviour", "travell",
                                     "labell", "organis", "recognis", "minimis", "maximis", "customis", "initialis", "synchronis", "personalis", "authoris", "optimis"];
 const BRITISH_WORDS: [&str; 7] = ["bin", "tick", "ticks", "whilst", "amongst", "towards", "learnt"];
@@ -13,7 +12,6 @@ fn lang_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("share/lang")
 }
 
-/// The words of each message in the `.ftl` files of `dir`, by key, without the names of values.
 fn message_words(dir: &str) -> BTreeMap<String, String> {
     let mut all = BTreeMap::new();
     for (_, text) in folder_files(&lang_dir().join(dir)) {
@@ -41,7 +39,6 @@ fn message_words(dir: &str) -> BTreeMap<String, String> {
     all
 }
 
-/// The British form `text` holds, if any.
 fn british(text: &str) -> Option<String> {
     let low = text.to_lowercase();
     low.split(|c: char| !c.is_alphabetic()).find(|w| BRITISH_STARTS.iter().any(|b| w.starts_with(b)) || BRITISH_WORDS.contains(w)).map(str::to_string)
@@ -73,7 +70,6 @@ fn the_british_check_sees_the_forms_and_leaves_ordinary_words() {
     assert!(british("Raise the noise, otherwise promise").is_none());
 }
 
-/// What the Welcome shows for `key` when the person's language is `locale`.
 fn shown(locale: &str, key: &str) -> &'static str {
     let english: Vec<(String, String)> = folder_files(&lang_dir().join("en"));
     let files: Vec<(&str, &str)> = english.iter().map(|(n, t)| (n.as_str(), t.as_str())).collect();

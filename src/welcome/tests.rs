@@ -25,7 +25,6 @@ fn at(page: Page) -> usize {
     PAGES.iter().position(|p| *p == page).expect("a page")
 }
 
-/// What the page says and names, in reading order.
 fn said(w: &Welcome) -> Vec<String> {
     w.view().said()
 }
@@ -176,7 +175,6 @@ fn only_apps_in_flathubs_catalogue_are_offered_once_it_is_read() {
     assert!(said(&w).contains(&"Brave".to_string()));
 }
 
-/// Every node of a page, depth first.
 fn walk(n: &Node<Msg>, each: &mut impl FnMut(&Node<Msg>)) {
     each(n);
     n.items().iter().for_each(|i| walk(i, each));
@@ -202,7 +200,6 @@ fn every_page_has_its_name_one_sentence_and_its_step() {
     assert!(said(&w).contains(&"button: Close".to_string()) && said(&w).contains(&"button: Back".to_string()));
 }
 
-/// The picked tile is shown by its filled + only: no card is lit.
 #[test]
 fn a_picked_app_is_shown_by_its_button_alone() {
     let mut w = welcome();
@@ -235,8 +232,6 @@ fn each_kind_of_app_is_a_card_with_a_head() {
     }
 }
 
-/// While apps go in, the standard ring with its percentage is in the foot,
-/// and it turns without a number until the first word comes back.
 #[test]
 fn install_progress_is_the_standard_ring_in_the_foot() {
     let mut w = welcome();
@@ -264,7 +259,6 @@ fn a_failed_install_can_be_tried_again_with_the_same_apps() {
     assert!(w.installing());
 }
 
-/// No picture is one of those taken before beta 5, which had old names, an old look or a laptop's name in them.
 #[test]
 fn no_picture_is_from_before_beta_5() {
     const OLD: [u64; 9] = [
@@ -285,7 +279,6 @@ fn no_picture_is_from_before_beta_5() {
     }
 }
 
-/// Every big picture tells the screen reader what it shows.
 #[test]
 fn every_picture_has_words() {
     fn check(n: &Node<Msg>, page: Page) {
@@ -301,8 +294,6 @@ fn every_picture_has_words() {
     }
 }
 
-/// No page ever scrolls: each fits the smallest window it is laid out for,
-/// and the house size.
 #[test]
 fn every_page_fits_without_scrolling() {
     let look = theme::welcome();
@@ -350,9 +341,6 @@ fn shown_once_then_from_all_apps() {
     assert!(!entry.contains("NoDisplay"));
 }
 
-/// Paints every page, as the window shows it on a 1280 by 800 screen and on
-/// a Framework's 2256 by 1504 at 175%, into the folder WELCOME_SHOTS names; with WELCOME_BAR set, as a desktop with
-/// the bottom bar shows them.
 #[test]
 #[ignore]
 fn pictures_of_every_page() {
@@ -422,11 +410,6 @@ fn the_plugins_page_shows_what_the_catalogue_offers_and_names_none_itself() {
     assert!(!after.contains("Four") && !after.contains(no_plugins_yet()), "{after}");
 }
 
-/// Nothing once painted Welcome for the table of pairs. Every page of it,
-/// with plugins offered on theirs, is painted in the dark look and the
-/// light with each of the twenty highlights; every word and icon really
-/// drawn must stand its floor from the colour really under it and be a
-/// pair the table of pairs holds.
 #[test]
 fn welcome_draws_only_pairs_the_table_holds() {
     use crate::toolkit::theme::drawn;
@@ -462,8 +445,6 @@ fn the_marks_page_shows_each_kind_with_its_words_and_where_the_marks_are() {
     assert!(pictures::marks_words().contains("half circles"), "the marks are half circles now, not dots");
 }
 
-/// The three sizes the page is shown at: 1280 by 800, 175 per cent of a
-/// 2256 by 1504 screen, and the least the window goes to.
 fn marks_sizes() -> Vec<((u32, u32), f32, &'static str)> {
     let look = theme::welcome();
     let size = |screen: (f32, f32)| {
@@ -484,8 +465,6 @@ fn paint_marks(size: (u32, u32), scale: f32, light: bool) -> tiny_skia::Pixmap {
     pix
 }
 
-/// The picture holds the marks, drawn in each kind's colour from the one
-/// table, at every size and in either look.
 #[test]
 fn the_marks_are_drawn_in_the_tables_colours_at_every_size() {
     use crate::common::in_use::Kind;
@@ -503,8 +482,6 @@ fn the_marks_are_drawn_in_the_tables_colours_at_every_size() {
     }
 }
 
-/// Pictures of the page for looking at: `cargo test -- --ignored shoot_the_marks`,
-/// TRINDLE_SHOTS the folder.
 #[test]
 #[ignore]
 fn shoot_the_marks() {
@@ -576,7 +553,6 @@ fn used_trindle_closes_the_tour_and_marks_it_seen() {
     assert_eq!(w.page, 0, "it does not go on");
 }
 
-/// The compiler makes every page give a mark; this checks both marks are in use and each page is listed once.
 #[test]
 fn every_page_is_listed_once_and_both_marks_are_used() {
     let mut seen = Vec::new();
@@ -628,7 +604,6 @@ fn an_app_whose_own_id_ends_in_desktop_keeps_its_icon_in_the_catalogue() {
     assert!(apps.contains_key("org.old.Thing"));
 }
 
-/// The firewall page, for looking at: `cargo test -- --ignored shoot_the_firewall_page`.
 #[test]
 #[ignore]
 fn shoot_the_firewall_page() {
@@ -644,8 +619,6 @@ fn shoot_the_firewall_page() {
     pix.save_png(out.join("welcome-firewall.png")).unwrap();
 }
 
-/// Opened offline, the apps have no icons yet; when the internet comes the
-/// catalogue is read again, once, and never while a read is under way.
 #[test]
 fn the_catalogue_is_read_again_when_the_internet_comes() {
     let mut w = welcome();
@@ -662,9 +635,6 @@ fn the_catalogue_is_read_again_when_the_internet_comes() {
     assert!(!w.wants_catalogue(true), "it was online already");
 }
 
-/// Every app offered has its own icon in the Welcome, a real PNG, and the
-/// package installs them where the Welcome looks; so the apps show their
-/// icons offline, before Flathub's catalogue is read.
 #[test]
 fn every_app_offered_carries_its_own_icon() {
     let here = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -678,8 +648,6 @@ fn every_app_offered_carries_its_own_icon() {
     assert!(deb.contains(&format!("$stage{}", super::view::OWN_ICONS)), "the package does not install the icons");
 }
 
-/// Offline, going forward to the apps shows the way to connect first, every
-/// time; a connection goes on to the apps and Skip ends the tour.
 #[test]
 fn offline_the_way_to_connect_comes_before_the_apps() {
     let mut w = welcome();
@@ -706,7 +674,6 @@ fn offline_the_way_to_connect_comes_before_the_apps() {
     assert!(!w.connect && w.page == apps, "online, the way to connect showed");
 }
 
-/// Pictures of the choose-apps page with Flatpak on and off, into the folder WELCOME_SHOTS names.
 #[test]
 #[ignore]
 fn shoot_the_apps_page_with_flatpak_on_and_off() {

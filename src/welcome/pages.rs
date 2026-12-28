@@ -1,13 +1,10 @@
-//! The pages of the tour and what each offers: the apps on the first pages, the cards of what is worth knowing, and how far the person has got.
+//! The pages of the tour and what each offers.
 
 use crate::toolkit::t;
 
 use super::plugins::Offer;
 use super::Offered;
 
-/// The apps offered, by kind, as (kind, its icon, [(Flathub id, name)]).
-/// Nothing is picked to begin with; once Flathub's catalogue is read, an app
-/// not in it is left out. App names are names, not words.
 pub(super) type Kinds = Vec<(&'static str, &'static str, Vec<(&'static str, &'static str)>)>;
 
 pub(super) fn first_apps() -> Kinds {
@@ -37,20 +34,14 @@ pub(super) fn more_apps() -> Kinds {
     ]
 }
 
-/// How many plugins the Plugins page shows: the first few the catalogue
-/// offers, whatever they are. None is named here.
 const PLUGINS_SHOWN: usize = 3;
 
-/// The first few plugins of a catalogue, as the page shows them.
 pub(super) fn offered(offers: &[Offer]) -> Vec<Offered> {
     offers.iter().take(PLUGINS_SHOWN)
         .map(|o| Offered { icon: o.icon.clone(), name: o.name.clone(), line: o.summary.clone() })
         .collect()
 }
 
-/// One point beside a page's picture: where its number sits on the
-/// picture, as shares of its width and height, or none when it has no
-/// place there and shows its icon instead; its head and its line.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Point {
     pub at: Option<(f32, f32)>,
@@ -67,14 +58,10 @@ const fn plain(icon: &'static str, head: &'static str, line: &'static str) -> Po
     Point { at: None, icon, head, line }
 }
 
-/// Where a page's numbered marks sit on its picture, in the order they are
-/// numbered.
 pub(super) fn marks(points: &[Point]) -> Vec<(f32, f32)> {
     points.iter().filter_map(|p| p.at).collect()
 }
 
-/// What the desktop has: the ring, which the edge opens with this many
-/// clicks, or the bottom bar, whose menu a button or the Super key opens.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Desk {
     Ring(u8),
@@ -87,14 +74,12 @@ impl Desk {
     }
 }
 
-/// The ring's message, or the bar's when the desktop has the bar.
 macro_rules! either {
     ($desk:expr, $ring:literal, $bar:literal) => {
         if $desk.bar() { t!($bar) } else { t!($ring) }
     };
 }
 
-/// The ring, as it is: what each numbered part is.
 fn ring_points() -> Vec<Point> {
     vec![
         marked(0.86, 0.37, "view-app-grid-symbolic", t!("welcome-hello-apps"), t!("welcome-hello-apps-line")),
@@ -104,8 +89,6 @@ fn ring_points() -> Vec<Point> {
     ]
 }
 
-/// The bottom bar and its open menu: what each numbered part is, in the
-/// order of the ring's, on the same places as the picture draws them.
 fn bar_points() -> Vec<Point> {
     use super::pictures::{BAR_APPS, BAR_MENU_BUTTON, BAR_SWITCHES, BAR_TIME};
     vec![
@@ -116,8 +99,6 @@ fn bar_points() -> Vec<Point> {
     ]
 }
 
-/// Finding an app by typing, first and with its own picture; then opening
-/// the menu by its button or by the key, and closing it.
 fn open_menu_points() -> Vec<Point> {
     vec![
         plain("input-keyboard-symbolic", t!("welcome-ring-type-bar"), t!("welcome-ring-type-line-bar")),
@@ -127,9 +108,6 @@ fn open_menu_points() -> Vec<Point> {
     ]
 }
 
-/// Finding any app by typing, first and with its own picture; then opening
-/// the ring by the edge, with the clicks the edge is set to, or by the key,
-/// and closing it.
 fn open_points(clicks: u8) -> Vec<Point> {
     let (click, line) = if clicks > 1 {
         (t!("welcome-ring-click-two"), t!("welcome-ring-click-line"))
@@ -145,7 +123,6 @@ fn open_points(clicks: u8) -> Vec<Point> {
     ]
 }
 
-/// Files and folders, as any Linux desktop has them, marked on Folders.
 fn files_points() -> Vec<Point> {
     vec![
         marked(0.25, 0.079, "go-home-symbolic", t!("welcome-files-home"), t!("welcome-files-home-line")),
@@ -155,7 +132,6 @@ fn files_points() -> Vec<Point> {
     ]
 }
 
-/// Where software comes from on Linux, marked on Apps.
 fn software_points() -> Vec<Point> {
     vec![
         marked(0.56, 0.05, "system-search-symbolic", t!("welcome-software-search"), t!("welcome-software-search-line")),
@@ -165,7 +141,6 @@ fn software_points() -> Vec<Point> {
     ]
 }
 
-/// Plugins: where they are and what each may do.
 pub(super) fn plugin_points() -> Vec<Point> {
     vec![
         plain("view-app-grid-symbolic", t!("welcome-plugins-in-apps"), t!("welcome-plugins-in-apps-line")),
@@ -173,9 +148,6 @@ pub(super) fn plugin_points() -> Vec<Point> {
     ]
 }
 
-/// What each answer to the first question shows: the page names it adds
-/// for someone new to Linux, a few of Trindle's own for someone who knows
-/// Linux, and nothing for someone who knows Trindle.
 pub(super) fn level_topics(level: Level, desk: Desk) -> Vec<&'static str> {
     match level {
         Level::New => PAGES.iter().filter(|p| p.mark() == Mark::LinuxBasics).map(|p| p.title(desk)).collect(),
@@ -184,7 +156,6 @@ pub(super) fn level_topics(level: Level, desk: Desk) -> Vec<&'static str> {
     }
 }
 
-/// Why the computer sometimes asks for a password.
 fn admin_points() -> Vec<Point> {
     vec![
         plain("dialog-password-symbolic", t!("welcome-admin-why"), t!("welcome-admin-why-line")),
@@ -194,7 +165,6 @@ fn admin_points() -> Vec<Point> {
     ]
 }
 
-/// Crash reports: what a report holds and what it never does.
 pub(super) fn report_points() -> Vec<Point> {
     vec![
         plain("avatar-default-symbolic", t!("welcome-reports-anon"), t!("welcome-reports-anon-line")),
@@ -202,8 +172,6 @@ pub(super) fn report_points() -> Vec<Point> {
     ]
 }
 
-/// The firewall: what it does on, that ports are then closed, and where to
-/// open one.
 pub(super) fn firewall_points() -> Vec<Point> {
     vec![
         plain("security-high-symbolic", t!("welcome-firewall-on"), t!("welcome-firewall-on-line")),
@@ -211,14 +179,12 @@ pub(super) fn firewall_points() -> Vec<Point> {
     ]
 }
 
-/// The marks at the top of the screen: where they are, and what a mark says.
 fn marks_points() -> Vec<Point> {
     vec![
         marked(0.0, 0.0, "dialog-information-symbolic", t!("welcome-marks-where"), t!("welcome-marks-where-line")),
     ]
 }
 
-/// Snapshots, marked on Settings' Snapshots page.
 fn snapshot_points() -> Vec<Point> {
     vec![
         marked(0.012, 0.319, "document-revert-symbolic", t!("welcome-snap-taken"), t!("welcome-snap-taken-line")),
@@ -228,7 +194,6 @@ fn snapshot_points() -> Vec<Point> {
     ]
 }
 
-/// Your own words: changing what Trindle says.
 fn words_points() -> Vec<Point> {
     vec![
         plain("document-edit-symbolic", t!("welcome-words-change"), t!("welcome-words-change-line")),
@@ -237,8 +202,6 @@ fn words_points() -> Vec<Point> {
     ]
 }
 
-/// The made-up rows of the word sheet: what Trindle says, in this
-/// language, and words someone typed instead.
 pub(super) fn sheet_rows() -> [(&'static str, &'static str); 3] {
     [
         (t!("welcome-start"), t!("welcome-words-sheet-start")),
@@ -247,7 +210,6 @@ pub(super) fn sheet_rows() -> [(&'static str, &'static str); 3] {
     ]
 }
 
-/// Good to know: a screenshot of where each thing is, an icon and a few words.
 pub(super) fn know_cards(desk: Desk) -> [(super::pictures::Pic, &'static str, &'static str, &'static str); 4] {
     use super::pictures::{Photo, Pic};
     let (picture, head, line) = if desk.bar() {
@@ -263,14 +225,10 @@ pub(super) fn know_cards(desk: Desk) -> [(super::pictures::Pic, &'static str, &'
     ]
 }
 
-/// How much the person knows, asked on the first page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Level {
-    /// Every page.
     New,
-    /// Only what is Trindle's own.
     Linux,
-    /// None: the tour closes.
     Trindle,
 }
 
@@ -285,8 +243,6 @@ impl Level {
         }
     }
 
-    /// How many pages this answer shows, the question's own included;
-    /// none for someone who has used Trindle, as the tour closes.
     pub(super) fn pages(self) -> usize {
         match self {
             Level::New => PAGES.len(),
@@ -296,15 +252,12 @@ impl Level {
     }
 }
 
-/// What a page is about: what any Linux desktop does, which a person who
-/// has used Linux skips, or what is Trindle's own, which is always shown.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mark {
     LinuxBasics,
     Trindle,
 }
 
-/// The pages, in order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Page {
     Level,
@@ -330,18 +283,15 @@ pub(super) const PAGES: [Page; 16] = [
     Page::Reports, Page::Firewall, Page::Marks, Page::Snapshots, Page::Words, Page::Know,
 ];
 
-/// The one plain question about crash reports, asked once, here.
 pub fn reports_question() -> &'static str {
     t!("welcome-reports-question")
 }
 
-/// The window's name, and the first page's title.
 pub(super) fn title() -> &'static str {
     t!("welcome-title")
 }
 
 impl Page {
-    /// The mark every page carries. A page must be given one here to exist.
     pub fn mark(self) -> Mark {
         match self {
             Page::Files | Page::Software | Page::Admin => Mark::LinuxBasics,
@@ -371,7 +321,6 @@ impl Page {
         }
     }
 
-    /// The one plain sentence under the page's name.
     pub(super) fn sentence(self, desk: Desk) -> &'static str {
         match self {
             Page::Ring if desk.bar() => t!("welcome-sentence-ring-bar"),
@@ -395,13 +344,10 @@ impl Page {
         }
     }
 
-    /// Where the page is in the tour and its words, as the screen reader
-    /// reads them when it opens.
     pub(super) fn spoken(self, n: usize, total: usize, desk: Desk) -> String {
         t!("welcome-page-spoken", title = self.title(desk), n = n, total = total, sentence = self.sentence(desk))
     }
 
-    /// The apps a picking page offers.
     pub(super) fn kinds(self) -> Option<Kinds> {
         match self {
             Page::Apps => Some(first_apps()),
@@ -410,7 +356,6 @@ impl Page {
         }
     }
 
-    /// The points beside its picture; none for a page of its own make.
     pub(super) fn points(self, desk: Desk) -> Vec<Point> {
         match (self, desk) {
             (Page::Hello, Desk::Bar) => bar_points(),
@@ -429,13 +374,11 @@ impl Page {
         }
     }
 
-    /// Whether its picture moves: the ring's opening does; the bar's menu is shown open.
     pub(super) fn moves(self, desk: Desk) -> bool {
         self == Page::Ring && !desk.bar()
     }
 }
 
-/// Every app offered, as (id, name).
 pub(super) fn every_app() -> impl Iterator<Item = (&'static str, &'static str)> {
     first_apps().into_iter().chain(more_apps()).flat_map(|(_, _, apps)| apps)
 }
@@ -444,8 +387,6 @@ pub(super) fn name_of(id: &str) -> String {
     every_app().find(|(i, _)| *i == id).map(|(_, n)| n.to_string()).unwrap_or_else(|| id.to_string())
 }
 
-/// Names a few apps the way a person says them; a long list ends with how
-/// many more, so the foot never runs to a third line.
 pub(super) fn named(names: &[String]) -> String {
     if names.len() <= 3 {
         return crate::common::ui::in_words(names);

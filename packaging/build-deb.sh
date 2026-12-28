@@ -40,12 +40,10 @@ Comment: The licences of the libraries built in are in
  /usr/share/licenses/trindle-welcome/third-party-notices.txt.
 COPYRIGHT
 chmod 0644 "$stage/usr/share/doc/trindle-welcome/copyright"
-# A Debian changelog naming this version; the project's own history beside it.
 printf '%s (%s) unstable; urgency=medium\n\n  * Version %s. Every change is in changelog.md.gz.\n\n -- Trindle <help@trindle.org>  %s\n' \
     trindle-welcome "$version" "$version" "$(LC_ALL=C date -R -u -d "@$(stat -c %Y "$root/CHANGELOG.md")")" | gzip -9n > "$stage/usr/share/doc/trindle-welcome/changelog.gz"
 gzip -9n < "$root/CHANGELOG.md" > "$stage/usr/share/doc/trindle-welcome/changelog.md.gz"
 chmod 0644 "$stage/usr/share/doc/trindle-welcome/changelog.gz" "$stage/usr/share/doc/trindle-welcome/changelog.md.gz"
-# Outside /usr/share/doc, which a slimmed system leaves out: the licences must reach the person with the program.
 install -d "$stage/usr/share/licenses/trindle-welcome"
 python3 -I "$here/notices.py" "$root" > "$stage/usr/share/licenses/trindle-welcome/third-party-notices.txt"
 chmod 0644 "$stage/usr/share/licenses/trindle-welcome/third-party-notices.txt"

@@ -1,6 +1,4 @@
-# What `cargo deny check` holds the dependencies to: licences that sit with
-# GPL-3.0-or-later, crates.io as the only registry, the toolkit's own git
-# repository as the only git source, and no known vulnerability.
+# What `cargo deny check` holds the dependencies to.
 
 [graph]
 targets = ["x86_64-unknown-linux-gnu"]

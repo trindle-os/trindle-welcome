@@ -1,4 +1,4 @@
-//! English words never address or talk about the reader: no you, your, we, our, I, this or these.
+//! English words never address or talk about the reader.
 
 use std::fs;
 use std::path::Path;

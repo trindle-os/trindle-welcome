@@ -1,10 +1,9 @@
-//! The few pieces the Welcome shares with Trindle: the install icon's name and a list of names in words.
+//! The few pieces the Welcome shares with Trindle.
 
 use crate::toolkit::t;
 
 pub const INSTALL_ICON: &str = "folder-download-symbolic";
 
-/// Names in a sentence: "a, b and c".
 pub fn in_words(names: &[String]) -> String {
     match names {
         [] => String::new(),

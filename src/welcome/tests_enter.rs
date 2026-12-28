@@ -11,7 +11,6 @@ use super::*;
 const PASSWORD_BOX: &str = "welcome:wifi-password";
 const HOME: &str = "John Smith's Wi-Fi";
 
-/// Welcome with its window: every key and press goes the way the toolkit sends it.
 struct Window {
     app: Welcome,
     ui: Ui<Msg>,
@@ -89,7 +88,6 @@ impl Window {
     }
 }
 
-/// A password is asked for, the step is left and come back to, and the password is typed there.
 #[test]
 fn enter_joins_after_leaving_the_step_and_coming_back() {
     type Leave = fn(&mut Window);
@@ -120,7 +118,6 @@ fn enter_joins_after_leaving_the_step_and_coming_back() {
     }
 }
 
-/// A password typed is joined with by Enter, even when a press beside the box took the keyboard from it.
 #[test]
 fn enter_joins_after_a_press_beside_the_box() {
     let mut w = Window::offline();
@@ -133,7 +130,6 @@ fn enter_joins_after_a_press_beside_the_box() {
     assert!(w.app.connect && !w.app.ended);
 }
 
-/// Enter on the step never skips it, whatever the Wi-Fi is doing, unless Skip itself has the keyboard.
 #[test]
 fn enter_skips_the_step_only_on_the_skip_button() {
     let mut w = Window::offline();
@@ -162,7 +158,6 @@ fn enter_skips_the_step_only_on_the_skip_button() {
     assert!(w.app.ended, "Skip pressed from the keyboard");
 }
 
-/// Picked apps are installed by the button, not by an Enter meant for nothing in particular.
 #[test]
 fn enter_installs_only_on_the_install_button() {
     let mut w = Window::offline();
@@ -180,7 +175,6 @@ fn enter_installs_only_on_the_install_button() {
     assert!(w.app.here() != Page::MoreApps && w.app.picked.is_empty(), "Install pressed from the keyboard");
 }
 
-/// After a wrong password, and after leaving and coming back with the box asked again, Enter joins and nothing else.
 #[test]
 fn enter_joins_after_a_failed_try() {
     let mut w = Window::offline();

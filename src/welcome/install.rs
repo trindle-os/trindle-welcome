@@ -11,8 +11,6 @@ use crate::toolkit::ui::Shown;
 
 use super::{Ask, favourites, Install, Welcome};
 
-/// Installs `ids` from Flathub for this person alone, telling the window
-/// how far it has got and, at the end, how it went.
 pub(super) fn install(shown: &Rc<Shown<Welcome>>, ids: Vec<String>, events: &Loop) {
     let mut argv = vec!["flatpak", "install", "--user", "-y", REMOTE];
     argv.extend(ids.iter().map(String::as_str));
@@ -48,13 +46,11 @@ impl Welcome {
         matches!(self.install, Install::Running(..))
     }
 
-    /// Sets these apps going in.
     pub(super) fn begin(&mut self, ids: Vec<String>) {
         self.install = Install::Running(ids.clone(), 0.0, None);
         self.ask(Ask::Install(ids));
     }
 
-    /// Tries again the apps that could not go in.
     pub(super) fn retry(&mut self) {
         if !self.online {
             return;
@@ -73,7 +69,6 @@ impl Welcome {
         }
     }
 
-    /// How far the install has got, out of one.
     pub(super) fn progress(&mut self, share: f32, left: Option<String>) {
         if let Install::Running(_, at, words) = &mut self.install {
             *at = share.clamp(0.0, 1.0);
@@ -86,7 +81,6 @@ impl Welcome {
         if ok {
             self.installed.extend(ids.iter().cloned());
             self.glow += 1;
-            // Here, not asked of the window: the install may end after it has closed, with nothing left to ask.
             favourites::add_browsers(&self.settings, &ids);
             self.install = Install::Done(ids);
         } else {

@@ -1,4 +1,4 @@
-//! The step asking to connect: the Wi-Fi networks near by, joined right there.
+//! The step asking to connect.
 
 use trindle_common::wifi::{signal_level, why, Joined, Net, Seen, Why};
 use zeroize::Zeroizing;
@@ -15,7 +15,6 @@ const ROW_GAP: f32 = 8.0;
 
 const JOIN_ICON: &str = "network-transmit-receive-symbolic";
 
-/// A password on its way to nmcli; never printed.
 #[derive(Clone, PartialEq)]
 pub struct Password(pub Zeroizing<String>);
 
@@ -38,42 +37,30 @@ pub enum WifiMsg {
 
 #[derive(Default)]
 pub(super) struct WifiStep {
-    /// Wi-Fi as last read; None until the first read is back.
     pub seen: Option<Seen>,
     pub reading: bool,
-    /// The network whose password is being typed, what is typed, and
-    /// whether the last one tried was wrong.
     pub typing: Option<(String, Zeroizing<String>, bool)>,
     pub joining: Option<String>,
-    /// The network that could not be joined, for a reason other than its password.
     pub failed: Option<(String, Why)>,
-    /// Moves on each time the password box opens, so it takes the keys.
     pub turn: u32,
 }
 
 impl WifiStep {
-    /// Forgets the step, but not `turn`: the window gives a box the keyboard only for a higher
-    /// number than the last, so from 0 again the box would show without it.
     pub(super) fn leave(&mut self) {
         *self = WifiStep { turn: self.turn, ..WifiStep::default() };
     }
 }
 
-/// The networks already listed keep their places, so a row does not move
-/// under the pointer; new ones follow, strongest first.
 fn keep_order(old: &[Net], near: &mut [Net]) {
     near.sort_by_key(|n| old.iter().position(|o| o.ssid == n.ssid).unwrap_or(usize::MAX));
 }
 
 impl Welcome {
-    /// Reads Wi-Fi now, looking afresh first when `rescan`.
     pub(super) fn look_wifi(&mut self, rescan: bool) {
         self.wifi.reading = true;
         self.ask(Ask::WifiLook(rescan));
     }
 
-    /// Whether Wi-Fi should be read again: the step shows and nothing is
-    /// being typed, joined or read.
     pub(super) fn wants_wifi(&self) -> bool {
         let w = &self.wifi;
         self.connect && !w.reading && w.typing.is_none() && w.joining.is_none()
@@ -128,7 +115,6 @@ impl Welcome {
         self.ask(Ask::WifiJoin(ssid, password));
     }
 
-    /// Joined, the step goes on at once; a wrong password is asked for again.
     fn joined(&mut self, ssid: String, how: Joined) {
         self.wifi.joining = None;
         match how {
@@ -138,8 +124,6 @@ impl Welcome {
         }
     }
 
-    /// The step asking to connect: the networks near by, a cable as the
-    /// other way, and Settings' network page. The foot's main button skips it.
     pub(super) fn view_connect(&self) -> Node<Msg> {
         let head = column(vec![page_title(t!("welcome-connect-title")), headline(t!("welcome-connect-line")).width(Length::Fill)]).gap(4.0);
         let other = row(vec![
@@ -177,15 +161,11 @@ impl Welcome {
         scroll("welcome:wifi", column(list).gap(theme::sheet().gap)).height(Length::Fixed(self.list_room()))
     }
 
-    /// The room the list scrolls in: the card less its padding and the line
-    /// about a cable under it.
     fn list_room(&self) -> f32 {
         let k = theme::sheet();
         (self.body_height() - 2.0 * k.card_padding - k.gap - k.button).floor()
     }
 
-    /// A network: its signal, its name, a lock if it has a password, and
-    /// Connect; the password box under it while it is asked for.
     fn net_row(&self, n: &Net) -> Node<Msg> {
         let size = theme::sheet().icon;
         let mut line = vec![icon_image(format!("network-wireless-signal-{}-symbolic", signal_level(n.signal)), size, Tone::Plain),
@@ -210,8 +190,6 @@ impl Welcome {
         }
     }
 
-    /// The network's row with its password asked for right under it, as
-    /// wide as the list, and the way to join or not.
     fn password_under(&self, line: Node<Msg>, text: &Zeroizing<String>, wrong: bool) -> Node<Msg> {
         let typed = secret_entry(text, t!("welcome-wifi-password"), |t| Msg::Wifi(WifiMsg::Typed(t)))
             .key("welcome:wifi-password").grab(self.wifi.turn).width(Length::Fill)

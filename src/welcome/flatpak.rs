@@ -1,5 +1,4 @@
-//! Flatpak, which every app offered needs: where it is not installed, the apps pages show one card with a switch
-//! that runs the same step as the switch in Apps.
+//! Flatpak, which every app offered needs.
 
 use std::rc::Rc;
 
@@ -13,26 +12,20 @@ use crate::toolkit::widget::{card, column, form_label, label, Length, Node, row,
 
 use super::{ADMIN, Ask, Msg, read_apps, refused, Welcome};
 
-/// The card's width.
 const CARD: f32 = 360.0;
 
-/// The room of the switch, which the ring takes while the step runs.
 const CONTROL: f32 = 34.0;
 
-/// Whether the flatpak program is installed, the fact the desktop decides by.
 #[cfg(not(test))]
 pub(super) fn there() -> bool {
     run::find("flatpak").is_some()
 }
 
-/// In a test it is there unless the test says otherwise, so no answer hangs on the computer it runs on.
 #[cfg(test)]
 pub(super) fn there() -> bool {
     true
 }
 
-/// Runs the administrator's fixed step, which names nothing the Welcome could choose and asks for the password
-/// every time.
 pub(super) fn switch_on(shown: &Rc<Shown<Welcome>>) {
     let w = Rc::downgrade(shown);
     run::capture(&["pkexec", ADMIN, "flatpak-on"], None, move |ok, _, err| {
@@ -46,7 +39,6 @@ pub(super) fn switch_on(shown: &Rc<Shown<Welcome>>) {
     });
 }
 
-/// Looks again while it is off, as it can be switched on in Apps with the Welcome open.
 pub(super) fn look(shown: &Rc<Shown<Welcome>>) {
     if shown.with(|s| s.flatpak_came(there())) {
         shown.change(|s| s.update(Msg::FlatpakDone(true, None)));
@@ -55,12 +47,10 @@ pub(super) fn look(shown: &Rc<Shown<Welcome>>) {
 }
 
 impl Welcome {
-    /// Whether this page offers apps that cannot be installed.
     pub(super) fn without_flatpak(&self) -> bool {
         !self.flatpak && self.here().kinds().is_some()
     }
 
-    /// Whether Flatpak has appeared other than by this window's own step, which says so itself.
     pub(super) fn flatpak_came(&self, there: bool) -> bool {
         there && !self.flatpak && !self.turning
     }
@@ -84,7 +74,6 @@ impl Welcome {
         self.flatpak_said = why.filter(|_| !on);
     }
 
-    /// One card in the middle and no app rows. The line for what went wrong is there empty, so nothing moves.
     pub(super) fn flatpak_off(&self) -> Node<Msg> {
         let head = tile_head("package-x-generic-symbolic", t!("welcome-flatpak-off"), Vec::new());
         let control = if self.turning {

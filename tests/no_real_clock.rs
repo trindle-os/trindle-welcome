@@ -1,4 +1,4 @@
-//! No test reads the real clock: tests pass times in and count steps. A timing run is `#[ignore]`d and only run by hand.
+//! No test reads the real clock.
 
 use std::path::{Path, PathBuf};
 
@@ -15,7 +15,6 @@ fn rust_files(dir: &Path, found: &mut Vec<PathBuf>) {
     }
 }
 
-/// The test code of a file: all of a test file, or the `#[cfg(test)]` module of any other.
 fn test_code(path: &Path, text: &str) -> String {
     let name = path.file_name().unwrap().to_string_lossy();
     if name.starts_with("tests") || path.components().any(|c| c.as_os_str() == "tests") {
@@ -24,7 +23,6 @@ fn test_code(path: &Path, text: &str) -> String {
     text.find("#[cfg(test)]\nmod tests {").map_or(String::new(), |at| text[at..].to_string())
 }
 
-/// Each test, and the code between tests, without the `#[ignore]`d timing runs.
 fn counted(code: &str) -> Vec<&str> {
     let mut parts = code.split("#[test]");
     let mut kept = vec![parts.next().unwrap_or("")];
