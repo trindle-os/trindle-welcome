@@ -116,19 +116,20 @@ fn bar_points() -> Vec<Point> {
     ]
 }
 
-/// Opening the menu: by its button or by the key, finding an app by
-/// typing; and closing it.
+/// Finding an app by typing, first and with its own picture; then opening
+/// the menu by its button or by the key, and closing it.
 fn open_menu_points() -> Vec<Point> {
     vec![
+        plain("input-keyboard-symbolic", t!("welcome-ring-type-bar"), t!("welcome-ring-type-line-bar")),
         plain("input-mouse-symbolic", t!("welcome-ring-menu-bar"), t!("welcome-ring-menu-line-bar")),
         plain("input-keyboard-symbolic", t!("welcome-ring-super"), t!("welcome-ring-super-line")),
-        plain("input-keyboard-symbolic", t!("welcome-ring-type-bar"), t!("welcome-ring-type-line-bar")),
         plain("window-close-symbolic", t!("welcome-ring-close"), t!("welcome-ring-close-line")),
     ]
 }
 
-/// Opening the ring: by the edge, with the clicks the edge is set to, or
-/// by the key; and closing it.
+/// Finding any app by typing, first and with its own picture; then opening
+/// the ring by the edge, with the clicks the edge is set to, or by the key,
+/// and closing it.
 fn open_points(clicks: u8) -> Vec<Point> {
     let (click, line) = if clicks > 1 {
         (t!("welcome-ring-click-two"), t!("welcome-ring-click-line"))
@@ -136,6 +137,7 @@ fn open_points(clicks: u8) -> Vec<Point> {
         (t!("welcome-ring-click-one"), t!("welcome-ring-click-line"))
     };
     vec![
+        plain("input-keyboard-symbolic", t!("welcome-ring-type"), ""),
         plain("input-mouse-symbolic", t!("welcome-ring-edge"), t!("welcome-ring-edge-line")),
         plain("input-mouse-symbolic", click, line),
         plain("input-keyboard-symbolic", t!("welcome-ring-super"), t!("welcome-ring-super-line")),

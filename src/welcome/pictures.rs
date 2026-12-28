@@ -518,6 +518,50 @@ pub fn bar_end(canvas: &mut PixmapMut, pen: &Pen) {
     sign(canvas, pen, "system-shutdown-symbolic", (strip.x + step * 7.0, cy), side * 0.6, t.fg);
 }
 
+/// The letters of the typing example, and the one app of it that matches them: Apps is always installed.
+const TYPED: (&str, &str) = ("ap", "Apps");
+
+/// A square of the typing example: lit with the Apps icon and its name under it, or dimmed.
+fn found(canvas: &mut PixmapMut, pen: &Pen, at: (f32, f32), side: f32, lit: bool) {
+    let t = pen.theme;
+    let r = Rect { x: at.0 - side / 2.0, y: at.1 - side / 2.0, w: side, h: side };
+    let corner = theme::corner_px(theme::Part::Badge, side, pen.scale);
+    if !lit {
+        fill(canvas, r, corner, with_alpha(t.raised, 0.6));
+        circle(canvas, at, side * 0.16, with_alpha(t.muted, 0.35));
+        return;
+    }
+    fill(canvas, r, corner, t.accent);
+    sign(canvas, pen, "system-software-install-symbolic", at, side * 0.68, t.on_accent);
+    let size = (side * 0.46).max(10.0 * pen.scale);
+    words(canvas, pen, TYPED.1, (at.0, r.y + side + size * 0.75), size, theme::sheet().heading.1, t.fg);
+}
+
+/// Typing with the ring open: the letters in its middle, the match lit and the other places dimmed.
+pub fn typed_ring(canvas: &mut PixmapMut, pen: &Pen) {
+    let (t, all) = (pen.theme, whole(canvas));
+    let (cx, cy, d) = (all.w / 2.0, all.h / 2.0, all.w.min(all.h));
+    fill(canvas, all, theme::corner_px(theme::Part::Badge, d, pen.scale), t.bg);
+    for k in 0..8 {
+        let a = k as f32 * std::f32::consts::FRAC_PI_4;
+        found(canvas, pen, (cx + d * 0.37 * a.sin(), cy - d * 0.37 * a.cos()), d * if k == 0 { 0.22 } else { 0.18 }, k == 0);
+    }
+    words(canvas, pen, TYPED.0, (cx, cy + d * 0.07), d * 0.25, theme::sheet().page_title.1, t.fg);
+}
+
+/// Typing with the bar's menu open: the letters where its left column was, the match lit and the rest dimmed.
+pub fn typed_menu(canvas: &mut PixmapMut, pen: &Pen) {
+    let (t, all) = (pen.theme, whole(canvas));
+    let d = all.w.min(all.h);
+    fill(canvas, all, theme::corner_px(theme::Part::Badge, d, pen.scale), t.bg);
+    words(canvas, pen, TYPED.0, (all.w * 0.19, all.h / 2.0), d * 0.25, theme::sheet().page_title.1, t.fg);
+    fill(canvas, part(all, (0.37, 0.12), (0.38, 0.88)), 0.0, t.raised);
+    for i in 0..4 {
+        let at = (all.w * (0.56 + 0.27 * (i % 2) as f32), all.h * (0.26 + 0.48 * (i / 2) as f32));
+        found(canvas, pen, at, d * 0.21, i == 0);
+    }
+}
+
 /// A Good to know card's picture: a screenshot, or the bar's right end drawn.
 pub fn know(canvas: &mut PixmapMut, pen: &Pen, pic: Pic, drawn: &Drawn) {
     match pic {

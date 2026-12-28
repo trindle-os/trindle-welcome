@@ -64,5 +64,3 @@ welcome-store-left-hours =
        *[other] còn khoảng { $n } giờ
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = Phiên bản { $version }

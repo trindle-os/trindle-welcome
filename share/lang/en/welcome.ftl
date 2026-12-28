@@ -106,6 +106,14 @@ welcome-kind-pdf = PDF and games
 welcome-kind-empty = None are currently on Flathub.
 # Beside an app that has been installed.
 welcome-app-installed = Installed
+# The card shown on an apps page when Flatpak is not installed: its head.
+welcome-flatpak-off = Flatpak is off
+# Under that head.
+welcome-flatpak-needed = Apps offered here need Flatpak.
+# Beside the switch that turns it on, and the switch's name. Flatpak is a program's name.
+welcome-flatpak-switch = Flatpak
+# In red under the switch when it did not turn on.
+welcome-flatpak-not-on = Flatpak was not turned on.
 # Beside an app that is going in now.
 welcome-app-installing = Installing
 # Name of the round button on an app's row that picks it, once picked.
@@ -314,19 +322,21 @@ welcome-ring-click-one = Click once
 welcome-ring-click-two = Double-click
 # Line under either.
 welcome-ring-click-line = The ring opens in the middle of the screen.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Click the menu button
 # Line under it.
 welcome-ring-menu-line-bar = It's at the left end of the bar.
-# Third point.
+# Fourth point.
 welcome-ring-super = Or press the Super key
 # Line under it.
 welcome-ring-super-line = It often has a Windows logo on it.
-# Fourth point.
+# Last point.
 welcome-ring-close = Close it
 # Line under it.
 welcome-ring-close-line = Click anywhere outside it, or press Escape.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = The ring holds favourites. Type to find any app, or open All apps.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Type to find an app
 # Line under it.
 welcome-ring-type-line-bar = The menu narrows to the apps that match. Enter opens the first.

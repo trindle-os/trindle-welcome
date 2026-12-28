@@ -5,3 +5,5 @@ welcome-picture-marks = The top of a screen with three half circles hanging from
 
 welcome-files-trash = The Trash
 welcome-files-trash-line = A deleted file is kept there until the Trash is emptied.
+
+welcome-ring-type = The ring holds favorites. Type to find any app, or open All apps.

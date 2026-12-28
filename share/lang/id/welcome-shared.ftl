@@ -64,5 +64,3 @@ welcome-store-left-hours =
        *[other] sisa sekitar { $n } jam
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = Versi { $version }

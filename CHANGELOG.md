@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.40
+
+- The window no longer shows a version in its corner: only apps do.
+- Where Flatpak is not installed, the pages that offer apps show one card that says so, with a switch that turns it on behind the administrator's password. No app is offered that could not be installed.
+- A web browser installed from the Welcome is added to Favourites, so it shows in the ring and the bar. It is added once: taken off, it stays off.
+- The page about opening the ring or the menu shows finding an app by typing first, with a small picture of it. With the ring it also says that the ring holds favourites and names All apps.
+- That page sets its points close together from the top, so all of them fit the smallest window.
+- The firewall choice asks for the administrator's password only for the person's own press, as the Flatpak switch does.
+
 ## 0.2.39
 
 - Help 0.9.1-beta.5.22 is the one pinned.

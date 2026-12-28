@@ -67,5 +67,3 @@ welcome-store-left-hours =
        *[other] осталось около { $n } часа
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = Версия { $version }

@@ -65,5 +65,3 @@ welcome-store-left-hours =
        *[other] تقریباً { $n } گھنٹے باقی ہیں
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = ورژن { $version }

@@ -106,6 +106,10 @@ welcome-kind-pdf = PDFとゲーム
 welcome-kind-empty = 今のところ、Flathub にはありません。
 # Beside an app that has been installed.
 welcome-app-installed = インストール済み
+welcome-flatpak-off = Flatpak はオフです
+welcome-flatpak-needed = このページのアプリには Flatpak が必要です。
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak はオンになりませんでした。
 # Beside an app that is going in now.
 welcome-app-installing = インストール中
 # Name of the round button on an app's row that picks it, once picked.
@@ -313,19 +317,21 @@ welcome-ring-click-one = 1回クリック
 welcome-ring-click-two = ダブルクリック
 # Line under either.
 welcome-ring-click-line = リングが画面の真ん中に開きます。
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = メニューボタンをクリック
 # Line under it.
 welcome-ring-menu-line-bar = バーの左端にあります。
-# Third point.
+# Fourth point.
 welcome-ring-super = または Super キーを押す
 # Line under it.
 welcome-ring-super-line = Windows のロゴが付いていることが多いキーです。
-# Fourth point.
+# Last point.
 welcome-ring-close = 閉じる
 # Line under it.
 welcome-ring-close-line = 外側のどこかをクリックするか、Escape を押します。
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = リングに並ぶのはお気に入りです。入力してアプリを探すか、「すべてのアプリ」を開きます。
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = 入力してアプリを探す
 # Line under it.
 welcome-ring-type-line-bar = メニューが、一致するアプリに絞り込まれます。Enter で最初のアプリが開きます。

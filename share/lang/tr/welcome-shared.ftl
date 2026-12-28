@@ -65,5 +65,3 @@ welcome-store-left-hours =
        *[other] yaklaşık { $n } saat kaldı
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = Sürüm { $version }

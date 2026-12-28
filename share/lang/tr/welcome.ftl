@@ -132,6 +132,10 @@ welcome-kind-empty = Şu anda hiçbiri Flathub'da yok.
 # Beside an app that has been installed.
 welcome-app-installed = Kurulu
 
+welcome-flatpak-off = Flatpak kapalı
+welcome-flatpak-needed = Bu sayfadaki uygulamalar için Flatpak gerekir.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak açılmadı.
 # Beside an app that is going in now.
 welcome-app-installing = Kuruluyor
 
@@ -414,23 +418,25 @@ welcome-ring-click-two = Çift tıklayın
 
 # Line under either.
 welcome-ring-click-line = Halka ekranın ortasında açılır.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Menü düğmesine tıklayın
 # Line under it.
 welcome-ring-menu-line-bar = Çubuğun sol ucunda.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = Ya da Super tuşuna basın
 
 # Line under it.
 welcome-ring-super-line = Üzerinde çoğunlukla bir Windows logosu bulunur.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Kapatın
 
 # Line under it.
 welcome-ring-close-line = Halkanın dışında herhangi bir yere tıklayın ya da Escape tuşuna basın.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = Halkada sık kullanılanlar durur. Herhangi bir uygulamayı bulmak için yazın ya da Tüm uygulamalar’ı açın.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Bir uygulamayı bulmak için yazın
 # Line under it.
 welcome-ring-type-line-bar = Menü, eşleşen uygulamalara daralır. Enter ilkini açar.

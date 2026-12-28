@@ -141,6 +141,10 @@ welcome-kind-empty = لا شيء من هذه على Flathub الآن.
 # Beside an app that has been installed.
 welcome-app-installed = مثبّت
 
+welcome-flatpak-off = Flatpak متوقف
+welcome-flatpak-needed = تحتاج التطبيقات في هذه الصفحة إلى Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = لم يتم تشغيل Flatpak.
 # Beside an app that is going in now.
 welcome-app-installing = جارٍ التثبيت
 
@@ -424,23 +428,25 @@ welcome-ring-click-two = انقر نقرًا مزدوجًا
 
 # Line under either.
 welcome-ring-click-line = تفتح الحلقة في وسط الشاشة.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = انقر زر القائمة
 # Line under it.
 welcome-ring-menu-line-bar = هو في الطرف الأيمن من الشريط.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = أو اضغط مفتاح Super
 
 # Line under it.
 welcome-ring-super-line = غالبًا عليه شعار Windows.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = أغلقها
 
 # Line under it.
 welcome-ring-close-line = انقر في أي مكان خارجها، أو اضغط Escape.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = الحلقة تضم المفضلة. اكتب للعثور على أي تطبيق، أو افتح «كل التطبيقات».
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = اكتب للعثور على تطبيق
 # Line under it.
 welcome-ring-type-line-bar = تضيق القائمة إلى التطبيقات المطابقة. يفتح Enter أولها.

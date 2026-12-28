@@ -135,6 +135,10 @@ welcome-kind-empty = Сейчас ни одного из них нет на Flat
 # Beside an app that has been installed.
 welcome-app-installed = Установлено
 
+welcome-flatpak-off = Flatpak выключен
+welcome-flatpak-needed = Приложениям на этой странице нужен Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak не был включён.
 # Beside an app that is going in now.
 welcome-app-installing = Установка
 
@@ -419,23 +423,25 @@ welcome-ring-click-two = Нажмите дважды
 
 # Line under either.
 welcome-ring-click-line = Кольцо откроется посередине экрана.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Нажмите кнопку меню
 # Line under it.
 welcome-ring-menu-line-bar = Она на левом краю панели.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = Или нажмите клавишу Super
 
 # Line under it.
 welcome-ring-super-line = Часто на ней логотип Windows.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Закройте его
 
 # Line under it.
 welcome-ring-close-line = Нажмите в любом месте за его пределами или нажмите Escape.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = В кольце только избранное. Введите текст, чтобы найти любое приложение, или откройте «Все приложения».
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Введите текст, чтобы найти приложение
 # Line under it.
 welcome-ring-type-line-bar = Меню сужается до подходящих приложений. Enter открывает первое.

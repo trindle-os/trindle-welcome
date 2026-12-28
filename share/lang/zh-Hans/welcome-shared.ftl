@@ -70,5 +70,3 @@ welcome-store-left-hours =
        *[other] 还剩约 { $n } 小时
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = 版本 { $version }

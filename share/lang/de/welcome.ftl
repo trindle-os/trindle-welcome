@@ -132,6 +132,10 @@ welcome-kind-empty = Im Moment ist keine davon auf Flathub.
 # Beside an app that has been installed.
 welcome-app-installed = Installiert
 
+welcome-flatpak-off = Flatpak ist aus
+welcome-flatpak-needed = Die Apps auf dieser Seite benötigen Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak wurde nicht eingeschaltet.
 # Beside an app that is going in now.
 welcome-app-installing = Wird installiert
 
@@ -404,23 +408,25 @@ welcome-ring-click-two = Doppelklicken
 
 # Line under either.
 welcome-ring-click-line = Der Ring öffnet sich in der Mitte des Bildschirms.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Auf die Menü-Schaltfläche klicken
 # Line under it.
 welcome-ring-menu-line-bar = Sie ist am linken Ende der Leiste.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = Oder die Super-Taste drücken
 
 # Line under it.
 welcome-ring-super-line = Oft ist ein Windows-Logo darauf.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Schließen
 
 # Line under it.
 welcome-ring-close-line = Klicke irgendwo außerhalb oder drücke Escape.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = Im Ring sind die Favoriten. Tippen findet jede App, ebenso „Alle Apps“.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Tippen, um eine App zu finden
 # Line under it.
 welcome-ring-type-line-bar = Das Menü zeigt nur noch die passenden Apps. Die Eingabetaste öffnet die erste.

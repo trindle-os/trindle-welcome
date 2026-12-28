@@ -130,6 +130,10 @@ welcome-kind-empty = 目前 Flathub 上没有这些应用。
 # Beside an app that has been installed.
 welcome-app-installed = 已安装
 
+welcome-flatpak-off = Flatpak 已关闭
+welcome-flatpak-needed = 此页面的应用需要 Flatpak。
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = 未能开启 Flatpak。
 # Beside an app that is going in now.
 welcome-app-installing = 正在安装
 
@@ -409,23 +413,25 @@ welcome-ring-click-two = 双击
 
 # Line under either.
 welcome-ring-click-line = 圆环会在屏幕中间打开。
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = 点击菜单按钮
 # Line under it.
 welcome-ring-menu-line-bar = 它在任务栏的最左端。
 
-# Third point.
+# Fourth point.
 welcome-ring-super = 或者按 Super 键
 
 # Line under it.
 welcome-ring-super-line = 它上面通常有 Windows 标志。
 
-# Fourth point.
+# Last point.
 welcome-ring-close = 关闭它
 
 # Line under it.
 welcome-ring-close-line = 点击圆环外的任意位置，或按 Escape。
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = 圆环里放的是收藏的应用。输入文字查找任意应用，或打开“所有应用”。
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = 输入文字查找应用
 # Line under it.
 welcome-ring-type-line-bar = 菜单会缩小到匹配的应用。按回车键打开第一个。

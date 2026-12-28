@@ -132,6 +132,10 @@ welcome-kind-empty = ان میں سے کوئی بھی اس وقت Flathub پر �
 # Beside an app that has been installed.
 welcome-app-installed = انسٹال ہو گئی
 
+welcome-flatpak-off = Flatpak بند ہے
+welcome-flatpak-needed = اس صفحے کی ایپس کو Flatpak درکار ہے۔
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak چالو نہیں ہوا۔
 # Beside an app that is going in now.
 welcome-app-installing = انسٹال ہو رہی ہے
 
@@ -411,23 +415,25 @@ welcome-ring-click-two = ڈبل کلک کریں
 
 # Line under either.
 welcome-ring-click-line = حلقہ اسکرین کے بیچ میں کھلتا ہے۔
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = مینو بٹن پر کلک کریں
 # Line under it.
 welcome-ring-menu-line-bar = یہ بار کے دائیں سرے پر ہے۔
 
-# Third point.
+# Fourth point.
 welcome-ring-super = یا Super کلید دبائیں
 
 # Line under it.
 welcome-ring-super-line = اس پر اکثر Windows کا لوگو ہوتا ہے۔
 
-# Fourth point.
+# Last point.
 welcome-ring-close = اسے بند کریں
 
 # Line under it.
 welcome-ring-close-line = اس کے باہر کہیں بھی کلک کریں، یا Escape دبائیں۔
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = حلقے میں پسندیدہ ایپس رہتی ہیں۔ کوئی بھی ایپ ڈھونڈنے کے لیے ٹائپ کریں، یا ”تمام ایپس“ کھولیں۔
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = ایپ ڈھونڈنے کے لیے ٹائپ کریں
 # Line under it.
 welcome-ring-type-line-bar = مینو میل کھانے والی ایپس تک محدود ہو جاتا ہے۔ Enter پہلی کو کھولتا ہے۔

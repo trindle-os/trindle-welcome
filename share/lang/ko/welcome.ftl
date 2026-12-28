@@ -106,6 +106,10 @@ welcome-kind-pdf = PDF와 게임
 welcome-kind-empty = 지금은 Flathub에 없어요.
 # Beside an app that has been installed.
 welcome-app-installed = 설치됨
+welcome-flatpak-off = Flatpak이 꺼져 있음
+welcome-flatpak-needed = 이 페이지의 앱에는 Flatpak이 필요합니다.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak이 켜지지 않았습니다.
 # Beside an app that is going in now.
 welcome-app-installing = 설치 중
 # Name of the round button on an app's row that picks it, once picked.
@@ -313,19 +317,21 @@ welcome-ring-click-one = 한 번 클릭
 welcome-ring-click-two = 더블 클릭
 # Line under either.
 welcome-ring-click-line = 링이 화면 가운데에서 열려요.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = 메뉴 버튼 클릭
 # Line under it.
 welcome-ring-menu-line-bar = 바의 왼쪽 끝에 있어요.
-# Third point.
+# Fourth point.
 welcome-ring-super = 또는 Super 키 누르기
 # Line under it.
 welcome-ring-super-line = Windows 로고가 있는 경우가 많아요.
-# Fourth point.
+# Last point.
 welcome-ring-close = 닫기
 # Line under it.
 welcome-ring-close-line = 바깥을 아무 곳이나 클릭하거나 Escape를 누르세요.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = 링에는 즐겨찾기가 있어요. 입력해서 아무 앱이나 찾거나 ‘모든 앱’을 여세요.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = 입력해서 앱 찾기
 # Line under it.
 welcome-ring-type-line-bar = 메뉴가 일치하는 앱으로 좁혀져요. Enter를 누르면 첫 번째 앱이 열려요.

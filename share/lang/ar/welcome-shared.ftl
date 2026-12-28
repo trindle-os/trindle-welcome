@@ -69,5 +69,3 @@ welcome-store-left-hours =
        *[other] بقيت نحو { $n } ساعة
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = الإصدار { $version }

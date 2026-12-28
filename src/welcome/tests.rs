@@ -705,3 +705,24 @@ fn offline_the_way_to_connect_comes_before_the_apps() {
     w.go_to(apps);
     assert!(!w.connect && w.page == apps, "online, the way to connect showed");
 }
+
+/// Pictures of the choose-apps page with Flatpak on and off, into the folder WELCOME_SHOTS names.
+#[test]
+#[ignore]
+fn shoot_the_apps_page_with_flatpak_on_and_off() {
+    let Some(dir) = std::env::var_os("WELCOME_SHOTS").map(PathBuf::from) else { return };
+    std::fs::create_dir_all(&dir).unwrap();
+    let (ww, wh) = window_size((1280.0, 800.0));
+    let icons = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("share/app-icons");
+    for (on, name) in [(true, "apps-flatpak-on"), (false, "apps-flatpak-off")] {
+        let mut w = welcome();
+        w.flatpak = on;
+        w.icons = every_app().map(|(id, _)| (id.to_string(), icons.join(format!("{id}.png")))).collect();
+        w.resized(ww, wh);
+        w.go_to(at(Page::Apps));
+        let mut ui = Ui::new(w.view(), Theme::new(false, "#fbc711"));
+        let mut pix = tiny_skia::Pixmap::new(ww as u32, wh as u32).unwrap();
+        ui.paint(&mut pix.as_mut(), 1.0);
+        pix.save_png(dir.join(format!("{name}.png"))).unwrap();
+    }
+}

@@ -65,5 +65,3 @@ welcome-store-left-hours =
        *[other] প্রায় { $n } ঘণ্টা বাকি
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = সংস্করণ { $version }

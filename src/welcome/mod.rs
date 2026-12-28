@@ -4,6 +4,8 @@
 //! dots, snapshots, their own words). It opens by itself once; "Welcome" in
 //! All apps opens it again.
 
+mod favourites;
+mod flatpak;
 mod pages;
 mod view;
 mod install;
@@ -28,7 +30,7 @@ use crate::toolkit::{t, theme};
 use crate::toolkit::event::{Flow, Loop, Post};
 use crate::toolkit::input::{Input, Keysym};
 use crate::toolkit::ui::{App, Keyboard, Shown};
-use crate::toolkit::widget::{column, headline, quiet_action, Length, Node, note, page_title, row};
+use crate::toolkit::widget::{column, headline, quiet_action, Length, Node, note, page_title, row, space};
 use crate::toolkit::window::{Display, Kind};
 
 pub(crate) mod pictures;
@@ -110,6 +112,8 @@ pub enum Ask {
     WifiOn,
     /// Keep the ring or the bar, the bar when true.
     Style(bool),
+    /// Switch Flatpak on, behind the administrator's password.
+    FlatpakOn,
 }
 
 #[derive(Clone, Debug)]
@@ -143,6 +147,10 @@ pub enum Msg {
     Style(bool),
     /// The step that asks to connect, from an apps page.
     Connect,
+    /// The Flatpak switch on an apps page.
+    TurnFlatpakOn,
+    /// How switching Flatpak on went: whether it is there now, and why not if it is not.
+    FlatpakDone(bool, Option<String>),
 }
 
 /// A plugin on offer, as its page shows it: its fetched icon, its name and
@@ -159,6 +167,13 @@ pub struct Welcome {
     /// How much the person said they know; the pages shown follow it.
     level: Level,
     picked: BTreeSet<String>,
+    /// Whether Flatpak is installed, which every app offered needs; whether it is being switched on now,
+    /// and why that did not go through.
+    flatpak: bool,
+    turning: bool,
+    flatpak_said: Option<String>,
+    /// Trindle's settings folder, where the Favourites are.
+    settings: PathBuf,
     installed: HashSet<String>,
     /// The apps in Flathub's catalogue, once read, and their icons.
     known: Option<HashSet<String>>,
@@ -212,6 +227,10 @@ impl Welcome {
             page: 0,
             level: Level::New,
             picked: BTreeSet::new(),
+            flatpak: flatpak::there(),
+            turning: false,
+            flatpak_said: None,
+            settings: crate::common::files::trindle_config(),
             installed: HashSet::new(),
             known: None,
             reading: false,
@@ -285,7 +304,7 @@ impl Welcome {
     /// come, and the read at the start found none, so the apps would keep
     /// their letters instead of their icons.
     fn wants_catalogue(&self, online: bool) -> bool {
-        online && !self.online && self.known.is_none() && !self.reading
+        self.flatpak && online && !self.online && self.known.is_none() && !self.reading
     }
 
     /// The computer's connection as last seen. While the step asking to
@@ -357,7 +376,16 @@ impl Welcome {
         }
         self.page = page;
         self.began = Instant::now();
-        self.ask(Ask::Say(self.here().spoken(page + 1, total, self.desk())));
+        self.ask(Ask::Say(self.spoken()));
+    }
+
+    /// What the screen reader says as a page opens: an apps page without Flatpak says what it needs, not to choose.
+    fn spoken(&self) -> String {
+        let (page, n, total) = (self.here(), self.page + 1, self.pages().len());
+        if self.without_flatpak() {
+            return t!("welcome-page-spoken", title = page.title(self.desk()), n = n, total = total, sentence = t!("welcome-flatpak-needed"));
+        }
+        page.spoken(n, total, self.desk())
     }
 
     /// The apps offered, on a page, that the catalogue has, or all of
@@ -446,6 +474,7 @@ impl App for Welcome {
                 self.reports = yes;
                 self.ask(Ask::Reports(yes));
             }
+            Msg::Firewall(_) if !crate::toolkit::window::persons_own(crate::host::FIREWALL_CHOICE) => {}
             Msg::Firewall(yes) => {
                 self.firewall = yes;
                 self.firewall_said = None;
@@ -456,6 +485,8 @@ impl App for Welcome {
                 self.firewall_said = why;
             }
             Msg::Retry => self.retry(),
+            Msg::TurnFlatpakOn => self.turn_flatpak_on(),
+            Msg::FlatpakDone(on, why) => self.flatpak_done(on, why),
         }
     }
 
@@ -477,7 +508,7 @@ impl App for Welcome {
         } else {
             column(vec![
                 row(vec![page_title(page.title(self.desk())).width(Length::Fill), note(step)]).gap(theme::sheet().gap),
-                headline(page.sentence(self.desk())).width(Length::Fill),
+                if self.without_flatpak() { space() } else { headline(page.sentence(self.desk())).width(Length::Fill) },
             ]).gap(4.0)
         };
         column(vec![head, self.view_page().height(Length::Fill), self.foot()])
@@ -567,10 +598,9 @@ fn firewall_on() -> bool {
     std::path::Path::new(FIREWALL_ON).exists()
 }
 
-/// Why a firewall change did not go through, from pkexec's last words.
-fn firewall_failed(err: &str) -> String {
-    let e = err.trim();
-    if e.is_empty() { t!("welcome-firewall-not-changed").to_string() } else { e.lines().last().unwrap_or(e).to_string() }
+/// Why a step behind the administrator's password did not go through: its last words, or `unsaid`.
+fn refused(err: &str, unsaid: &str) -> String {
+    err.trim().lines().last().unwrap_or(unsaid).to_string()
 }
 
 /// Whether a report is offered after a crash. Trindle offers one unless the
@@ -646,7 +676,7 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
             let w = Rc::downgrade(shown);
             run::capture(&["pkexec", ADMIN, "firewall", if yes { "on" } else { "off" }], None, move |ok, _, err| {
                 let Some(shown) = w.upgrade() else { return };
-                let why = (!ok).then(|| firewall_failed(&err));
+                let why = (!ok).then(|| refused(&err, t!("welcome-firewall-not-changed")));
                 shown.change(|s| s.update(Msg::FirewallDone(firewall_on(), why)));
             });
         }
@@ -669,6 +699,7 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
                 spawn(&["trindle-ring", "--restyle"]);
             }
         }
+        Ask::FlatpakOn => flatpak::switch_on(shown),
         Ask::Say(words) => shown.announce(&words),
         Ask::Close => {
             if closed.replace(true) {
@@ -697,13 +728,9 @@ fn wifi_told(shown: &Rc<Shown<Welcome>>, work: impl FnOnce() -> WifiMsg + Send +
 /// to leave out anything it does not have; and the plugins on offer, from
 /// the same catalogue Apps reads.
 fn read_what_is_there(shown: &Rc<Shown<Welcome>>) {
-    let w = Rc::downgrade(shown);
-    catalogue::installed(move |list| {
-        if let Some(shown) = w.upgrade() {
-            shown.change(|s| s.installed = list.into_keys().collect());
-        }
-    });
-    read_catalogue(shown);
+    if shown.with(|s| s.flatpak) {
+        read_apps(shown);
+    }
     let w = Rc::downgrade(shown);
     crate::common::run::on_thread(
         plugins::gather,
@@ -712,6 +739,17 @@ fn read_what_is_there(shown: &Rc<Shown<Welcome>>) {
                 shown.change(|s| s.plugins = offered(&offers));
             }
         });
+}
+
+/// What Flatpak has installed, and Flathub's catalogue; only where Flatpak is.
+fn read_apps(shown: &Rc<Shown<Welcome>>) {
+    let w = Rc::downgrade(shown);
+    catalogue::installed(move |list| {
+        if let Some(shown) = w.upgrade() {
+            shown.change(|s| s.installed = list.into_keys().collect());
+        }
+    });
+    read_catalogue(shown);
 }
 
 /// Flathub's catalogue, for the apps' icons and to leave out anything it
@@ -738,6 +776,7 @@ fn keep_looking(shown: &Rc<Shown<Welcome>>, events: &Loop) {
     events.every(Duration::from_secs(3), move || match w.upgrade() {
         Some(shown) => {
             let online = crate::common::online();
+            flatpak::look(&shown);
             if shown.with(|s| s.wants_catalogue(online)) {
                 read_catalogue(&shown);
             }
@@ -821,7 +860,13 @@ mod tests_wifi;
 mod tests_flow;
 
 #[cfg(test)]
-mod tests_version;
+mod tests_foot;
 
 #[cfg(test)]
 mod tests_enter;
+
+#[cfg(test)]
+mod tests_flatpak;
+
+#[cfg(test)]
+mod tests_favourites;

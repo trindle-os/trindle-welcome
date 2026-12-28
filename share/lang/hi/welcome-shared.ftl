@@ -65,5 +65,3 @@ welcome-store-left-hours =
        *[other] लगभग { $n } घंटे बचे हैं
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = संस्करण { $version }

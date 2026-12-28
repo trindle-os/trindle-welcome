@@ -20,16 +20,6 @@ const FOOT: f32 = 34.0;
 pub(super) const SKIP_KEY: &str = "skip";
 pub(super) const INSTALL_KEY: &str = "install";
 
-/// A version line's height as a share of its text size, as the toolkit lays it out (rounded up).
-const VERSION_LINE: f32 = 4.0 / 3.0;
-
-/// What the foot stands above the page's edge room, so the version under its buttons is `PART_GAP` clear of
-/// them, whatever size the style sheet gives the version and the page's padding.
-fn foot_lift() -> f32 {
-    let version = (theme::sheet().corner_text * VERSION_LINE).ceil() + crate::toolkit::corner::EDGE;
-    (PART_GAP + version - theme::sheet().page_padding).max(0.0)
-}
-
 /// The room between the parts of an app's row, a round button's width, and
 /// the least room a name is given before its icon makes way.
 const ROW_GAP: f32 = 8.0;
@@ -58,6 +48,16 @@ pub(super) const LEVEL_PICTURE_LEAST: f32 = 62.0;
 
 /// How much of the width the card of points beside a picture takes.
 const BESIDE: f32 = 0.37;
+
+/// The side of the picture of typing to find at the least window, and at most. Its own size stays under 100,
+/// so its words beside it speak for it; it grows into the height the other points leave.
+const TYPED: (f32, f32) = (84.0, 176.0);
+
+/// The height the other points of the open page keep below that picture.
+const UNDER_TYPED: f32 = 300.0;
+
+/// The card of points on the open page, wider so that its five points fit.
+const OPEN_BESIDE: f32 = 0.6;
 
 /// A swatch in the key of the marks.
 const SWATCH: (f32, f32) = (28.0, 14.0);
@@ -102,8 +102,15 @@ fn badge(icon: &'static str, number: Option<usize>, across: f32) -> Node<Msg> {
     })
 }
 
-/// A page's points, each its badge, head and line, spread down the card so
-/// it holds no empty band; anything else, such as a button, at its foot.
+/// One point: its badge, head and line.
+fn point_row(p: &Point, number: Option<usize>) -> Node<Msg> {
+    row(vec![badge(p.icon, number, BADGE),
+             column(vec![form_label(p.head), note(p.line).width(Length::Fill)]).gap(2.0).width(Length::Fill)])
+        .gap(14.0).height(Length::Fill)
+}
+
+/// A page's points, spread down the card so it holds no empty band;
+/// anything else, such as a button, at its foot.
 fn points(points: &[Point], foot: Vec<Node<Msg>>) -> Node<Msg> {
     let mut n = 0;
     let mut rows: Vec<Node<Msg>> = points.iter().map(|p| {
@@ -111,12 +118,31 @@ fn points(points: &[Point], foot: Vec<Node<Msg>>) -> Node<Msg> {
             n += 1;
             n
         });
-        row(vec![badge(p.icon, number, BADGE),
-                 column(vec![form_label(p.head), note(p.line).width(Length::Fill)]).gap(2.0).width(Length::Fill)])
-            .gap(14.0).height(Length::Fill)
+        point_row(p, number)
     }).collect();
     rows.extend(foot);
     card(column(rows).gap(theme::sheet().gap)).height(Length::Fill)
+}
+
+/// The card of the open page: typing to find first and across the card, with
+/// a picture of it in the ring or the bar's menu, then the other points two
+/// to a line, so that all of them fit the least window. The rows are set from
+/// the top, as far apart as the two columns.
+fn typed_points(said: &[Point], bar: bool, room: f32) -> Node<Msg> {
+    let Some((find, rest)) = said.split_first() else { return points(said, Vec::new()) };
+    let side = (room - UNDER_TYPED).floor().clamp(TYPED.0, TYPED.1);
+    let shown = drawing((TYPED.0, TYPED.0), "", move |c, p| if bar { pictures::typed_menu(c, p) } else { pictures::typed_ring(c, p) })
+        .width(Length::Fixed(side)).height(Length::Fixed(side));
+    let head = if side > TYPED.0 { lead(find.head) } else { form_label(find.head) };
+    let mut words = vec![head.width(Length::Fill)];
+    if !find.line.is_empty() {
+        words.push(note(find.line).width(Length::Fill));
+    }
+    let mut rows = vec![row(vec![shown, column(words).gap(2.0).width(Length::Fill)]).gap(14.0)];
+    rows.extend(rest.chunks(2).map(|two| {
+        row(two.iter().map(|p| point_row(p, None).width(Length::Fill)).collect()).gap(ROW_GAP)
+    }));
+    card(column(rows).gap(ROW_GAP)).height(Length::Fill)
 }
 
 impl Welcome {
@@ -138,13 +164,14 @@ impl Welcome {
     /// The room between the page's top words and its foot, in points; the
     /// top words are given the sheet's room though a sentence takes less.
     pub(super) fn body_height(&self) -> f32 {
-        self.size.1 - 2.0 * theme::sheet().page_padding - theme::welcome().header - 2.0 * PART_GAP - FOOT - foot_lift()
+        self.size.1 - 2.0 * theme::sheet().page_padding - theme::welcome().header - 2.0 * PART_GAP - FOOT
     }
 
     /// How wide the card beside a page's picture is, in whole fours of points.
     fn beside(&self) -> f32 {
         let room = self.size.0 - 2.0 * theme::sheet().page_padding - theme::bento().gap;
-        (room * BESIDE / 4.0).round() * 4.0
+        let share = if self.here() == Page::Ring { OPEN_BESIDE } else { BESIDE };
+        (room * share / 4.0).round() * 4.0
     }
 
     /// How wide an app's row is inside its card, in points: the window less
@@ -158,7 +185,7 @@ impl Welcome {
     /// Whether something on this page is drawn again every frame: a moving
     /// picture, or the ring turning while the end of an install is unknown.
     pub(super) fn animating(&self) -> bool {
-        (self.moving && self.here().moves(self.desk())) || matches!(self.install, Install::Running(_, share, _) if share <= 0.0)
+        (self.moving && self.here().moves(self.desk())) || (self.turning && self.without_flatpak()) || matches!(self.install, Install::Running(_, share, _) if share <= 0.0)
     }
 
     pub(super) fn view_page(&self) -> Node<Msg> {
@@ -171,7 +198,7 @@ impl Welcome {
             Page::Files => self.pair(shot(Photo::Folders, &said), points(&said, Vec::new())),
             Page::Software => self.pair(shot(Photo::Apps, &said), points(&said, Vec::new())),
             Page::Snapshots => self.pair(shot(Photo::Snapshots, &said), points(&said, Vec::new())),
-            Page::Ring => self.pair(self.open_ring(), points(&said, Vec::new())),
+            Page::Ring => self.pair(self.open_ring(), typed_points(&said, self.bar, self.body_height())),
             Page::Admin => {
                 let wall = Drawn::default();
                 self.pair(picture(pictures::admin_words(), move |c, p| pictures::admin(c, p, &wall)), points(&said, Vec::new()))
@@ -306,6 +333,9 @@ impl Welcome {
 
     /// Each kind of app in a card of its own, its apps in banded rows.
     fn picker(&self, kinds: Kinds) -> Node<Msg> {
+        if !self.flatpak {
+            return self.flatpak_off();
+        }
         let cards = kinds.iter().map(|(kind, icon, apps)| {
             let offered = self.offered(apps);
             let body = if offered.is_empty() {
@@ -429,7 +459,7 @@ impl Welcome {
             MainAct::Install => main.key(INSTALL_KEY),
             _ => main.key("main").first(),
         });
-        column(vec![row(items).gap(theme::sheet().gap).height(Length::Fixed(FOOT)), space().height(Length::Fixed(foot_lift()))]).gap(0.0)
+        row(items).gap(theme::sheet().gap).height(Length::Fixed(FOOT))
     }
 
     /// How the install is going, in the foot, where it shows on every page.

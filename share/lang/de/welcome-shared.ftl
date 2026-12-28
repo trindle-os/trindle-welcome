@@ -75,5 +75,3 @@ welcome-store-left-hours =
        *[other] noch etwa { $n } Stunden
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = Version { $version }

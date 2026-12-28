@@ -195,3 +195,89 @@ fn with_ring_style_bar_in_the_settings_no_page_speaks_only_of_the_ring() {
     }
     assert_eq!(know_cards(w.desk())[2].0, Pic::BarEnd);
 }
+
+/// Whether a picture stands beside these words: one larger than a point's badge.
+fn pictured(n: &Node<Msg>, words: &str) -> bool {
+    use crate::toolkit::widget::What;
+    let large = |i: &Node<Msg>| matches!(i.what, What::Drawing { size, .. } if size.0 >= 64.0 && i.items().is_empty());
+    (n.items().iter().any(large) && n.said().iter().any(|s| s == words)) && !n.items().iter().any(|i| i.items().iter().any(large))
+        || n.items().iter().any(|i| pictured(i, words))
+}
+
+#[test]
+fn typing_to_find_comes_first_on_its_page_with_a_picture_in_each_desktops_own_words() {
+    let (ring, bar) = (t!("welcome-ring-type"), t!("welcome-ring-type-bar"));
+    for (is_bar, mine, theirs) in [(false, ring, bar), (true, bar, ring)] {
+        let mut w = with(is_bar);
+        w.go_to(at_page(Page::Ring));
+        let said = w.view().said();
+        assert!(said.iter().all(|s| s != theirs), "the other desktop's words: {said:?}");
+        let at = |words: &str| said.iter().position(|s| s == words).unwrap_or_else(|| panic!("{words:?} is not said: {said:?}"));
+        let points = Page::Ring.points(w.desk());
+        assert_eq!(points[0].head, mine);
+        for later in &points[1..] {
+            assert!(at(mine) < at(later.head), "{mine:?} comes after {:?}", later.head);
+        }
+        assert!(pictured(&w.view(), mine), "no picture with {mine:?}");
+    }
+}
+
+#[test]
+fn the_page_with_typing_to_find_fits_in_every_language() {
+    use crate::toolkit::lang::{english, with_catalogue, Bundle, Catalogue};
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("share/lang");
+    let look = theme::welcome();
+    let mut languages = 0;
+    for dir in std::fs::read_dir(root).unwrap().flatten() {
+        let tag = dir.file_name().to_string_lossy().into_owned();
+        let text: String = std::fs::read_dir(dir.path()).unwrap().flatten()
+            .map(|f| std::fs::read_to_string(f.path()).unwrap() + "\n").collect();
+        with_catalogue(Catalogue::new(Bundle::from_text(&tag, &text), english()), || {
+            for bar in [false, true] {
+                let mut w = with(bar);
+                w.go_to(at_page(Page::Ring));
+                for (width, height) in [(look.least_width, look.least_height), (look.width, look.height), (1600.0, 1000.0)] {
+                    w.resized(width, height);
+                    let needs = Ui::new(w.view(), Theme::new(false, "#fbc711")).natural_height(width);
+                    assert!(needs <= height, "{tag}, bar {bar}: {needs} points at {width} by {height}");
+                }
+            }
+        });
+        languages += 1;
+    }
+    assert!(languages >= 17, "{languages} languages");
+}
+
+#[test]
+fn the_points_under_the_picture_sit_as_close_as_their_columns_from_the_top() {
+    use crate::toolkit::widget::Rect;
+    let look = theme::welcome();
+    for bar in [false, true] {
+        for (width, height) in [(look.least_width, look.least_height), (look.width, look.height), (1600.0, 1000.0)] {
+            let mut w = with(bar);
+            w.go_to(at_page(Page::Ring));
+            w.resized(width, height);
+            let mut ui = Ui::new(w.view(), Theme::chosen());
+            let _: Vec<(String, Rect)> = ui.places_at_scale((width as u32, height as u32), 1.0);
+            let nodes = ui.access("").nodes;
+            let at = |words: &str| nodes.iter().filter(|(_, n)| n.label() == Some(words) || n.value() == Some(words))
+                .find_map(|(_, n)| n.bounds()).unwrap_or_else(|| panic!("no place for {words:?}"));
+            let points = Page::Ring.points(w.desk());
+            let rows: Vec<_> = points[1..].chunks(2).map(|two| {
+                let top = two.iter().map(|p| at(p.head).y0).fold(f64::MAX, f64::min);
+                let low = two.iter().map(|p| at(p.line).y1).fold(0.0, f64::max);
+                (top, low)
+            }).collect();
+            assert!(rows.len() > 1, "{rows:?}");
+            let across = at(points[2].head).x0 - 14.0 - 32.0 - at(points[1].line).x1;
+            for pair in rows.windows(2) {
+                let down = pair[1].0 - pair[0].1;
+                assert!((down - across).abs() <= 1.0, "bar {bar}: {down} between rows, {across} between columns at {width} by {height}");
+            }
+            if height >= 1000.0 {
+                let spare = f64::from(height) - rows[rows.len() - 1].1;
+                assert!(spare > 200.0, "bar {bar}: only {spare} left under the last row");
+            }
+        }
+    }
+}

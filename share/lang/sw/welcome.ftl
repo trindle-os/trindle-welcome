@@ -132,6 +132,10 @@ welcome-kind-empty = Hakuna iliyo kwenye Flathub kwa sasa.
 # Beside an app that has been installed.
 welcome-app-installed = Imesakinishwa
 
+welcome-flatpak-off = Flatpak imezimwa
+welcome-flatpak-needed = Programu kwenye ukurasa huu zinahitaji Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak haikuwashwa.
 # Beside an app that is going in now.
 welcome-app-installing = Inasakinishwa
 
@@ -411,23 +415,25 @@ welcome-ring-click-two = Bofya mara mbili
 
 # Line under either.
 welcome-ring-click-line = Duara hufunguka katikati ya skrini.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Bofya kitufe cha menyu
 # Line under it.
 welcome-ring-menu-line-bar = Kiko upande wa kushoto wa upau.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = Au bonyeza kitufe cha Super
 
 # Line under it.
 welcome-ring-super-line = Mara nyingi kina nembo ya Windows.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Lifunge
 
 # Line under it.
 welcome-ring-close-line = Bofya popote nje yake, au bonyeza Escape.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = Duara lina vipendwa. Andika ili kupata programu yoyote, au fungua Programu zote.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Andika ili kupata programu
 # Line under it.
 welcome-ring-type-line-bar = Menyu hupunguka hadi programu zinazolingana. Enter hufungua ya kwanza.

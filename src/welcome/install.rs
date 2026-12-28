@@ -9,7 +9,7 @@ use crate::toolkit::t;
 use crate::toolkit::event::Loop;
 use crate::toolkit::ui::Shown;
 
-use super::{Ask, Install, Welcome};
+use super::{Ask, favourites, Install, Welcome};
 
 /// Installs `ids` from Flathub for this person alone, telling the window
 /// how far it has got and, at the end, how it went.
@@ -65,7 +65,7 @@ impl Welcome {
     }
 
     pub(super) fn pick(&mut self, id: &str) {
-        if self.installing() || self.installed.contains(id) {
+        if !self.flatpak || self.installing() || self.installed.contains(id) {
             return;
         }
         if !self.picked.remove(id) {
@@ -86,6 +86,8 @@ impl Welcome {
         if ok {
             self.installed.extend(ids.iter().cloned());
             self.glow += 1;
+            // Here, not asked of the window: the install may end after it has closed, with nothing left to ask.
+            favourites::add_browsers(&self.settings, &ids);
             self.install = Install::Done(ids);
         } else {
             self.install = Install::Failed(ids, trouble);

@@ -133,6 +133,10 @@ welcome-kind-empty = Nenhum deles está no Flathub no momento.
 # Beside an app that has been installed.
 welcome-app-installed = Instalado
 
+welcome-flatpak-off = O Flatpak está desativado
+welcome-flatpak-needed = Os aplicativos desta página precisam do Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = O Flatpak não foi ativado.
 # Beside an app that is going in now.
 welcome-app-installing = Instalando
 
@@ -416,23 +420,25 @@ welcome-ring-click-two = Clique duas vezes
 
 # Line under either.
 welcome-ring-click-line = O anel abre no meio da tela.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Clique no botão do menu
 # Line under it.
 welcome-ring-menu-line-bar = Fica na ponta esquerda da barra.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = Ou pressione a tecla Super
 
 # Line under it.
 welcome-ring-super-line = Muitas vezes ela tem o logotipo do Windows.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Feche-o
 
 # Line under it.
 welcome-ring-close-line = Clique em qualquer lugar fora dele, ou pressione Esc.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = O anel guarda os favoritos. Digite para achar qualquer aplicativo ou abra Todos os aplicativos.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Digite para achar um aplicativo
 # Line under it.
 welcome-ring-type-line-bar = O menu se reduz aos aplicativos que combinam. Enter abre o primeiro.

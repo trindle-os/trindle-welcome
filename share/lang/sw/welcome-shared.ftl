@@ -70,5 +70,3 @@ welcome-store-left-hours =
        *[other] imebaki takriban saa { $n }
     }
 
-# Credit under a package's page for the list its site was checked against.
-welcome-common-version = Toleo { $version }

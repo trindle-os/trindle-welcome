@@ -132,6 +132,10 @@ welcome-kind-empty = Ninguna está en Flathub por ahora.
 # Beside an app that has been installed.
 welcome-app-installed = Instalada
 
+welcome-flatpak-off = Flatpak está desactivado
+welcome-flatpak-needed = Las aplicaciones de esta página necesitan Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak no se ha activado.
 # Beside an app that is going in now.
 welcome-app-installing = Instalando
 
@@ -415,23 +419,25 @@ welcome-ring-click-two = Haz doble clic
 
 # Line under either.
 welcome-ring-click-line = El anillo se abre en el centro de la pantalla.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Haz clic en el botón del menú
 # Line under it.
 welcome-ring-menu-line-bar = Está en el extremo izquierdo de la barra.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = O pulsa la tecla Super
 
 # Line under it.
 welcome-ring-super-line = A menudo lleva el logotipo de Windows.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Ciérralo
 
 # Line under it.
 welcome-ring-close-line = Haz clic en cualquier sitio fuera de él, o pulsa Escape.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = El anillo guarda los favoritos. Escribe para encontrar cualquier aplicación o abre Todas las aplicaciones.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Escribe para encontrar una aplicación
 # Line under it.
 welcome-ring-type-line-bar = El menú se reduce a las aplicaciones que coinciden. Intro abre la primera.

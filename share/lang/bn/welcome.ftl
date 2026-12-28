@@ -131,6 +131,10 @@ welcome-kind-empty = এখন এগুলোর কোনোটিই Flathub-
 # Beside an app that has been installed.
 welcome-app-installed = ইনস্টল করা
 
+welcome-flatpak-off = Flatpak বন্ধ আছে
+welcome-flatpak-needed = এই পাতার অ্যাপগুলোর জন্য Flatpak দরকার।
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak চালু করা হয়নি।
 # Beside an app that is going in now.
 welcome-app-installing = ইনস্টল হচ্ছে
 
@@ -410,23 +414,25 @@ welcome-ring-click-two = ডাবল ক্লিক করুন
 
 # Line under either.
 welcome-ring-click-line = রিং স্ক্রিনের মাঝখানে খোলে।
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = মেনু বোতামে ক্লিক করুন
 # Line under it.
 welcome-ring-menu-line-bar = এটি বারের বাম প্রান্তে।
 
-# Third point.
+# Fourth point.
 welcome-ring-super = অথবা Super কী চাপুন
 
 # Line under it.
 welcome-ring-super-line = এতে প্রায়ই Windows-এর লোগো থাকে।
 
-# Fourth point.
+# Last point.
 welcome-ring-close = বন্ধ করুন
 
 # Line under it.
 welcome-ring-close-line = এর বাইরে যেকোনো জায়গায় ক্লিক করুন, অথবা Escape চাপুন।
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = রিং-এ থাকে পছন্দের অ্যাপ। যেকোনো অ্যাপ খুঁজতে টাইপ করুন, অথবা “সব অ্যাপ” খুলুন।
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = অ্যাপ খুঁজতে টাইপ করুন
 # Line under it.
 welcome-ring-type-line-bar = মেনু মিলে যাওয়া অ্যাপে ছোট হয়ে আসে। Enter প্রথমটি খোলে।

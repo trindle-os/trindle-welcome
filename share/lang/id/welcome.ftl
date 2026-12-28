@@ -130,6 +130,10 @@ welcome-kind-empty = Tidak satu pun ada di Flathub saat ini.
 # Beside an app that has been installed.
 welcome-app-installed = Terpasang
 
+welcome-flatpak-off = Flatpak nonaktif
+welcome-flatpak-needed = Aplikasi di halaman ini memerlukan Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak tidak diaktifkan.
 # Beside an app that is going in now.
 welcome-app-installing = Memasang
 
@@ -411,23 +415,25 @@ welcome-ring-click-two = Klik dua kali
 
 # Line under either.
 welcome-ring-click-line = Ring terbuka di tengah layar.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Klik tombol menu
 # Line under it.
 welcome-ring-menu-line-bar = Letaknya di ujung kiri bilah.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = Atau tekan tombol Super
 
 # Line under it.
 welcome-ring-super-line = Biasanya bergambar logo Windows.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Tutup
 
 # Line under it.
 welcome-ring-close-line = Klik di mana saja di luarnya, atau tekan Escape.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = Ring berisi favorit. Ketik untuk mencari aplikasi apa pun, atau buka Semua aplikasi.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Ketik untuk mencari aplikasi
 # Line under it.
 welcome-ring-type-line-bar = Menu menyempit ke aplikasi yang cocok. Enter membuka yang pertama.

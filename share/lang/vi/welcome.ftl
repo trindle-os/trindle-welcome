@@ -130,6 +130,10 @@ welcome-kind-empty = Hiện chưa có mục nào trên Flathub.
 # Beside an app that has been installed.
 welcome-app-installed = Đã cài
 
+welcome-flatpak-off = Flatpak đang tắt
+welcome-flatpak-needed = Các ứng dụng trên trang này cần Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak chưa được bật.
 # Beside an app that is going in now.
 welcome-app-installing = Đang cài
 
@@ -398,23 +402,25 @@ welcome-ring-click-two = Bấm đúp
 
 # Line under either.
 welcome-ring-click-line = Vòng tròn mở ra ở giữa màn hình.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Bấm nút menu
 # Line under it.
 welcome-ring-menu-line-bar = Nút nằm ở đầu bên trái của thanh.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = Hoặc nhấn phím Super
 
 # Line under it.
 welcome-ring-super-line = Phím này thường có logo Windows.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Đóng nó
 
 # Line under it.
 welcome-ring-close-line = Bấm vào bất kỳ đâu bên ngoài, hoặc nhấn Escape.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = Vòng chứa các mục yêu thích. Gõ để tìm ứng dụng bất kỳ, hoặc mở Tất cả ứng dụng.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Gõ để tìm một ứng dụng
 # Line under it.
 welcome-ring-type-line-bar = Menu thu gọn còn các ứng dụng khớp. Phím Enter mở ứng dụng đầu tiên.

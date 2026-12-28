@@ -132,6 +132,10 @@ welcome-kind-empty = Aucune n'est sur Flathub pour le moment.
 # Beside an app that has been installed.
 welcome-app-installed = Installée
 
+welcome-flatpak-off = Flatpak est désactivé
+welcome-flatpak-needed = Les applications de cette page nécessitent Flatpak.
+welcome-flatpak-switch = Flatpak
+welcome-flatpak-not-on = Flatpak n'a pas été activé.
 # Beside an app that is going in now.
 welcome-app-installing = Installation
 
@@ -414,23 +418,25 @@ welcome-ring-click-two = Double-cliquez
 
 # Line under either.
 welcome-ring-click-line = L'anneau s'ouvre au milieu de l'écran.
-# First point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
+# Second point on the open-the-menu page. Shown when the desktop has the bar, in place of the points about the edge and the clicks.
 welcome-ring-menu-bar = Cliquer sur le bouton du menu
 # Line under it.
 welcome-ring-menu-line-bar = Il est à l'extrémité gauche de la barre.
 
-# Third point.
+# Fourth point.
 welcome-ring-super = Ou appuyez sur la touche Super
 
 # Line under it.
 welcome-ring-super-line = Elle porte souvent un logo Windows.
 
-# Fourth point.
+# Last point.
 welcome-ring-close = Le fermer
 
 # Line under it.
 welcome-ring-close-line = Cliquez n'importe où en dehors, ou appuyez sur Échap.
-# Third point on the open-the-menu page, after the Super key. Shown when the desktop has the bar; the ring's page has no such point.
+# First point on the open-the-ring page, beside a small picture of the ring with letters typed. All apps is the ring's button, as the desktop names it.
+welcome-ring-type = L'anneau contient les favoris. Pour trouver toute app, saisir son nom ou ouvrir Toutes les applications.
+# First point on the open-the-menu page, beside a small picture of the menu with letters typed. Shown when the desktop has the bar.
 welcome-ring-type-bar = Saisir du texte pour trouver une app
 # Line under it.
 welcome-ring-type-line-bar = Le menu se réduit aux apps correspondantes. Entrée ouvre la première.

@@ -6,6 +6,12 @@ use trindle_toolkit::common::files::{home, read_env, trindle_conf};
 
 struct Welcome;
 
+/// The Flatpak switch: it starts a step as administrator, so only the person's own press does it.
+pub(crate) const FLATPAK_SWITCH: &str = "trindle-welcome-flatpak-on";
+
+/// The firewall choice, which starts a step as administrator in the same way.
+pub(crate) const FIREWALL_CHOICE: &str = "trindle-welcome-firewall";
+
 /// Trindle's own icon set, as the main program names it, so the Welcome's
 /// icons are drawn even before Trindle has pointed GTK's setting at its theme.
 const OWN_ICONS: &str = "Trindle-Circle";
@@ -49,8 +55,8 @@ impl Host for Welcome {
         false
     }
 
-    fn act(&self, _act: &str) -> Act {
-        Act::Unknown
+    fn act(&self, act: &str) -> Act {
+        if act == FLATPAK_SWITCH || act == FIREWALL_CHOICE { Act::PersonsOwn } else { Act::Unknown }
     }
 
     fn reader_switched_on(&self) -> bool {
@@ -59,10 +65,6 @@ impl Host for Welcome {
 
     fn words(&self) -> &'static [(&'static str, &'static str)] {
         include!(concat!(env!("OUT_DIR"), "/english.rs"))
-    }
-
-    fn version(&self) -> Option<String> {
-        Some(crate::toolkit::t!("welcome-common-version", version = env!("CARGO_PKG_VERSION")).to_string())
     }
 
     fn language(&self) -> Option<String> {
@@ -79,9 +81,10 @@ pub extern "C" fn set() {
 mod tests {
     use super::*;
 
+    /// The Welcome is a first-run tour, not an app: its window shows no version.
     #[test]
-    fn the_host_names_welcomes_own_version() {
-        assert_eq!(Welcome.version(), Some(format!("Version {}", env!("CARGO_PKG_VERSION"))));
+    fn the_welcome_shows_no_version() {
+        assert_eq!(Welcome.version(), None);
     }
 
     /// A rename once turned the file's name into one nothing writes, so the tour never knew the screen reader was on.

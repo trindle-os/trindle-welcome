@@ -79,8 +79,22 @@ fn the_tour_asks_about_the_firewall_and_a_change_that_fails_goes_back_and_says_w
     w.update(Msg::Firewall(true));
     w.update(Msg::FirewallDone(true, None));
     assert!(w.firewall && !w.view().said().join("\n").contains("no administrator's password"));
-    assert_eq!(firewall_failed("  "), t!("welcome-firewall-not-changed"));
-    assert_eq!(firewall_failed("pkexec said\nNot done: refused"), "Not done: refused");
+    assert_eq!(refused("  ", t!("welcome-firewall-not-changed")), t!("welcome-firewall-not-changed"));
+    assert_eq!(refused("pkexec said\nNot done: refused", "unsaid"), "Not done: refused");
+}
+
+#[test]
+fn a_press_that_is_not_the_persons_own_leaves_the_firewall_alone() {
+    use crate::toolkit::window::{with_named, with_press};
+    let mut w = Welcome::new(None, false);
+    w.moving = false;
+    w.firewall = false;
+    w.go_to(PAGES.iter().position(|p| *p == Page::Firewall).unwrap());
+    with_named(true, Some(7), || with_press(Some(8), || w.update(Msg::Firewall(true))));
+    with_named(true, Some(7), || w.update(Msg::Firewall(true)));
+    assert!(!w.firewall && !w.asked.contains(&Ask::Firewall(true)), "a made-up press asked for the step");
+    with_named(true, Some(7), || with_press(Some(7), || w.update(Msg::Firewall(true))));
+    assert!(w.firewall && w.asked.contains(&Ask::Firewall(true)), "the person's own press was refused");
 }
 
 /// A fresh install with no connection: the tour says so at the end.
