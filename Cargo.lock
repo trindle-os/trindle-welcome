@@ -1496,7 +1496,7 @@ dependencies = [
 
 [[package]]
 name = "trindle-welcome"
-version = "0.2.41"
+version = "0.2.43"
 dependencies = [
  "flate2",
  "image",

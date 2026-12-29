@@ -548,6 +548,12 @@ fn bar_in(conf: &std::collections::BTreeMap<String, String>) -> bool {
     conf.get(crate::common::STYLE).is_some_and(|v| v == crate::common::BAR)
 }
 
+fn choose_style(bar: bool, start: impl FnOnce(&[&str])) {
+    if crate::common::set_setting(crate::common::STYLE, style_value(bar)).is_ok() {
+        start(&["trindle-ring", "--restyle"]);
+    }
+}
+
 fn greeting(first: bool, bar: bool) -> Option<&'static [&'static str]> {
     (first && !bar).then_some(&["trindle-ring"])
 }
@@ -614,11 +620,9 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
             trindle_common::wifi::power(true);
             WifiMsg::Seen(trindle_common::wifi::look())
         }),
-        Ask::Style(bar) => {
-            if crate::common::set_setting(crate::common::STYLE, style_value(bar)).is_ok() && !first {
-                spawn(&["trindle-ring", "--restyle"]);
-            }
-        }
+        Ask::Style(bar) => choose_style(bar, |argv| {
+            spawn(argv);
+        }),
         Ask::FlatpakOn => flatpak::switch_on(shown),
         Ask::TakeOff => browser::take_off(&Rc::downgrade(shown), &later::REMOVE, events),
         Ask::Look => read_installed(shown),

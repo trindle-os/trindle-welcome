@@ -330,6 +330,10 @@ const MENU: (f32, f32, f32) = (0.08, 0.85, 0.30);
 const BAR_MENU_X: f32 = 0.04;
 const BAR_CLOCK: f32 = 0.90;
 
+pub const BAR_ICONS: [(f32, &str); 5] = [(0.21, "starred-symbolic"), (0.255, "applications-utilities-symbolic"), (0.72, "edit-paste-symbolic"),
+                                         (0.765, "preferences-system-notifications-symbolic"), (0.81, "software-update-available-symbolic")];
+pub const BAR_WINDOW: (f32, f32) = (0.31, 0.59);
+
 fn part(glass: Rect, (x0, y0): (f32, f32), (x1, y1): (f32, f32)) -> Rect {
     Rect { x: glass.x + glass.w * x0, y: glass.y + glass.h * y0, w: glass.w * (x1 - x0), h: glass.h * (y1 - y0) }
 }
@@ -391,17 +395,16 @@ fn bar_strip(c: &mut PixmapMut, pen: &Pen, glass: Rect) {
     let (side, cy) = (strip.h * 0.72, strip.y + strip.h / 2.0);
     let x = |share: f32| glass.x + glass.w * share;
     bar_button(c, pen, (x(BAR_MENU_X), cy), side, "view-app-grid-symbolic", true);
-    for k in 0..3 {
+    for k in 0..2 {
         let r = Rect { x: x(0.09) + k as f32 * side * 1.35 - side * 0.3, y: cy - side * 0.3, w: side * 0.6, h: side * 0.6 };
         fill(c, r, 6.0 * s, theme::pair()[k % 2]);
     }
-    let window = Rect { x: x(0.30), y: cy - side / 2.0, w: glass.w * 0.28, h: side };
+    let window = Rect { x: x(BAR_WINDOW.0), y: cy - side / 2.0, w: glass.w * (BAR_WINDOW.1 - BAR_WINDOW.0), h: side };
     fill(c, window, 8.0 * s, t.raised);
     fill(c, Rect { x: window.x + side * 0.4, y: cy - side * 0.2, w: side * 0.4, h: side * 0.4 }, 4.0 * s, theme::pair()[1]);
     fill(c, Rect { x: window.x + side * 1.0, y: cy - 1.5 * s, w: window.w * 0.4, h: 3.0 * s }, 1.5 * s, t.muted);
-    let tools = ["preferences-system-symbolic", "system-software-install-symbolic", "power-profile-performance-symbolic", "preferences-system-notifications-symbolic"];
-    for (i, icon) in tools.into_iter().enumerate() {
-        bar_button(c, pen, (x(0.68 + 0.05 * i as f32), cy), side, icon, false);
+    for (at, icon) in BAR_ICONS {
+        bar_button(c, pen, (x(at), cy), side, icon, false);
     }
     let (w, bar) = (glass.w * 0.06, 3.0 * s);
     fill(c, Rect { x: x(BAR_CLOCK) - w / 2.0, y: cy - side * 0.2 - bar / 2.0, w, h: bar }, bar / 2.0, t.fg);

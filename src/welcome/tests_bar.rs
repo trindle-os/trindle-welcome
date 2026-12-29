@@ -135,6 +135,14 @@ fn every_page_fits_its_window_and_every_picture_has_words_with_either_desktop() 
 }
 
 #[test]
+fn the_drawn_bar_has_its_icons_at_the_real_bars_ends() {
+    let side = |right: bool| pictures::BAR_ICONS.iter().filter(|(x, _)| if right { *x > pictures::BAR_WINDOW.1 } else { *x < pictures::BAR_WINDOW.0 })
+        .map(|(_, icon)| *icon).collect::<Vec<_>>();
+    assert_eq!(side(false), ["starred-symbolic", "applications-utilities-symbolic"]);
+    assert_eq!(side(true), ["edit-paste-symbolic", "preferences-system-notifications-symbolic", "software-update-available-symbolic"]);
+}
+
+#[test]
 fn the_bars_pictures_are_drawn_at_every_size_in_both_looks() {
     let mut w = with(true);
     for light in [false, true] {
@@ -168,6 +176,15 @@ fn closing_the_first_tour_greets_with_the_ring_and_with_the_bar_starts_nothing()
     assert_eq!(greeting(true, true), None, "the menu stays shut");
     assert_eq!(greeting(false, false), None, "a later tour opens nothing");
     assert_eq!(greeting(false, true), None);
+}
+
+#[test]
+fn a_chosen_style_is_kept_and_the_desktop_takes_it_at_once() {
+    for bar in [true, false] {
+        let mut told = Vec::new();
+        choose_style(bar, |argv| told.extend(argv.iter().map(|a| a.to_string())));
+        assert_eq!((bar_chosen(), told), (bar, vec!["trindle-ring".to_string(), "--restyle".into()]));
+    }
 }
 
 const RING_ONLY: [&str; 5] = ["ring", "circle", "edge", "round", "middle"];

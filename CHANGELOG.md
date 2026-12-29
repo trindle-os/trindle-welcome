@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.43
+
+- The bar chosen in the tour at the first login comes at once. Until now it did not come at all.
+
+## 0.2.42
+
+- With the bar chosen, the tour's drawings show the bar's icons at the ends where they are.
+
 ## 0.2.41
 
 - Firefox is first in the list of web browsers and, at the first login on a computer with no browser, ticked from the start.
