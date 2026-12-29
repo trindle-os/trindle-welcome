@@ -10,7 +10,7 @@ pub(super) type Kinds = Vec<(&'static str, &'static str, Vec<(&'static str, &'st
 pub(super) fn first_apps() -> Kinds {
     vec![
         (t!("welcome-kind-browser"), "web-browser-symbolic",
-         vec![("com.brave.Browser", "Brave"), ("org.chromium.Chromium", "Chromium"), ("org.mozilla.firefox", "Firefox"),
+         vec![("org.mozilla.firefox", "Firefox"), ("com.brave.Browser", "Brave"), ("org.chromium.Chromium", "Chromium"),
            ("io.gitlab.librewolf-community", "LibreWolf"), ("app.zen_browser.zen", "Zen")]),
         (t!("welcome-kind-email"), "mail-send-symbolic",
          vec![("eu.betterbird.Betterbird", "Betterbird"), ("org.gnome.Geary", "Geary"), ("org.mozilla.thunderbird", "Thunderbird")]),

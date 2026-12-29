@@ -444,20 +444,15 @@ pub fn bar_end(canvas: &mut PixmapMut, pen: &Pen) {
     let strip = Rect { y: all.y + (all.h - h) / 2.0, h, ..all };
     fill(canvas, strip, 12.0 * s, t.bg);
     let (side, step, cy) = (h * 0.62, strip.w / 8.0, strip.y + h / 2.0);
-    let tools = ["preferences-system-symbolic", "system-software-install-symbolic", "power-profile-performance-symbolic", "drive-harddisk-symbolic"];
-    for (i, icon) in tools.into_iter().enumerate() {
-        let at = (strip.x + step * (0.7 + i as f32), cy);
-        let lit = i < 2;
-        if lit {
-            fill(canvas, Rect { x: at.0 - side / 2.0, y: at.1 - side / 2.0, w: side, h: side }, 8.0 * s, t.accent);
-        }
-        sign(canvas, pen, icon, at, side * 0.6, if lit { t.on_accent } else { t.fg });
+    let tools = strip.x + step * 3.7;
+    fill(canvas, Rect { x: tools - side / 2.0, y: cy - side / 2.0, w: side, h: side }, 8.0 * s, t.accent);
+    for (i, icon) in ["view-app-grid-symbolic", "folder-symbolic", "starred-symbolic", "applications-utilities-symbolic"].into_iter().enumerate() {
+        sign(canvas, pen, icon, (strip.x + step * (0.7 + i as f32), cy), side * 0.6, if i == 3 { t.on_accent } else { t.fg });
     }
-    let (w, bar) = (step * 1.1, 3.0 * s);
-    let clock = strip.x + step * 5.2;
-    fill(canvas, Rect { x: clock - w / 2.0, y: cy - side * 0.2 - bar / 2.0, w, h: bar }, bar / 2.0, t.fg);
-    fill(canvas, Rect { x: clock - w * 0.35, y: cy + side * 0.2 - bar / 2.0, w: w * 0.7, h: bar }, bar / 2.0, t.muted);
-    sign(canvas, pen, "system-shutdown-symbolic", (strip.x + step * 7.0, cy), side * 0.6, t.fg);
+    fill(canvas, Rect { x: strip.x + step * 4.4, y: cy - side / 2.0, w: 1.5 * s, h: side }, 0.0, t.muted);
+    let window = Rect { x: strip.x + step * 4.7, y: cy - side / 2.0, w: step * 3.0, h: side };
+    fill(canvas, window, 8.0 * s, t.raised);
+    fill(canvas, Rect { x: window.x + window.w * 0.3, y: cy - 1.5 * s, w: window.w * 0.4, h: 3.0 * s }, 1.5 * s, t.muted);
 }
 
 const TYPED: (&str, &str) = ("ap", "Apps");

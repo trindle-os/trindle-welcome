@@ -30,10 +30,10 @@ welcome-sentence-hello = Kila kitu kinachohitajika kiko katika mduara mmoja, una
 welcome-sentence-hello-bar = Kila kitu kinachohitajika kiko kwenye upau au kwenye menyu yake.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Karibu hakuna programu iliyosakinishwa bado, kwa hiyo chagua baadhi.
+welcome-sentence-apps = Programu zilizo hapa ni Flatpak kutoka Flathub.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Chagua zaidi, kisha sakinisha zote zilizochaguliwa kwa kubofya mara moja.
+welcome-sentence-more-apps = Programu zilizo hapa ni Flatpak kutoka Flathub.
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = Programu jalizi ni nyongeza kutoka Programu, na zinaweza kufanya tu kile kinachoruhusiwa.
@@ -173,7 +173,7 @@ welcome-reports-choice = Tuma ripoti tatizo linapotokea
 welcome-know-boxes = Programu hufanya kazi kwenye masanduku yake
 
 # Line in that card.
-welcome-know-boxes-line = Programu lazima iombe ruhusa kabla ya kutumia faili, kamera au kipaza sauti.
+welcome-know-boxes-line = Ruhusa katika Programu huonyesha kile ambacho kila programu inaweza kutumia.
 
 # Head of a card on the last page.
 welcome-know-updates = Masasisho ya usalama hujisakinisha yenyewe
@@ -189,7 +189,7 @@ welcome-know-ring-bar = Mipangilio na Programu ziko kwenye upau
 # Line in that card.
 welcome-know-ring-line = Ziko katikati ya duara, juu ya saa.
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = Ziko upande wa kulia, kabla ya saa.
+welcome-know-ring-line-bar = Ziko kwenye orodha ya Zana, upande wa kushoto.
 
 # Head of a card on the last page.
 welcome-know-help = Msaada uko kwenye Mipangilio
@@ -454,7 +454,7 @@ welcome-software-search-line = Andika jina, au vinjari kwa aina upande wa kushot
 welcome-software-install = Kubofya mara moja kunaisakinisha
 
 # Line under it.
-welcome-software-install-line = Husakinishwa kwa mtu mmoja tu, bila nenosiri. Kuiondoa baadaye hakuachi chochote nyuma.
+welcome-software-install-line = Husakinishwa kwa mtu mmoja tu, bila nenosiri.
 
 # Fourth point on the administrator password page.
 welcome-admin-care = Kwa kilichoanzishwa tu
@@ -592,7 +592,7 @@ welcome-picture-know-updates = Programu, Masasisho. Swichi ya Masasisho ya usala
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Katikati ya duara. Vitufe vya mviringo vya Mipangilio, Programu na zaidi viko juu ya saa.
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = Upande wa kulia wa upau. Vitufe vya Mipangilio, Programu na zaidi viko kabla ya saa na kitufe cha nguvu.
+welcome-picture-know-ring-bar = Upande wa kushoto wa upau. Mipangilio na Programu ziko kwenye orodha inayofunguliwa na kitufe cha Zana.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Orodha kwenye Mipangilio, ikiwa na Msaada chini.
@@ -682,7 +682,7 @@ welcome-wifi-join = Unganisha
 welcome-wifi-cancel = Ghairi
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = Nenosiri si sahihi. Jaribu tena.
+welcome-wifi-wrong-password = Nenosiri si sahihi.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Haikuweza kuunganisha na { $name }.
@@ -702,3 +702,11 @@ welcome-app-video-player = Kicheza video
 welcome-wifi-failed-timed-out = { $name }: Muda umeisha.
 welcome-wifi-failed-refused = { $name }: Kipanga njia kimekataa.
 welcome-wifi-failed-weak = { $name }: Mawimbi ni dhaifu sana.
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox itaondolewa.
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Ondoa Firefox
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Trindle haikuweza kuondoa Firefox. { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Sakinisha Firefox

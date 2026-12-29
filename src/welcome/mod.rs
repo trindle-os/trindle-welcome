@@ -1,10 +1,12 @@
 //! trindle-welcome.
 
+mod browser;
 mod favourites;
 mod flatpak;
 mod pages;
 mod view;
 mod install;
+mod later;
 mod plugins;
 mod wifi;
 
@@ -84,6 +86,8 @@ pub enum Ask {
     WifiOn,
     Style(bool),
     FlatpakOn,
+    TakeOff,
+    Look,
 }
 
 #[derive(Clone, Debug)]
@@ -120,6 +124,16 @@ pub struct Welcome {
     page: usize,
     level: Level,
     picked: BTreeSet<String>,
+    kept: Option<later::Kept>,
+    first: bool,
+    other_browser: bool,
+    standing: bool,
+    fresh: bool,
+    pressed: bool,
+    own_firefox: bool,
+    goes: bool,
+    going: bool,
+    browser_said: Option<String>,
     flatpak: bool,
     turning: bool,
     flatpak_said: Option<String>,
@@ -156,6 +170,16 @@ impl Welcome {
             page: 0,
             level: Level::New,
             picked: BTreeSet::new(),
+            kept: None,
+            first: false,
+            other_browser: false,
+            standing: false,
+            fresh: false,
+            pressed: false,
+            own_firefox: false,
+            goes: false,
+            going: false,
+            browser_said: None,
             flatpak: flatpak::there(),
             turning: false,
             flatpak_said: None,
@@ -302,6 +326,7 @@ impl Welcome {
 
     fn main_words(&self) -> &'static str {
         match self.main_act() {
+            MainAct::Install if self.picked.is_empty() => t!("welcome-browser-remove"),
             MainAct::Install => t!("welcome-install"),
             MainAct::Start => t!("welcome-start"),
             MainAct::Skip => t!("welcome-connect-skip"),
@@ -314,7 +339,7 @@ impl Welcome {
         match self.here() {
             _ if self.ended => MainAct::Leave,
             _ if self.connect => MainAct::Skip,
-            Page::MoreApps if !self.picked.is_empty() && !self.installing() => MainAct::Install,
+            Page::MoreApps if (!self.picked.is_empty() || self.goes) && !self.installing() && !self.going => MainAct::Install,
             Page::Know => MainAct::Start,
             _ => MainAct::Next,
         }
@@ -330,6 +355,11 @@ impl Welcome {
 
     fn main(&mut self) {
         match self.main_act() {
+            MainAct::Install if self.picked.is_empty() => {
+                self.begin_take_off();
+                self.ask(Ask::TakeOff);
+                self.go_to(self.page + 1);
+            }
             MainAct::Install => {
                 if !self.online {
                     return;
@@ -460,7 +490,11 @@ fn start(events: &Loop, first: bool) -> Option<Rc<Shown<Welcome>>> {
         let Some(shown) = s.borrow().upgrade() else { return };
         answer(a, &shown, &ev, first, &c);
     });
-    let app = Welcome::new(Some(post.clone()), bar_chosen());
+    let mut app = Welcome::new(Some(post.clone()), bar_chosen());
+    app.kept = Some(later::Kept::here());
+    app.first = first;
+    app.other_browser = first && browser::opens_links(&browser::places());
+    app.meet_browser();
     let screen = display.places().first().map(|p| (p[2] as f32, p[3] as f32)).unwrap_or((1280.0, 800.0));
     let (w, h) = window_size(screen);
     let kind = Kind::Window { title: title().into(), app_id: NAME.into() };
@@ -535,7 +569,11 @@ fn clicks_in(xml: &str) -> Option<u8> {
 
 fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed: &std::cell::Cell<bool>) {
     match a {
-        Ask::Install(ids) => install(shown, ids, events),
+        Ask::Install(ids) => {
+            let mut argv = later::INSTALL.to_vec();
+            argv.extend(ids.iter().map(String::as_str));
+            install(&Rc::downgrade(shown), &crate::common::gentle::argv(&argv), &later::REMOVE, events);
+        }
         Ask::Plugins => {
             spawn(&["trindle-apps", "--page", "plugins"]);
         }
@@ -582,6 +620,8 @@ fn answer(a: Ask, shown: &Rc<Shown<Welcome>>, events: &Loop, first: bool, closed
             }
         }
         Ask::FlatpakOn => flatpak::switch_on(shown),
+        Ask::TakeOff => browser::take_off(&Rc::downgrade(shown), &later::REMOVE, events),
+        Ask::Look => read_installed(shown),
         Ask::Say(words) => shown.announce(&words),
         Ask::Close => {
             if closed.replace(true) {
@@ -620,13 +660,17 @@ fn read_what_is_there(shown: &Rc<Shown<Welcome>>) {
 }
 
 fn read_apps(shown: &Rc<Shown<Welcome>>) {
+    read_installed(shown);
+    read_catalogue(shown);
+}
+
+fn read_installed(shown: &Rc<Shown<Welcome>>) {
     let w = Rc::downgrade(shown);
     catalogue::installed(move |list| {
         if let Some(shown) = w.upgrade() {
-            shown.change(|s| s.installed = list.into_keys().collect());
+            shown.change(|s| s.found_installed(list));
         }
     });
-    read_catalogue(shown);
 }
 
 fn read_catalogue(shown: &Rc<Shown<Welcome>>) {
@@ -637,8 +681,8 @@ fn read_catalogue(shown: &Rc<Shown<Welcome>>) {
         shown.change(|s| {
             s.reading = false;
             if let Some(apps) = apps {
-                s.icons = every_app().filter_map(|(id, _)| apps.get(id)?.icon.clone().map(|p| (id.to_string(), p))).collect();
-                s.known = Some(apps.into_keys().collect());
+                let icons = every_app().filter_map(|(id, _)| apps.get(id)?.icon.clone().map(|p| (id.to_string(), p))).collect();
+                s.found_catalogue(apps.into_keys().collect(), icons);
             }
         });
     });
@@ -678,11 +722,16 @@ fn keep_looking(shown: &Rc<Shown<Welcome>>, events: &Loop) {
 const FRAME: Duration = Duration::from_millis(33);
 
 pub fn main(args: Vec<String>) -> i32 {
+    if args.iter().any(|a| a == "--browser") {
+        return later::main();
+    }
     let first = args.iter().any(|a| a == "--first");
     let events = Loop::new();
     let Ok(bus) = crate::toolkit::bus::Bus::session(&events) else {
-        let Some(_shown) = start(&events, first) else { return 1 };
+        let Some(shown) = start(&events, first) else { return 1 };
         events.run();
+        drop(shown);
+        later::go_on();
         return 0;
     };
     let kept = Rc::new(RefCell::new(None));
@@ -712,7 +761,11 @@ pub fn main(args: Vec<String>) -> i32 {
         b2.call(NAME, PATH, NAME).method("Show", &(), false, Some(Duration::from_secs(2)), &ev2, move |_| ev3.quit());
     });
     events.run();
+    let showed = kept.borrow().is_some();
     drop(kept);
+    if showed {
+        later::go_on();
+    }
     0
 }
 
@@ -736,6 +789,12 @@ mod tests_foot;
 
 #[cfg(test)]
 mod tests_enter;
+
+#[cfg(test)]
+mod tests_browser;
+
+#[cfg(test)]
+mod tests_later;
 
 #[cfg(test)]
 mod tests_flatpak;

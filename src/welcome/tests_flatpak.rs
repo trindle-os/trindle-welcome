@@ -60,7 +60,7 @@ fn with_flatpak_the_apps_pages_offer_their_apps_and_no_card() {
     w.go_to(at(Page::Apps));
     let words = said(&w);
     assert!(words.contains("Choose Brave") && words.contains(Page::Apps.sentence(w.desk())), "{words}");
-    assert!(!words.contains("Flatpak"), "{words}");
+    assert!(!words.contains(t!("welcome-flatpak-off")) && !words.contains(t!("welcome-flatpak-needed")), "{words}");
     assert_eq!(switches(&w.view()), 0);
 }
 

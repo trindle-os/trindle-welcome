@@ -30,10 +30,10 @@ welcome-sentence-hello = Alles Nötige befindet sich in einem Kreis, dem Ring.
 welcome-sentence-hello-bar = Alles Nötige befindet sich in der Leiste oder in ihrem Menü.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Es ist noch fast nichts installiert, deshalb Apps auswählen.
+welcome-sentence-apps = Die Apps hier sind Flatpaks von Flathub.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Weitere auswählen, dann alles Gewählte mit einem Klick installieren.
+welcome-sentence-more-apps = Die Apps hier sind Flatpaks von Flathub.
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = Plugins sind Erweiterungen aus Apps und können nur tun, was erlaubt ist.
@@ -176,7 +176,7 @@ welcome-reports-choice = Bei einem Problem einen Bericht senden
 welcome-know-boxes = Apps laufen in ihren eigenen Boxen
 
 # Line in that card.
-welcome-know-boxes-line = Eine App muss erst fragen, bevor sie Dateien, Kamera oder Mikrofon nutzen darf.
+welcome-know-boxes-line = „Berechtigungen“ in Apps zeigt, was jede App nutzen darf.
 
 # Head of a card on the last page.
 welcome-know-updates = Sicherheitsupdates installieren sich automatisch
@@ -192,7 +192,7 @@ welcome-know-ring-bar = Einstellungen und Apps sind in der Leiste
 # Line in that card.
 welcome-know-ring-line = Sie sind in der Mitte des Rings, über der Uhrzeit.
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = Sie sind am rechten Ende, vor der Uhrzeit.
+welcome-know-ring-line-bar = In der Liste „Werkzeuge“ am linken Ende.
 
 # Head of a card on the last page.
 welcome-know-help = Hilfe gibt es in den Einstellungen
@@ -447,7 +447,7 @@ welcome-software-search-line = Tippe einen Namen oder stöbere links nach Art.
 welcome-software-install = Ein Klick installiert sie
 
 # Line under it.
-welcome-software-install-line = Wird nur für eine Person installiert, ohne Passwort. Späteres Entfernen hinterlässt nichts.
+welcome-software-install-line = Wird nur für eine Person installiert, ohne Passwort.
 
 # Fourth point on the administrator password page.
 welcome-admin-care = Nur für Selbstgestartetes
@@ -585,7 +585,7 @@ welcome-picture-know-updates = „Apps“, „Updates“. Der Schalter „Sicher
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Die Mitte des Rings. Runde Schaltflächen für „Einstellungen“, „Apps“ und mehr sind über der Uhrzeit.
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = Das rechte Ende der Leiste. Schaltflächen für „Einstellungen“, „Apps“ und mehr sind vor der Uhrzeit und der Ausschalttaste.
+welcome-picture-know-ring-bar = Das linke Ende der Leiste. Einstellungen und Apps sind in der Liste, die die Schaltfläche „Werkzeuge“ öffnet.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Die Liste in „Einstellungen“, mit „Hilfe“ ganz unten.
@@ -681,7 +681,7 @@ welcome-wifi-join = Verbinden
 welcome-wifi-cancel = Abbrechen
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = Falsches Passwort. Erneut versuchen.
+welcome-wifi-wrong-password = Falsches Passwort.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Verbindung mit { $name } nicht möglich.
@@ -701,3 +701,11 @@ welcome-app-video-player = Videoplayer
 welcome-wifi-failed-timed-out = { $name }: Zeitüberschreitung.
 welcome-wifi-failed-refused = { $name }: Router lehnt ab.
 welcome-wifi-failed-weak = { $name }: Signal zu schwach.
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox wird entfernt.
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Firefox entfernen
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Trindle konnte Firefox nicht entfernen. { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Firefox installieren

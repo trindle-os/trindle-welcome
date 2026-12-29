@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.41
+
+- Firefox is first in the list of web browsers and, at the first login on a computer with no browser, ticked from the start.
+- It goes in even when the Welcome is closed early, once there is a network, and at the next login if the computer was turned off first. It goes in once: removed later, it stays away. After ten failed tries it is given up.
+- Unticked, it does not go in. If it is in already, it comes off once the browser chosen in its place is in; what was kept in it stays.
+- Another browser ticked beside it means both.
+- The plus beside an app becomes a tick once the app is chosen.
+- The pages that offer apps say that the apps are Flatpaks from Flathub.
+- Sentences that were not true are mended: where Settings and Apps are on the bar, where to see what each app can use, and what removing an app leaves behind. A wrong Wi-Fi password reads "Incorrect password."
+
 ## 0.2.40
 
 - The window no longer shows a version in its corner: only apps do.

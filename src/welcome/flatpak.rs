@@ -72,6 +72,7 @@ impl Welcome {
         self.flatpak = on;
         self.turning = false;
         self.flatpak_said = why.filter(|_| !on);
+        self.meet_browser();
     }
 
     pub(super) fn flatpak_off(&self) -> Node<Msg> {

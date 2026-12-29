@@ -30,10 +30,10 @@ welcome-sentence-hello = Gereken her şey, halka denen tek bir dairede.
 welcome-sentence-hello-bar = Gereken her şey çubukta ya da menüsünde.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Henüz neredeyse hiçbir şey kurulu değil, bu yüzden birkaç uygulama seçin.
+welcome-sentence-apps = Buradaki uygulamalar Flathub'dan gelen Flatpak'lerdir.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Daha fazlasını seçin, sonra seçilenlerin hepsini tek tıkla kurun.
+welcome-sentence-more-apps = Buradaki uygulamalar Flathub'dan gelen Flatpak'lerdir.
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = Eklentiler, Uygulamalar'dan edinilen ek parçalardır ve yalnızca izin verilenleri yapabilir.
@@ -176,7 +176,7 @@ welcome-reports-choice = Sorun oluştuğunda rapor gönder
 welcome-know-boxes = Uygulamalar kendi kutularında çalışır
 
 # Line in that card.
-welcome-know-boxes-line = Bir uygulama dosyaları, kamerayı ya da mikrofonu kullanmadan önce sormak zorundadır.
+welcome-know-boxes-line = Uygulamalar içindeki İzinler, her uygulamanın neleri kullanabildiğini gösterir.
 
 # Head of a card on the last page.
 welcome-know-updates = Güvenlik güncellemeleri otomatik kurulur
@@ -192,7 +192,7 @@ welcome-know-ring-bar = Ayarlar ve Uygulamalar çubukta
 # Line in that card.
 welcome-know-ring-line = Halkanın ortasında, saatin üstündedirler.
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = Sağ uçtadırlar, saatten önce.
+welcome-know-ring-line-bar = Sol uçtaki Araçlar listesindedirler.
 
 # Head of a card on the last page.
 welcome-know-help = Yardım Ayarlar'da
@@ -457,7 +457,7 @@ welcome-software-search-line = Bir ad yazın ya da soldan türüne göre göz at
 welcome-software-install = Tek tıkla kurulur
 
 # Line under it.
-welcome-software-install-line = Yalnızca bir kişi için, parolasız kurulur. Sonradan kaldırılırsa geride hiçbir şey kalmaz.
+welcome-software-install-line = Yalnızca bir kişi için, parolasız kurulur.
 
 # Fourth point on the administrator password page.
 welcome-admin-care = Yalnızca başlatılanlar için
@@ -595,7 +595,7 @@ welcome-picture-know-updates = Uygulamalar, Güncellemeler. Güvenlik güncellem
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Halkanın ortası. Ayarlar, Uygulamalar ve daha fazlası için yuvarlak düğmeler saatin üstünde.
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = Çubuğun sağ ucu. Ayarlar, Uygulamalar ve daha fazlası için düğmeler saatten ve güç düğmesinden önce.
+welcome-picture-know-ring-bar = Çubuğun sol ucu. Ayarlar ve Uygulamalar, Araçlar düğmesinin açtığı listededir.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Ayarlar'daki liste, en altta Yardım ile.
@@ -686,7 +686,7 @@ welcome-wifi-join = Bağlan
 welcome-wifi-cancel = İptal
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = Parola yanlış. Yeniden deneyin.
+welcome-wifi-wrong-password = Parola yanlış.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name } ağına bağlanılamadı.
@@ -706,3 +706,11 @@ welcome-app-video-player = Video oynatıcı
 welcome-wifi-failed-timed-out = { $name }: Zaman aşımı.
 welcome-wifi-failed-refused = { $name }: Yönlendirici reddetti.
 welcome-wifi-failed-weak = { $name }: Sinyal çok zayıf.
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox kaldırılacak.
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Firefox'u kaldır
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Trindle Firefox'u kaldıramadı. { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Firefox'u kur

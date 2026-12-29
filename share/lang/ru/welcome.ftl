@@ -29,10 +29,10 @@ welcome-sentence-hello = Всё нужное находится в одном к
 welcome-sentence-hello-bar = Всё нужное находится на панели или в её меню.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Пока почти ничего не установлено, поэтому нужно выбрать приложения.
+welcome-sentence-apps = Приложения здесь представлены пакетами Flatpak с Flathub.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Выберите ещё, затем установите всё выбранное одним нажатием.
+welcome-sentence-more-apps = Приложения здесь представлены пакетами Flatpak с Flathub.
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = Плагины это дополнения из «Приложений», и они делают только то, что разрешено.
@@ -179,7 +179,7 @@ welcome-reports-choice = Отправлять отчёт при возникно
 welcome-know-boxes = Приложения работают в изоляции
 
 # Line in that card.
-welcome-know-boxes-line = Приложение должно спросить разрешения, прежде чем получить доступ к файлам, камере или микрофону.
+welcome-know-boxes-line = Раздел «Разрешения» в «Приложениях» показывает, что доступно каждому приложению.
 
 # Head of a card on the last page.
 welcome-know-updates = Обновления безопасности устанавливаются автоматически
@@ -195,7 +195,7 @@ welcome-know-ring-bar = «Настройки» и «Приложения» на�
 # Line in that card.
 welcome-know-ring-line = Они в середине кольца, над временем.
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = Они на правом краю, перед временем.
+welcome-know-ring-line-bar = Они в списке «Инструменты» на левом краю.
 
 # Head of a card on the last page.
 welcome-know-help = Справка находится в «Настройках»
@@ -462,7 +462,7 @@ welcome-software-search-line = Введите название или выбер
 welcome-software-install = Установка одним нажатием
 
 # Line under it.
-welcome-software-install-line = Устанавливается только для одного человека, без пароля. Если потом удалить приложение, ничего не остаётся.
+welcome-software-install-line = Устанавливается только для одного человека, без пароля.
 
 # Fourth point on the administrator password page.
 welcome-admin-care = Только для запущенного
@@ -600,7 +600,7 @@ welcome-picture-know-updates = «Приложения», «Обновления�
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Середина кольца. Круглые кнопки «Настроек», «Приложений» и другие находятся над временем.
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = Правый край панели. Кнопки «Настроек», «Приложений» и другие находятся перед временем и кнопкой питания.
+welcome-picture-know-ring-bar = Левый край панели. «Настройки» и «Приложения» находятся в списке, который открывает кнопка «Инструменты».
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Список в «Настройках», внизу «Справка».
@@ -691,7 +691,7 @@ welcome-wifi-join = Подключить
 welcome-wifi-cancel = Отмена
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = Неверный пароль. Попробуйте ещё раз.
+welcome-wifi-wrong-password = Неверный пароль.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Не удалось подключиться к { $name }.
@@ -711,3 +711,11 @@ welcome-app-video-player = Видеоплеер
 welcome-wifi-failed-timed-out = { $name }: Время вышло.
 welcome-wifi-failed-refused = { $name }: Роутер отклонил.
 welcome-wifi-failed-weak = { $name }: Слабый сигнал.
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox будет удалён.
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Удалить Firefox
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Trindle не удалось удалить Firefox. { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Установить Firefox

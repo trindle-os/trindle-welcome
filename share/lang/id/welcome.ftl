@@ -30,10 +30,10 @@ welcome-sentence-hello = Semua yang diperlukan ada dalam satu lingkaran, yang di
 welcome-sentence-hello-bar = Semua yang diperlukan ada di bilah atau di menunya.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Hampir belum ada yang terpasang, jadi pilih beberapa aplikasi.
+welcome-sentence-apps = Aplikasi di sini adalah Flatpak dari Flathub.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Pilih beberapa lagi, lalu pasang semua yang dipilih dengan satu klik.
+welcome-sentence-more-apps = Aplikasi di sini adalah Flatpak dari Flathub.
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = Plugin adalah tambahan dari Aplikasi, dan hanya dapat melakukan apa yang diizinkan.
@@ -173,7 +173,7 @@ welcome-reports-choice = Kirim laporan saat terjadi masalah
 welcome-know-boxes = Aplikasi berjalan di kotaknya sendiri
 
 # Line in that card.
-welcome-know-boxes-line = Aplikasi harus bertanya dulu sebelum dapat memakai file, kamera, atau mikrofon.
+welcome-know-boxes-line = Izin di Aplikasi menunjukkan apa yang dapat dipakai tiap aplikasi.
 
 # Head of a card on the last page.
 welcome-know-updates = Pembaruan keamanan terpasang otomatis
@@ -189,7 +189,7 @@ welcome-know-ring-bar = Pengaturan dan Aplikasi ada di bilah
 # Line in that card.
 welcome-know-ring-line = Letaknya di tengah ring, di atas waktu.
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = Letaknya di ujung kanan, sebelum waktu.
+welcome-know-ring-line-bar = Keduanya ada di daftar Alat, di ujung kiri.
 
 # Head of a card on the last page.
 welcome-know-help = Bantuan ada di Pengaturan
@@ -454,7 +454,7 @@ welcome-software-search-line = Ketik nama, atau telusuri menurut jenis di sebela
 welcome-software-install = Satu klik memasangnya
 
 # Line under it.
-welcome-software-install-line = Terpasang hanya untuk satu orang, tanpa kata sandi. Jika dihapus nanti, tidak ada yang tertinggal.
+welcome-software-install-line = Terpasang hanya untuk satu orang, tanpa kata sandi.
 
 # Fourth point on the administrator password page.
 welcome-admin-care = Hanya untuk yang dimulai
@@ -592,7 +592,7 @@ welcome-picture-know-updates = Aplikasi, Pembaruan. Sakelar Pembaruan keamanan m
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Bagian tengah ring. Tombol bulat untuk Pengaturan, Aplikasi, dan lainnya ada di atas waktu.
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = Ujung kanan bilah. Tombol untuk Pengaturan, Aplikasi, dan lainnya ada sebelum waktu dan tombol daya.
+welcome-picture-know-ring-bar = Ujung kiri bilah. Pengaturan dan Aplikasi ada di daftar yang dibuka tombol Alat.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Daftar di Pengaturan, dengan Bantuan di bagian bawah.
@@ -683,7 +683,7 @@ welcome-wifi-join = Sambung
 welcome-wifi-cancel = Batal
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = Kata sandi salah. Coba lagi.
+welcome-wifi-wrong-password = Kata sandi salah.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Tidak dapat menyambung ke { $name }.
@@ -703,3 +703,11 @@ welcome-app-video-player = Pemutar video
 welcome-wifi-failed-timed-out = { $name }: Waktu habis.
 welcome-wifi-failed-refused = { $name }: Ditolak router.
 welcome-wifi-failed-weak = { $name }: Sinyal terlalu lemah.
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox akan dihapus.
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Hapus Firefox
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Trindle tidak dapat menghapus Firefox. { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Pasang Firefox

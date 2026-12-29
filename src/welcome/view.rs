@@ -289,18 +289,20 @@ impl Welcome {
 
     fn app_row(&self, id: &str, name: &str, band: bool) -> Node<Msg> {
         let tile = self.tile();
-        let installed = self.installed.contains(id);
+        let ticks = self.can_take_off(id);
+        let installed = self.installed.contains(id) && !ticks;
         let going = matches!(&self.install, Install::Running(ids, ..) if ids.iter().any(|i| i == id));
-        let picked = self.picked.contains(id);
+        let picked = if ticks { !self.goes && !self.going } else { self.picked.contains(id) };
+        let busy = self.installing() || self.going;
         let icon = self.row_icon_size(tile).map(|size| self.app_icon(id, name, size));
         let end = if installed {
             note(t!("welcome-app-installed"))
         } else if going {
             note(t!("welcome-app-installing"))
         } else {
-            let b = button("list-add-symbolic", if picked { t!("welcome-app-picked", name = name) } else { t!("welcome-app-pick", name = name) })
+            let b = button(if picked { crate::toolkit::common::ui::TICK_ICON } else { "list-add-symbolic" }, if picked { t!("welcome-app-picked", name = name) } else { t!("welcome-app-pick", name = name) })
                 .on(picked);
-            if self.installing() { b.off(true) } else { b.on_press(Msg::Pick(id.to_string())) }
+            if busy { b.off(true) } else { b.on_press(Msg::Pick(id.to_string())) }
         };
         let mut parts: Vec<Node<Msg>> = icon.into_iter().collect();
         parts.push(label(name).cut().width(Length::Fill));
@@ -315,7 +317,7 @@ impl Welcome {
             card(inner).snug().flat()
         };
         let c = c.height(Length::Fixed(tile));
-        if installed || going || self.installing() {
+        if installed || going || busy {
             return c;
         }
         c.on_press(Msg::Pick(id.to_string()))
@@ -373,11 +375,12 @@ impl Welcome {
         let words = self.main_words();
         let installing = self.main_act() == MainAct::Install;
         let icon = match self.main_act() {
+            MainAct::Install if self.picked.is_empty() => "user-trash-symbolic",
             MainAct::Install => crate::common::ui::INSTALL_ICON,
             MainAct::Leave => "window-close-symbolic",
             _ => "go-next-symbolic",
         };
-        let blocked = installing && !self.online;
+        let blocked = installing && !self.online && !self.picked.is_empty();
         let main = main_action(icon, words).on_press(Msg::Main).off(blocked);
         items.push(match self.main_act() {
             MainAct::Skip => main.key(SKIP_KEY),
@@ -401,6 +404,10 @@ impl Welcome {
                          label(words).cut().width(Length::Fill)])
                     .gap(theme::sheet().gap)
             }
+            Install::Idle | Install::Done(_) if self.browser_said.is_some() => {
+                let why = self.browser_said.as_deref().unwrap_or_default();
+                label(t!("welcome-browser-kept", why = why)).tone(Tone::Problem).cut()
+            }
             Install::Done(ids) => {
                 let (n, names) = (ids.len(), names(ids));
                 label(if self.bar { t!("welcome-installed-bar", n = n, names = names) } else { t!("welcome-installed", n = n, names = names) }).cut()
@@ -409,6 +416,14 @@ impl Welcome {
                 label(t!("welcome-failed", why = why)).tone(Tone::Problem).cut().width(Length::Fill),
                 button("view-refresh-symbolic", t!("welcome-retry")).on_press(Msg::Retry).off(!self.online),
             ]).gap(theme::sheet().gap),
+            Install::Idle if self.here().kinds().is_some() && (self.goes || self.going) => {
+                let goes = t!("welcome-browser-goes");
+                if self.picked.is_empty() {
+                    return label(goes).cut();
+                }
+                let ids: Vec<String> = self.picked.iter().cloned().collect();
+                label(format!("{} {goes}", t!("welcome-chosen", names = names(&ids)))).cut()
+            }
             Install::Idle if !self.online && self.here().kinds().is_some() => row(vec![
                 label(t!("welcome-offline")).cut().width(Length::Fill),
                 button("network-wireless-symbolic", t!("welcome-connect-button")).on_press(Msg::Connect),

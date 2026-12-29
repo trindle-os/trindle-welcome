@@ -30,10 +30,10 @@ welcome-sentence-hello = ज़रूरत की हर चीज़ एक �
 welcome-sentence-hello-bar = ज़रूरत की हर चीज़ बार में या उसके मेनू में है।
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = अभी लगभग कुछ भी इंस्टॉल नहीं है, इसलिए कुछ ऐप चुनना ठीक रहेगा।
+welcome-sentence-apps = यहाँ के ऐप Flathub के Flatpak हैं।
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = कुछ और चुनें, फिर चुने हुए सभी ऐप एक क्लिक से इंस्टॉल करें।
+welcome-sentence-more-apps = यहाँ के ऐप Flathub के Flatpak हैं।
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = प्लगइन Apps से मिलने वाले ऐड-ऑन हैं, और सिर्फ़ वही कर सकते हैं जिसकी अनुमति है।
@@ -173,7 +173,7 @@ welcome-reports-choice = समस्या होने पर रिपोर�
 welcome-know-boxes = ऐप अपने-अपने डिब्बों में चलते हैं
 
 # Line in that card.
-welcome-know-boxes-line = कोई ऐप फ़ाइलें, कैमरा या माइक्रोफ़ोन इस्तेमाल कर सके, इससे पहले उसे पूछना पड़ता है।
+welcome-know-boxes-line = हर ऐप क्या इस्तेमाल कर सकता है, यह ऐप्स की अनुमतियाँ में दिखता है।
 
 # Head of a card on the last page.
 welcome-know-updates = सुरक्षा अपडेट अपने आप इंस्टॉल होते हैं
@@ -189,7 +189,7 @@ welcome-know-ring-bar = Settings और Apps बार में हैं
 # Line in that card.
 welcome-know-ring-line = ये रिंग के बीच में, समय के ऊपर हैं।
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = ये दाईं ओर के सिरे पर, समय से पहले हैं।
+welcome-know-ring-line-bar = ये बाएँ सिरे पर टूल सूची में हैं।
 
 # Head of a card on the last page.
 welcome-know-help = मदद Settings में है
@@ -457,7 +457,7 @@ welcome-software-search-line = नाम टाइप करें, या ब�
 welcome-software-install = एक क्लिक में इंस्टॉल
 
 # Line under it.
-welcome-software-install-line = यह सिर्फ़ एक व्यक्ति के लिए इंस्टॉल होता है, बिना पासवर्ड के। बाद में हटाने पर कुछ भी पीछे नहीं बचता।
+welcome-software-install-line = यह सिर्फ़ एक व्यक्ति के लिए इंस्टॉल होता है, बिना पासवर्ड के।
 
 # Fourth point on the administrator password page.
 welcome-admin-care = सिर्फ़ शुरू किए गए काम के लिए
@@ -595,7 +595,7 @@ welcome-picture-know-updates = Apps, Updates। Security updates का स्�
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = रिंग का बीच का हिस्सा। समय के ऊपर Settings, Apps और बाकी के गोल बटन हैं।
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = बार का दाईं ओर का सिरा। समय और पावर बटन से पहले Settings, Apps और बाकी के बटन हैं।
+welcome-picture-know-ring-bar = बार का बायाँ सिरा। Settings और Apps उस सूची में हैं जो टूल बटन से खुलती है।
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Settings की सूची, जिसमें सबसे नीचे Help है।
@@ -686,7 +686,7 @@ welcome-wifi-join = जुड़ें
 welcome-wifi-cancel = रद्द करें
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = पासवर्ड गलत है। फिर कोशिश करें।
+welcome-wifi-wrong-password = पासवर्ड गलत है।
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name } से नहीं जुड़ सका।
@@ -706,3 +706,11 @@ welcome-app-video-player = वीडियो प्लेयर
 welcome-wifi-failed-timed-out = { $name }: समय समाप्त।
 welcome-wifi-failed-refused = { $name }: राउटर ने मना किया।
 welcome-wifi-failed-weak = { $name }: सिग्नल कमज़ोर है।
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox हटा दिया जाएगा।
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Firefox हटाएँ
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Trindle Firefox को हटा नहीं सका। { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Firefox इंस्टॉल करें

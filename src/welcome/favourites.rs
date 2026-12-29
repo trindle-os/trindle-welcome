@@ -5,7 +5,7 @@ use std::path::Path;
 
 use crate::common::files::{read_small, write_text};
 
-use super::pages::first_apps;
+use super::browser::is_browser;
 
 const LIST: &str = "favourites";
 const ADDED: &str = "welcome-favourited";
@@ -20,8 +20,7 @@ const RENAMED: [(&str, &str); 3] = [
 ];
 
 pub(super) fn add_browsers(dir: &Path, installed: &[String]) {
-    let browsers = first_apps().swap_remove(0).2;
-    let launchers: Vec<String> = installed.iter().filter(|id| browsers.iter().any(|(b, _)| b == id))
+    let launchers: Vec<String> = installed.iter().filter(|id| is_browser(id))
         .map(|id| format!("{id}.desktop")).collect();
     if !launchers.is_empty() {
         let _ = add(dir, &launchers);

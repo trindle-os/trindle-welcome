@@ -401,18 +401,22 @@ pub fn load(done: impl FnOnce(Option<Catalogue>, String) + 'static) {
     });
 }
 
-pub fn installed(done: impl FnOnce(HashMap<String, (String, String)>) + 'static) {
-    capture(&["flatpak", "list", "--app", "--columns=application,installation,version"], None, move |_ok, out, _err| {
-        let mut result = HashMap::new();
-        for line in out.lines() {
-            let parts: Vec<&str> = line.split('\t').collect();
-            if let Some(id) = parts.first().filter(|s| !s.is_empty()) {
-                result.insert(id.to_string(), (parts.get(1).unwrap_or(&"user").to_string(),
-                                               parts.get(2).unwrap_or(&"").to_string()));
-            }
+pub const LIST: [&str; 4] = ["flatpak", "list", "--app", "--columns=application,installation,version"];
+
+pub fn installed(done: impl FnOnce(Option<HashMap<String, (String, String)>>) + 'static) {
+    capture(&LIST, None, move |ok, out, _err| done(ok.then(|| installed_in(&out))));
+}
+
+pub fn installed_in(out: &str) -> HashMap<String, (String, String)> {
+    let mut result = HashMap::new();
+    for line in out.lines() {
+        let parts: Vec<&str> = line.split('\t').collect();
+        if let Some(id) = parts.first().filter(|s| !s.is_empty()) {
+            result.insert(id.to_string(), (parts.get(1).unwrap_or(&"user").to_string(),
+                                           parts.get(2).unwrap_or(&"").to_string()));
         }
-        done(result);
-    });
+    }
+    result
 }
 
 fn checks_on() -> bool {

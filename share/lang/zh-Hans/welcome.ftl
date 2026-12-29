@@ -30,10 +30,10 @@ welcome-sentence-hello = 所需的一切都在一个圆圈里，也就是圆环�
 welcome-sentence-hello-bar = 所需的一切都在任务栏或它的菜单里。
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = 目前几乎什么都没有安装，请先选几个应用。
+welcome-sentence-apps = 这里的应用都是来自 Flathub 的 Flatpak。
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = 多选几个，然后一键安装所有选中的应用。
+welcome-sentence-more-apps = 这里的应用都是来自 Flathub 的 Flatpak。
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = 插件是来自“应用”的附加功能，只能做被允许的事。
@@ -171,7 +171,7 @@ welcome-reports-choice = 出现问题时发送报告
 welcome-know-boxes = 应用在各自的隔离环境中运行
 
 # Line in that card.
-welcome-know-boxes-line = 应用必须先询问，才能使用文件、摄像头或麦克风。
+welcome-know-boxes-line = “应用”中的“权限”会列出每个应用可以使用什么。
 
 # Head of a card on the last page.
 welcome-know-updates = 安全更新会自动安装
@@ -187,7 +187,7 @@ welcome-know-ring-bar = “设置”和“应用”在任务栏上
 # Line in that card.
 welcome-know-ring-line = 它们在圆环中间，时间的上方。
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = 它们在最右端，时间之前。
+welcome-know-ring-line-bar = 它们在最左端的“工具”列表中。
 
 # Head of a card on the last page.
 welcome-know-help = 帮助在“设置”中
@@ -452,7 +452,7 @@ welcome-software-search-line = 输入名称，或在左侧按类别浏览。
 welcome-software-install = 点一下就能安装
 
 # Line under it.
-welcome-software-install-line = 只为一个人安装，不需要密码，日后删除也不会留下任何东西。
+welcome-software-install-line = 只为一个人安装，不需要密码。
 
 # Fourth point on the administrator password page.
 welcome-admin-care = 只用于已发起的操作
@@ -590,7 +590,7 @@ welcome-picture-know-updates = “应用”中的“更新”：“安全更新�
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = 圆环中间：时间上方有“设置”“应用”等圆形按钮。
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = 任务栏的最右端。“设置”“应用”等按钮在时间和电源按钮之前。
+welcome-picture-know-ring-bar = 任务栏的最左端。“设置”和“应用”在“工具”按钮打开的列表中。
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = “设置”中的列表，“帮助”在最底部。
@@ -681,7 +681,7 @@ welcome-wifi-join = 加入
 welcome-wifi-cancel = 取消
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = 密码不正确。请再试一次。
+welcome-wifi-wrong-password = 密码不正确。
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = 无法加入 { $name }。
@@ -701,3 +701,11 @@ welcome-app-video-player = 视频播放器
 welcome-wifi-failed-timed-out = { $name }：已超时。
 welcome-wifi-failed-refused = { $name }：路由器拒绝。
 welcome-wifi-failed-weak = { $name }：信号太弱。
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox 将被移除。
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = 移除 Firefox
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = 无法移除 Firefox。{ $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = 安装 Firefox

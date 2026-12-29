@@ -25,9 +25,9 @@ welcome-sentence-hello = 必要なものはすべて、リングと呼ぶ1つの
 # Shown when the desktop has the bar, in place of the sentence above.
 welcome-sentence-hello-bar = 必要なものはすべて、バーかそのメニューにあります。
 # Sentence under the title of the third page.
-welcome-sentence-apps = まだほとんど何も入っていないので、アプリを選んでください。
+welcome-sentence-apps = ここにあるアプリは Flathub の Flatpak です。
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = さらに選んだら、選んだものをすべてワンクリックでインストールします。
+welcome-sentence-more-apps = ここにあるアプリは Flathub の Flatpak です。
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = プラグインは「アプリ」から入れる追加機能で、許可されたことしかできません。
 # Sentence under the title of the last page.
@@ -144,7 +144,7 @@ welcome-reports-choice = 問題が発生したときにレポートを送る
 # Head of a card on the last page.
 welcome-know-boxes = アプリはそれぞれの箱の中で動きます
 # Line in that card.
-welcome-know-boxes-line = アプリがファイル、カメラ、マイクを使うには、確認が必要です。
+welcome-know-boxes-line = 各アプリが使えるものは、「アプリ」の「権限」に表示されます。
 # Head of a card on the last page.
 welcome-know-updates = セキュリティ更新は自動でインストールされます
 # Line in that card.
@@ -156,7 +156,7 @@ welcome-know-ring-bar = 「設定」と「アプリ」はバーにあります
 # Line in that card.
 welcome-know-ring-line = リングの真ん中、時刻の上にあります。
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = 右端の、時刻の手前にあります。
+welcome-know-ring-line-bar = 左端の「ツール」の一覧にあります。
 # Head of a card on the last page.
 welcome-know-help = ヘルプは「設定」の中にあります
 # Line in that card.
@@ -346,7 +346,7 @@ welcome-software-search-line = 名前を入力するか、左の種類から探�
 # Point on the software page, marked on an app's install button.
 welcome-software-install = ワンクリックでインストール
 # Line under it.
-welcome-software-install-line = 1人専用で、パスワードなしでインストールされます。あとで削除しても、何も残りません。
+welcome-software-install-line = 1人専用で、パスワードなしでインストールされます。
 # Fourth point on the administrator password page.
 welcome-admin-care = 開始した操作だけ
 # Line under it.
@@ -441,7 +441,7 @@ welcome-picture-know-updates = 「アプリ」の「更新」。「セキュリ�
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = リングの真ん中。「設定」、「アプリ」などの丸いボタンが、時刻の上にあります。
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = バーの右端。「設定」、「アプリ」などのボタンが、時刻と電源ボタンの手前にあります。
+welcome-picture-know-ring-bar = バーの左端。「設定」と「アプリ」は、「ツール」ボタンで開く一覧にあります。
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = 「設定」の一覧。いちばん下に「ヘルプ」があります。
 
@@ -528,7 +528,7 @@ welcome-wifi-join = 接続
 welcome-wifi-cancel = キャンセル
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = パスワードが正しくありません。もう一度試してください。
+welcome-wifi-wrong-password = パスワードが正しくありません。
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name } に接続できませんでした。
@@ -548,3 +548,11 @@ welcome-app-video-player = 動画プレーヤー
 welcome-wifi-failed-timed-out = { $name }：タイムアウトしました。
 welcome-wifi-failed-refused = { $name }：ルーターに拒否されました。
 welcome-wifi-failed-weak = { $name }：電波が弱すぎます。
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox は削除されます。
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Firefox を削除
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Firefox を削除できませんでした。{ $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Firefox をインストール

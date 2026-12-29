@@ -25,9 +25,9 @@ welcome-sentence-hello = 필요한 모든 것이 링이라는 원 하나에 있�
 # Shown when the desktop has the bar, in place of the sentence above.
 welcome-sentence-hello-bar = 필요한 모든 것이 바나 그 메뉴에 있어요.
 # Sentence under the title of the third page.
-welcome-sentence-apps = 설치된 앱이 거의 없으니 원하는 앱을 고르세요.
+welcome-sentence-apps = 여기 있는 앱은 Flathub의 Flatpak입니다.
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = 몇 개 더 고른 다음, 고른 앱을 한 번에 모두 설치하세요.
+welcome-sentence-more-apps = 여기 있는 앱은 Flathub의 Flatpak입니다.
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = 플러그인은 앱에서 받는 추가 기능이고, 허용된 일만 할 수 있어요.
 # Sentence under the title of the last page.
@@ -144,7 +144,7 @@ welcome-reports-choice = 문제가 발생하면 보고서 보내기
 # Head of a card on the last page.
 welcome-know-boxes = 앱은 각자의 상자에서 실행돼요
 # Line in that card.
-welcome-know-boxes-line = 앱이 파일, 카메라, 마이크를 쓰려면 먼저 물어봐야 해요.
+welcome-know-boxes-line = 각 앱이 쓸 수 있는 것은 앱의 권한에 나와요.
 # Head of a card on the last page.
 welcome-know-updates = 보안 업데이트는 자동으로 설치돼요
 # Line in that card.
@@ -156,7 +156,7 @@ welcome-know-ring-bar = 설정과 앱은 바에 있어요
 # Line in that card.
 welcome-know-ring-line = 링 가운데, 시간 위에 있어요.
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = 오른쪽 끝, 시간 앞에 있어요.
+welcome-know-ring-line-bar = 왼쪽 끝의 도구 목록에 있어요.
 # Head of a card on the last page.
 welcome-know-help = 도움말은 설정에 있어요
 # Line in that card.
@@ -346,7 +346,7 @@ welcome-software-search-line = 이름을 입력하거나 왼쪽에서 종류별�
 # Point on the software page, marked on an app's install button.
 welcome-software-install = 한 번 클릭으로 설치
 # Line under it.
-welcome-software-install-line = 비밀번호 없이 한 사람만 쓰도록 설치돼요. 나중에 지우면 아무것도 남지 않아요.
+welcome-software-install-line = 비밀번호 없이 한 사람만 쓰도록 설치돼요.
 # Fourth point on the administrator password page.
 welcome-admin-care = 시작한 일에만
 # Line under it.
@@ -441,7 +441,7 @@ welcome-picture-know-updates = 앱, 업데이트예요. 보안 업데이트 스�
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = 링의 가운데예요. 설정, 앱 등의 둥근 버튼이 시간 위에 있어요.
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = 바의 오른쪽 끝이에요. 설정, 앱 등의 버튼이 시간과 전원 버튼 앞에 있어요.
+welcome-picture-know-ring-bar = 바의 왼쪽 끝이에요. 설정과 앱은 도구 버튼이 여는 목록에 있어요.
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = 설정의 목록이에요. 맨 아래에 도움말이 있어요.
 
@@ -528,7 +528,7 @@ welcome-wifi-join = 연결
 welcome-wifi-cancel = 취소
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = 비밀번호가 올바르지 않습니다. 다시 시도하세요.
+welcome-wifi-wrong-password = 비밀번호가 올바르지 않습니다.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = { $name }에 연결할 수 없었어요.
@@ -548,3 +548,11 @@ welcome-app-video-player = 동영상 플레이어
 welcome-wifi-failed-timed-out = { $name }: 시간이 초과됐어요.
 welcome-wifi-failed-refused = { $name }: 공유기가 거부했어요.
 welcome-wifi-failed-weak = { $name }: 신호가 너무 약해요.
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox가 제거됩니다.
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Firefox 제거
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Firefox를 제거하지 못했습니다. { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Firefox 설치

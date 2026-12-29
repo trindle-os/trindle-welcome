@@ -30,10 +30,10 @@ welcome-sentence-hello = Mọi thứ cần thiết đều nằm trong một vòn
 welcome-sentence-hello-bar = Mọi thứ cần thiết đều nằm trên thanh hoặc trong menu của thanh.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = Hầu như chưa cài gì, nên hãy chọn vài ứng dụng.
+welcome-sentence-apps = Các ứng dụng ở đây là Flatpak từ Flathub.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = Chọn thêm, rồi cài mọi ứng dụng đã chọn chỉ bằng một cú bấm.
+welcome-sentence-more-apps = Các ứng dụng ở đây là Flatpak từ Flathub.
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = Plugin là phần bổ sung lấy từ Ứng dụng, và chỉ làm được những gì được cho phép.
@@ -171,7 +171,7 @@ welcome-reports-choice = Gửi báo cáo khi xảy ra sự cố
 welcome-know-boxes = Ứng dụng chạy trong hộp riêng của chúng
 
 # Line in that card.
-welcome-know-boxes-line = Ứng dụng phải hỏi trước khi dùng tệp, camera hoặc micro.
+welcome-know-boxes-line = Mục Quyền trong Ứng dụng cho biết mỗi ứng dụng được dùng những gì.
 
 # Head of a card on the last page.
 welcome-know-updates = Cập nhật bảo mật được cài tự động
@@ -187,7 +187,7 @@ welcome-know-ring-bar = Cài đặt và Ứng dụng nằm trên thanh
 # Line in that card.
 welcome-know-ring-line = Chúng nằm ở giữa vòng, phía trên giờ.
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = Chúng nằm ở đầu bên phải, trước giờ.
+welcome-know-ring-line-bar = Chúng nằm trong danh sách Công cụ, ở đầu bên trái.
 
 # Head of a card on the last page.
 welcome-know-help = Trợ giúp nằm trong Cài đặt
@@ -441,7 +441,7 @@ welcome-software-search-line = Gõ một cái tên, hoặc duyệt theo loại �
 welcome-software-install = Một cú bấm là cài xong
 
 # Line under it.
-welcome-software-install-line = Chỉ được cài cho một người, không cần mật khẩu. Gỡ sau này sẽ không còn gì sót lại.
+welcome-software-install-line = Chỉ được cài cho một người, không cần mật khẩu.
 
 # Fourth point on the administrator password page.
 welcome-admin-care = Chỉ cho việc đã bắt đầu
@@ -579,7 +579,7 @@ welcome-picture-know-updates = Ứng dụng, Cập nhật. Công tắc Cập nh�
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = Giữa vòng tròn. Các nút tròn cho Cài đặt, Ứng dụng và nhiều hơn nằm phía trên giờ.
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = Đầu bên phải của thanh. Các nút cho Cài đặt, Ứng dụng và nhiều hơn nằm trước giờ và nút nguồn.
+welcome-picture-know-ring-bar = Đầu bên trái của thanh. Cài đặt và Ứng dụng nằm trong danh sách mà nút Công cụ mở ra.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = Danh sách trong Cài đặt, với Trợ giúp ở dưới cùng.
@@ -674,7 +674,7 @@ welcome-wifi-join = Kết nối
 welcome-wifi-cancel = Hủy
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = Mật khẩu không đúng. Hãy thử lại.
+welcome-wifi-wrong-password = Mật khẩu không đúng.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = Không kết nối được với { $name }.
@@ -694,3 +694,11 @@ welcome-app-video-player = Trình phát video
 welcome-wifi-failed-timed-out = { $name }: Hết thời gian.
 welcome-wifi-failed-refused = { $name }: Bộ định tuyến từ chối.
 welcome-wifi-failed-weak = { $name }: Tín hiệu quá yếu.
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = Firefox sẽ bị gỡ bỏ.
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = Gỡ bỏ Firefox
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = Trindle không thể gỡ bỏ Firefox. { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = Cài đặt Firefox

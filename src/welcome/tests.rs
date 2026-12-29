@@ -205,18 +205,22 @@ fn a_picked_app_is_shown_by_its_button_alone() {
     let mut w = welcome();
     w.go_to(at(Page::Apps));
     w.update(Msg::Pick("com.brave.Browser".into()));
-    let mut filled = Vec::new();
+    let (mut filled, mut pluses) = (Vec::new(), 0);
     let mut lit = 0;
     walk(&w.view(), &mut |n| {
         if n.lit > 0.0 {
             lit += 1;
         }
-        if let What::Button { tip, on: Some(true), .. } = &n.what {
-            filled.push(tip.clone());
+        if let What::Button { icon, tip, on, .. } = &n.what {
+            if *on == Some(true) {
+                filled.push(format!("{icon} {tip}"));
+            }
+            pluses += usize::from(icon == "list-add-symbolic");
         }
     });
     assert_eq!(lit, 0, "no card has a lit edge");
-    assert_eq!(filled, ["Brave, chosen"]);
+    assert_eq!(filled, ["object-select-symbolic Brave, chosen"]);
+    assert_eq!(pluses, first_apps().iter().map(|k| k.2.len()).sum::<usize>() - 1, "a plus on each of the others");
 }
 
 #[test]
@@ -354,6 +358,16 @@ fn pictures_of_every_page() {
         w.bar = std::env::var_os("WELCOME_BAR").is_some();
         w.installed = ["org.mozilla.firefox".to_string()].into_iter().collect();
         w.picked = ["org.videolan.VLC".to_string(), "com.brave.Browser".to_string()].into_iter().collect();
+        if std::env::var_os("WELCOME_FIRST").is_some() {
+            w.picked.clear();
+            w.installed.clear();
+            w.picked.insert(super::browser::FIREFOX.into());
+        }
+        if std::env::var_os("WELCOME_GOES").is_some() {
+            w.own_firefox = true;
+            w.goes = true;
+            w.picked.remove("org.videolan.VLC");
+        }
         w.resized(ww, wh);
         let place = crate::common::files::home().join(".local/share/flatpak/appstream/flathub/x86_64/active");
         if let Ok(apps) = catalogue::parse(&place) {

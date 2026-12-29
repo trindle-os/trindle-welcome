@@ -30,10 +30,10 @@ welcome-sentence-hello = كل ما يلزم موجود في دائرة واحد�
 welcome-sentence-hello-bar = كل ما يلزم موجود في الشريط أو في قائمته.
 
 # Sentence under the title of the third page.
-welcome-sentence-apps = لا يكاد يوجد شيء مثبّت بعد، فاختر بعض التطبيقات.
+welcome-sentence-apps = التطبيقات هنا هي حزم Flatpak من Flathub.
 
 # Sentence under the title of the fourth page.
-welcome-sentence-more-apps = اختر المزيد، ثم ثبّت كل ما اختير بنقرة واحدة.
+welcome-sentence-more-apps = التطبيقات هنا هي حزم Flatpak من Flathub.
 
 # Sentence under the title of the fifth page.
 welcome-sentence-plugins = الإضافات أدوات إضافية من Apps، ولا تفعل إلا ما يُسمح به.
@@ -185,7 +185,7 @@ welcome-reports-choice = إرسال تقرير عند حدوث مشكلة
 welcome-know-boxes = التطبيقات تعمل في صناديقها الخاصة
 
 # Line in that card.
-welcome-know-boxes-line = على التطبيق أن يطلب الإذن قبل استخدام الملفات أو الكاميرا أو الميكروفون.
+welcome-know-boxes-line = تعرض صفحة الأذونات في التطبيقات ما يمكن لكل تطبيق استخدامه.
 
 # Head of a card on the last page.
 welcome-know-updates = تحديثات الأمان تُثبَّت تلقائيًا
@@ -201,7 +201,7 @@ welcome-know-ring-bar = الإعدادات والتطبيقات على الشر�
 # Line in that card.
 welcome-know-ring-line = هي في وسط الحلقة، فوق الوقت.
 # Line in that card. Shown when the desktop has the bar, in place of the line above.
-welcome-know-ring-line-bar = هي في الطرف الأيسر، قبل الوقت.
+welcome-know-ring-line-bar = هي في قائمة الأدوات في الطرف الأيمن.
 
 # Head of a card on the last page.
 welcome-know-help = المساعدة في الإعدادات
@@ -467,7 +467,7 @@ welcome-software-search-line = اكتب اسمًا، أو تصفّح حسب ال
 welcome-software-install = نقرة واحدة تثبّته
 
 # Line under it.
-welcome-software-install-line = يُثبَّت لشخص واحد فقط، بلا كلمة مرور. وإزالته لاحقًا لا تترك شيئًا.
+welcome-software-install-line = يُثبَّت لشخص واحد فقط، بلا كلمة مرور.
 
 # Fourth point on the administrator password page.
 welcome-admin-care = لما بدأ تشغيله فقط
@@ -605,7 +605,7 @@ welcome-picture-know-updates = Apps، التحديثات: مفتاح تحديث�
 # What the screen reader says for the picture on the Good to know card about the ring.
 welcome-picture-know-ring = وسط الحلقة: أزرار مستديرة للإعدادات والتطبيقات وغيرها فوق الوقت.
 # Shown when the desktop has the bar, in place of the message above.
-welcome-picture-know-ring-bar = الطرف الأيسر من الشريط. أزرار الإعدادات والتطبيقات وغيرها قبل الوقت وزر الإيقاف.
+welcome-picture-know-ring-bar = الطرف الأيمن من الشريط. الإعدادات والتطبيقات في القائمة التي يفتحها زر الأدوات.
 
 # What the screen reader says for the picture on the Good to know card about Help.
 welcome-picture-know-help = القائمة في الإعدادات، والمساعدة في أسفلها.
@@ -696,7 +696,7 @@ welcome-wifi-join = انضم
 welcome-wifi-cancel = إلغاء
 
 # Shown in red under the password box when the password was wrong.
-welcome-wifi-wrong-password = كلمة المرور غير صحيحة. حاول مرة أخرى.
+welcome-wifi-wrong-password = كلمة المرور غير صحيحة.
 
 # Shown in red when a network could not be joined. $name is the network's name.
 welcome-wifi-failed = تعذّر الانضمام إلى { $name }.
@@ -716,3 +716,11 @@ welcome-app-video-player = مشغل الفيديو
 welcome-wifi-failed-timed-out = { $name }: انتهت المهلة.
 welcome-wifi-failed-refused = { $name }: رفض الموجّه.
 welcome-wifi-failed-weak = { $name }: الإشارة ضعيفة.
+# At the foot of an apps page once Firefox, which is installed, has been unticked.
+welcome-browser-goes = ستتم إزالة Firefox.
+# The main button when taking Firefox off is all there is to do.
+welcome-browser-remove = إزالة Firefox
+# In red at the foot when Firefox did not come off. $why is the reason, in Flatpak's words.
+welcome-browser-kept = تعذّر على Trindle إزالة Firefox. { $why }
+# Name in the list of what starts at login, there only while Firefox still has to be installed.
+welcome-browser-login = تثبيت Firefox
